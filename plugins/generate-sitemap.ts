@@ -116,7 +116,6 @@ const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/academy", changefreq: "weekly", priority: 0.8 },
   { path: "/academy/templates", changefreq: "monthly", priority: 0.7 },
   { path: "/partners", changefreq: "monthly", priority: 0.6 },
-  { path: "/partners/apply", changefreq: "monthly", priority: 0.5 },
   { path: "/partners/directory", changefreq: "monthly", priority: 0.5 },
 
   // Tools

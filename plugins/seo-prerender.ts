@@ -13,7 +13,8 @@
 import type { Plugin } from "vite";
 import * as fs from "fs";
 import * as path from "path";
-import { blogPosts } from "../src/data/blogPosts";
+import { blogPosts, isPostPublished } from "../src/data/blogPosts";
+import { sectionsToHtml } from "./generate-rss";
 import { ACADEMY_COURSE_SEO } from "../src/data/academyCourseSeo";
 import { ACADEMY_SEO } from "../src/data/academySeo";
 import { SANCTIONS_CHECK_SEO, SANCTIONS_LISTS_SEO } from "../src/data/searchSnippets";
@@ -636,6 +637,99 @@ for (const slug of Object.keys(ACADEMY_COURSE_SEO)) {
 }
 if (!routes["/templates"]) REDIRECT_ROUTES["/templates"] = "/academy/templates";
 
+/* ------------------------------------------------------------------ */
+/*  Readable page text in the initial HTML                             */
+/*  Crawlers see each page's real text without running JavaScript.    */
+/*  Pages: snapshot of the rendered text (scripts/snapshot_page_text.py */
+/*  -> src/data/prerenderedPageText.json). Blog posts: rendered from    */
+/*  src/data/blogPosts.ts, only once released. React replaces this     */
+/*  block as soon as the app starts.                                   */
+/* ------------------------------------------------------------------ */
+function loadPageText(): Record<string, string> {
+  const candidates = [
+    typeof __dirname !== "undefined" ? path.resolve(__dirname, "../src/data/prerenderedPageText.json") : "",
+    path.resolve(process.cwd(), "src/data/prerenderedPageText.json"),
+  ].filter(Boolean);
+  const file = candidates.find((f) => fs.existsSync(f));
+  if (!file) {
+    console.warn("[seo-prerender] prerenderedPageText.json not found — pages get title and summary only");
+    return {};
+  }
+  return JSON.parse(fs.readFileSync(file, "utf-8"));
+}
+const PAGE_TEXT = loadPageText();
+
+const SITE_LINKS: Array<[string, string]> = [
+  ["/", "Home"],
+  ["/platform/suite", "Compliance Suite"],
+  ["/screening-monitoring", "Screening & Monitoring"],
+  ["/enterprise-aml-screening", "Enterprise Screening"],
+  ["/products/worldid", "WorldID"],
+  ["/pricing", "Pricing"],
+  ["/academy", "Academy"],
+  ["/sanctions-check", "Free sanctions check"],
+  ["/resources/sanctions-lists", "Sanctions lists"],
+  ["/blog", "Blog"],
+  ["/contact-sales", "Contact sales"],
+];
+const FOOTER_LINKS: Array<[string, string]> = [
+  ["/about", "About"],
+  ["/industries", "Industries"],
+  ["/alternatives", "Alternatives"],
+  ["/resources/glossary", "Glossary"],
+  ["/faq", "FAQ"],
+  ["/privacy", "Privacy"],
+  ["/terms", "Terms"],
+];
+
+function linkList(links: Array<[string, string]>, label: string): string {
+  const items = links.map(([href, text]) => `<a href="${href}" style="margin-right:1rem">${escapeHtmlAttr(text)}</a>`).join("");
+  return `<nav aria-label="${label}" style="margin:0 0 1.5rem">${items}</nav>`;
+}
+
+function wrapBody(contentHtml: string): string {
+  return [
+    `<div data-prerendered style="max-width:72rem;margin:0 auto;padding:1.5rem;line-height:1.6;color:hsl(var(--foreground));background:hsl(var(--background))">`,
+    linkList(SITE_LINKS, "Site"),
+    `<main>${contentHtml}</main>`,
+    `<footer style="margin-top:2rem">${linkList(FOOTER_LINKS, "Footer")}<p>© WorldAML — operated by Infocredit Group.</p></footer>`,
+    `</div>`,
+  ].join("\n");
+}
+
+/** Readable body HTML for a page route (title + summary when no snapshot exists). */
+export function pageBodyHtml(route: string): string {
+  const meta = routes[route];
+  const snapshot = PAGE_TEXT[route];
+  let content = snapshot && snapshot.trim().length > 0 ? snapshot : "";
+  if (!content && meta) {
+    content = `<h1>${escapeHtmlAttr(meta.h1)}</h1><p>${escapeHtmlAttr(meta.description)}</p>`;
+  } else if (meta && !/<h1[ >]/.test(content)) {
+    content = `<h1>${escapeHtmlAttr(meta.h1)}</h1>${content}`;
+  }
+  return wrapBody(content);
+}
+
+/** Readable body HTML for a blog post — full article once released, title only before. */
+export function blogBodyHtml(post: (typeof blogPosts)[number], now: Date = new Date()): string {
+  if (!isPostPublished(post, now)) {
+    return `<h1 style="position:absolute;left:-9999px">${escapeHtmlAttr(post.title)}</h1>`;
+  }
+  const byline = [post.category, post.date, post.author].filter(Boolean).map((v) => escapeHtmlAttr(String(v))).join(" · ");
+  const content = [
+    `<article>`,
+    `<p><a href="/blog">WorldAML Blog</a> · ${byline}</p>`,
+    `<h1>${escapeHtmlAttr(post.title)}</h1>`,
+    `<p>${escapeHtmlAttr(post.description)}</p>`,
+    sectionsToHtml(post.content ?? []),
+    `</article>`,
+    `<p><a href="/blog">More compliance articles</a> · <a href="/contact-sales">Talk to our team</a></p>`,
+  ].join("\n");
+  return wrapBody(content);
+}
+
+const HIDDEN_H1 = /<h1 style="position:absolute;left:-9999px">[^<]*<\/h1>/;
+
 /** Every path that gets its own build-time HTML (for tests and logging). */
 export const PRERENDERED_PATHS = (): string[] => [...Object.keys(routes), ...blogPosts.map((p) => `/blog/${p.slug}`)];
 export const RETIRED_PATHS = (): string[] => Object.keys(REDIRECT_ROUTES);
@@ -717,10 +811,7 @@ export function seoPrerender(): Plugin {
         } else {
           html = html.replace("</head>", `  ${ogBlock.join("\n  ")}\n  </head>`);
         }
-        html = html.replace(
-          /<h1 style="position:absolute;left:-9999px">[^<]*<\/h1>/,
-          `<h1 style="position:absolute;left:-9999px">${meta.h1}</h1>`
-        );
+        html = html.replace(HIDDEN_H1, () => pageBodyHtml(route));
 
         const routeDir = path.join(distDir, route);
         fs.mkdirSync(routeDir, { recursive: true });
@@ -741,6 +832,7 @@ export function seoPrerender(): Plugin {
         rootHtml = rootHtml.replace("</head>", `  <meta data-rh="true" name="description" content="${rootMeta.description}" />\n  </head>`);
       }
       rootHtml = rootHtml.replace("</head>", `  <link data-rh="true" rel="canonical" href="${BASE_URL}/" />\n  </head>`);
+      rootHtml = rootHtml.replace(HIDDEN_H1, () => pageBodyHtml("/"));
       fs.writeFileSync(path.join(distDir, "index.html"), rootHtml, "utf-8");
 
       // --- Per-blog-post HTML with unique OG image ---
@@ -808,10 +900,7 @@ export function seoPrerender(): Plugin {
           html = html.replace("</head>", `  ${ogBlock.join("\n  ")}\n  </head>`);
         }
 
-        html = html.replace(
-          /<h1 style="position:absolute;left:-9999px">[^<]*<\/h1>/,
-          `<h1 style="position:absolute;left:-9999px">${escapeHtmlAttr(post.title)}</h1>`
-        );
+        html = html.replace(HIDDEN_H1, () => blogBodyHtml(post));
 
         const postDir = path.join(distDir, "blog", post.slug);
         fs.mkdirSync(postDir, { recursive: true });
