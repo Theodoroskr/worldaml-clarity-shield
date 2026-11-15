@@ -33,6 +33,9 @@ EXTRACT = r"""
     const el = node;
     if (SKIP.has(el.tagName) || isHidden(el)) return "";
     if (el.getAttribute("role") === "dialog" || el.getAttribute("role") === "navigation") return "";
+    // An accordion panel left open by the expand step: its saved copy is used instead.
+    if (el.getAttribute("role") === "region" && !el.hasAttribute("data-snap-clone") &&
+        el.parentElement && el.parentElement.querySelector(":scope > [data-snap-clone]")) return "";
     const inner = Array.from(el.childNodes).map(conv).join("").replace(/\s+/g, " ");
     if (!inner.trim()) return "";
     if (ALLOWED.has(el.tagName)) {
@@ -76,6 +79,24 @@ async def grab(context, route, results, sem):
             except Exception:
                 pass
             await page.wait_for_timeout(800)
+            # Accordion answers (FAQs) only exist while open: open each one and
+            # keep a copy so closed answers still make it into the snapshot.
+            triggers = await page.query_selector_all('main h3[data-orientation] > button[aria-expanded="false"]')
+            for t in triggers:
+                try:
+                    await t.click(timeout=2000)
+                    await page.wait_for_timeout(350)
+                    await page.evaluate("""(btn) => {
+                      const id = btn.getAttribute('aria-controls');
+                      const region = id && document.getElementById(id);
+                      if (!region) return;
+                      const clone = region.cloneNode(true);
+                      clone.setAttribute('data-snap-clone', '');
+                      clone.removeAttribute('id');
+                      region.parentElement.appendChild(clone);
+                    }""", t)
+                except Exception:
+                    pass
             data = await page.evaluate(EXTRACT)
             if data["url"].rstrip("/") != route.rstrip("/") and route != "/":
                 print(f"REDIRECTED {route} -> {data['url']}")
