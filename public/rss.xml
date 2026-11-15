@@ -6,9 +6,41 @@
   <atom:link href="https://worldaml.com/rss.xml" rel="self" type="application/rss+xml" />
   <description>Practical AML, KYC/KYB, sanctions and regulatory compliance analysis from the WorldAML team.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 12 Nov 2026 21:22:39 GMT</lastBuildDate>
-  <pubDate>Sun, 21 Jun 2026 00:00:00 GMT</pubDate>
+  <lastBuildDate>Sun, 15 Nov 2026 22:07:14 GMT</lastBuildDate>
+  <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
   <generator>WorldAML RSS Generator</generator>
+  <item>
+    <title>How to Choose an AML Screening Provider: 12 Questions to Ask Before You Sign</title>
+    <link>https://worldaml.com/blog/how-to-choose-aml-screening-provider</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/how-to-choose-aml-screening-provider</guid>
+    <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[A buyer's guide to sanctions, PEP and adverse media screening vendors: the 12 questions that reveal data coverage, false-positive rates, audit evidence, integration effort and total cost.]]></description>
+    <content:encoded><![CDATA[<p>Most AML screening tools look the same in a demo: a search box, a list of matches and a risk score. The differences that matter — how complete the data is, how many false alerts your team will clear every day, and whether you can prove to a regulator what happened to an alert eight months ago — only show up once you are live. These 12 questions help you find them before you sign.</p>
+<h2>Scope: what must the tool actually cover?</h2>
+<p>Start with your obligations, not the vendor's feature list. Write down the jurisdictions you operate in, the customer types you onboard (individuals, companies, beneficial owners, counterparties) and the points at which you must screen: onboarding, ongoing monitoring and payments.</p>
+<ol><li>Which sanctions, PEP and watchlists are covered — by name? Ask for the source list, not a headline count. 'Global coverage' should include the domestic lists of every market you operate in, not only OFAC, the EU, the UN and the UK.</li><li>How quickly are list changes reflected? Ask for the typical time between an authority publishing an update and the change being searchable, and what happens to customers you have already screened.</li><li>Does screening reach beneficial owners, directors and connected parties, or only the name you type in? Ownership-based sanctions risk sits in the structure, not just the customer record.</li></ol>
+<h2>Data quality: where does it come from?</h2>
+<ol><li>Is the data collected in-house, licensed from a third party, or scraped? Each model is valid, but you need to know who is accountable for accuracy.</li><li>What identifiers does each record carry? Dates of birth, nationalities, passport numbers and company registration numbers are what let your team discount a false match quickly.</li><li>How are PEPs defined and kept current? Ask how relatives and close associates are captured and how often PEP profiles are reviewed.</li></ol>
+<h2>Matching: how many false alerts will you clear?</h2>
+<p>False positives are the hidden cost of screening. A tool tuned too loosely buries analysts in alerts; one tuned too tightly misses a sanctioned name with two letters changed — exactly the test regulators like to run.</p>
+<ol><li>Will the vendor run a sample of your own customer names through the system before you buy? A false-positive rate measured on the vendor's demo data tells you very little.</li><li>Can you see why each match was returned — which part of the name matched, and whether date of birth or nationality agreed? Explainable matching speeds up review and makes tuning defensible.</li><li>How does the engine handle transliteration, name order and non-Latin scripts? Shared-token collisions on Arabic, Chinese and Slavic names are the most common source of noise.</li></ol>
+<h2>Evidence, integration and cost</h2>
+<ol><li>Can every decision be reconstructed later? You need the list version used, every match returned, who cleared it, when and why — kept for at least five years and exportable for an audit.</li><li>How will it connect to your onboarding and payment flows? Ask for API documentation, webhook support, batch re-screening and realistic implementation timelines.</li><li>What is the full annual cost? Include per-search or per-entity fees, monitoring charges, seat licences, set-up fees and the price of adding a jurisdiction later.</li></ol>
+<table><thead><tr><th>Area</th><th>Red flag in a vendor answer</th></tr></thead><tbody><tr><td>Coverage</td><td>A list count with no named sources</td></tr><tr><td>Updates</td><td>'Daily' with no answer on how existing customers are re-screened</td></tr><tr><td>Matching</td><td>Refuses to test on your own data</td></tr><tr><td>Evidence</td><td>Match history is overwritten when lists change</td></tr><tr><td>Cost</td><td>Pricing only available after a long sales process</td></tr></tbody></table>
+<h2>Run a short pilot before committing</h2>
+<p>The most reliable way to compare providers is a parallel run: screen the same few thousand historical customers through each shortlisted tool and compare alert volumes, true matches found and the time your analysts spend per alert. Two to four weeks is usually enough.</p>
+<blockquote><p>WorldAML Suite screens against 1,900+ global lists, shows why each match was returned and keeps a full decision history for audits. See the sources we cover at /resources/sanctions-lists or request a pilot at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/how-to-choose-aml-screening-provider">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Sanctions</category>
+    <category>AML screening</category>
+    <category>vendor selection</category>
+    <category>sanctions screening</category>
+    <category>PEP screening</category>
+    <category>RFP</category>
+    <category>AML software</category>
+  </item>
   <item>
     <title>LexisNexis WorldCompliance vs LSEG World-Check: A 2026 Comparison</title>
     <link>https://worldaml.com/blog/worldcompliance-vs-world-check</link>
