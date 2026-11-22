@@ -1,11 +1,11 @@
 {
-  "anchor": "2026-11-15T22:20:44.201Z",
+  "anchor": "2026-11-22T19:25:10.656Z",
   "totalArticles": 42,
-  "releasedCount": 19,
-  "upcomingCount": 23,
+  "releasedCount": 21,
+  "upcomingCount": 21,
   "nextRelease": {
-    "date": "2026-11-17T00:00:00.000Z",
-    "title": "The EU AML Package and AMLA: What Changes Before 10 July 2027",
-    "slug": "eu-aml-package-amla-2027-guide"
+    "date": "2026-11-24T00:00:00.000Z",
+    "title": "AML Compliance for Fintechs and Payment Institutions: A Practical Guide",
+    "slug": "aml-compliance-fintech-payment-institutions"
   }
 }

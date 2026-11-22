@@ -6,9 +6,67 @@
   <atom:link href="https://worldaml.com/rss.xml" rel="self" type="application/rss+xml" />
   <description>Practical AML, KYC/KYB, sanctions and regulatory compliance analysis from the WorldAML team.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 15 Nov 2026 22:20:44 GMT</lastBuildDate>
-  <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+  <lastBuildDate>Sun, 22 Nov 2026 19:25:10 GMT</lastBuildDate>
+  <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
   <generator>WorldAML RSS Generator</generator>
+  <item>
+    <title>How to Become an AML Analyst: Skills, Certifications and Career Path</title>
+    <link>https://worldaml.com/blog/how-to-become-aml-analyst</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/how-to-become-aml-analyst</guid>
+    <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[What AML analysts do, the skills employers look for, which certifications help, and how a career can progress from KYC analyst to MLRO — with free ways to get started.]]></description>
+    <content:encoded><![CDATA[<p>Anti-money laundering is one of the few areas of finance where demand for people keeps growing regardless of the economic cycle. Banks, payment firms, crypto exchanges, gaming operators, accountants and law firms all need people who can spot suspicious activity and document their decisions. Here is what the job involves and how to get into it.</p>
+<h2>What an AML analyst does day to day</h2>
+<ul><li>Reviews new customers: checks identity documents, company structures and beneficial owners (KYC and KYB).</li><li>Clears screening alerts: decides whether a sanctions or PEP match is the same person or a false positive, and records why.</li><li>Investigates transaction monitoring alerts: looks at account activity, source of funds and customer behaviour to decide whether something is unusual.</li><li>Escalates suspicions: writes clear internal reports so the MLRO can decide whether to file a suspicious activity report.</li><li>Supports periodic reviews and remediation projects when customer files need to be brought up to date.</li></ul>
+<h2>The skills employers look for</h2>
+<table><thead><tr><th>Skill</th><th>Why it matters</th></tr></thead><tbody><tr><td>Attention to detail</td><td>Most alerts are cleared or escalated on small inconsistencies — a date, an address, an ownership percentage</td></tr><tr><td>Clear writing</td><td>Every decision must be documented so that an auditor can understand it months later</td></tr><tr><td>Investigative curiosity</td><td>Good analysts ask why money moved, not only whether a rule was triggered</td></tr><tr><td>Regulatory knowledge</td><td>You need to know what the law requires: due diligence levels, reporting duties, record keeping</td></tr><tr><td>Data confidence</td><td>Spreadsheets, case management tools and basic data analysis are part of daily work</td></tr></tbody></table>
+<h2>Do you need a degree or certification?</h2>
+<p>Many analysts start without a specialist degree; law, finance, criminology and languages backgrounds are all common. What helps most is showing that you understand the fundamentals before your first interview. An entry-level certificate gives you the vocabulary — risk-based approach, CDD and EDD, typologies, SARs — and a credential you can list on your CV.</p>
+<p>Experienced professionals often add a recognised industry qualification later, such as ACAMS's CAMS or one of the International Compliance Association's AML certificates and diplomas. These carry fees and study time, so most people take them once they are already working in compliance, often with employer support.</p>
+<h2>A typical career path</h2>
+<ol><li>KYC or onboarding analyst — learning documents, due diligence and screening.</li><li>Transaction monitoring or EDD analyst — investigating alerts and high-risk customers.</li><li>Senior analyst or investigator — complex cases, quality checks, mentoring.</li><li>Team lead or compliance manager — owning processes, metrics and training.</li><li>Deputy MLRO or MLRO — personal regulatory responsibility for the firm's AML framework.</li></ol>
+<h2>How to stand out when applying</h2>
+<ul><li>Complete a free fundamentals course and add the certificate link to your CV and LinkedIn profile.</li><li>Learn one sector well — payments, crypto, gaming or banking — and the typologies that come with it.</li><li>Practise writing a short case summary: facts, red flags, what you checked and your recommendation.</li><li>Follow regulatory news from FATF and your national regulator so you can talk about current issues.</li></ul>
+<blockquote><p>Start with WorldAML Academy's free AML Fundamentals course: pass the final assessment with 80% or more to earn a verifiable, CPD-accredited certificate you can share with employers. Begin at /academy/aml-fundamentals.</p></blockquote>
+<p><a href="https://worldaml.com/blog/how-to-become-aml-analyst">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>AML Compliance</category>
+    <category>AML careers</category>
+    <category>AML analyst</category>
+    <category>KYC analyst</category>
+    <category>AML certification</category>
+    <category>MLRO</category>
+    <category>compliance jobs</category>
+  </item>
+  <item>
+    <title>The EU AML Package and AMLA: What Changes Before 10 July 2027</title>
+    <link>https://worldaml.com/blog/eu-aml-package-amla-2027-guide</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/eu-aml-package-amla-2027-guide</guid>
+    <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[What the EU Anti-Money Laundering Regulation, the sixth directive and the new AMLA authority mean for obliged entities — key dates, new rules and a readiness checklist for 2027.]]></description>
+    <content:encoded><![CDATA[<p>For the first time, the EU will have one set of anti-money laundering rules that applies directly in every Member State. The EU AML package — a Regulation (AMLR), a sixth Directive (AMLD6) and the Regulation creating the Anti-Money Laundering Authority (AMLA) — applies from 10 July 2027. With fewer than eight months to go, here is what changes and what firms should be doing now.</p>
+<h2>The three parts of the package</h2>
+<table><thead><tr><th>Instrument</th><th>What it does</th></tr></thead><tbody><tr><td>AML Regulation (AMLR)</td><td>The single rulebook: customer due diligence, beneficial ownership, reporting and internal controls, directly applicable without national transposition</td></tr><tr><td>Sixth AML Directive (AMLD6)</td><td>Rules for national supervisors, financial intelligence units and registers, transposed into national law</td></tr><tr><td>AMLA Regulation</td><td>Creates the EU Authority for Anti-Money Laundering and Countering the Financing of Terrorism, based in Frankfurt</td></tr></tbody></table>
+<h2>What AMLA does — and when</h2>
+<p>AMLA began operating in summer 2025 and took over the European Banking Authority's AML mandates in January 2026. It is writing the technical standards that fill in the detail of the single rulebook, coordinating national supervisors and supporting cooperation between financial intelligence units.</p>
+<p>From 2028, AMLA will directly supervise up to 40 of the highest-risk financial institutions or groups. Firms operating in at least six Member States are eligible, and the first selection round takes place in 2027 based on each group's residual risk profile. Everyone else stays with their national supervisor, but under the same rulebook.</p>
+<h2>Key changes for obliged entities</h2>
+<ul><li>One rulebook: national gold-plating of due diligence rules is largely replaced by directly applicable EU requirements, which helps firms operating across borders.</li><li>Targeted financial sanctions: firms must assess and control the risk of sanctions evasion, not only money laundering and terrorist financing.</li><li>Beneficial ownership: the 25% ownership threshold is harmonised and ownership and control structures must be understood in more depth, with more detailed register data.</li><li>Cash limit: an EU-wide cap of €10,000 on cash payments for goods and services, with Member States free to set a lower limit.</li><li>New obliged entities: crypto-asset service providers are fully in scope, and top-tier professional football clubs and agents follow later in the transition.</li><li>Ongoing due diligence: customer information must be kept up to date on a risk basis, with higher-risk customers reviewed more often.</li></ul>
+<h2>A readiness checklist for 2027</h2>
+<ol><li>Map your current policies against the AMLR and record every gap — especially where your national rules differed from the new EU standard.</li><li>Add sanctions-evasion risk to your business-wide risk assessment and show how your controls address it.</li><li>Review beneficial ownership procedures for complex and multi-layered structures, and plan how you will report discrepancies to central registers.</li><li>Check that customer files can be refreshed on a risk-based schedule, and estimate the remediation volume for files that fall short.</li><li>Follow AMLA's consultations on draft technical standards; final texts will set the detail for due diligence, risk assessment and supervision.</li><li>If you operate in six or more Member States, prepare for the data requests national supervisors use to assess eligibility for direct supervision.</li></ol>
+<blockquote><p>Our EU AML Training Course covers the AMLR, AMLD6 and AMLA in depth — see /academy/aml-europe. For teams preparing systems, WorldAML Suite combines screening, monitoring and case management with a full audit trail: /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/eu-aml-package-amla-2027-guide">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Regulatory Updates</category>
+    <category>AMLA</category>
+    <category>AMLR</category>
+    <category>AMLD6</category>
+    <category>EU AML package</category>
+    <category>single rulebook</category>
+    <category>EU regulation</category>
+  </item>
   <item>
     <title>How to Choose an AML Screening Provider: 12 Questions to Ask Before You Sign</title>
     <link>https://worldaml.com/blog/how-to-choose-aml-screening-provider</link>

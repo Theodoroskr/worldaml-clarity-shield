@@ -386,6 +386,16 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://worldaml.com/blog/how-to-become-aml-analyst</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/eu-aml-package-amla-2027-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://worldaml.com/blog/how-to-choose-aml-screening-provider</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

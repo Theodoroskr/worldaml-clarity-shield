@@ -31,7 +31,8 @@ EXTRACT = r"""
     if (node.nodeType === 3) return esc(node.textContent.replace(/\s+/g, " "));
     if (node.nodeType !== 1) return "";
     const el = node;
-    if (SKIP.has(el.tagName) || isHidden(el)) return "";
+    // SVG elements keep lowercase tag names (e.g. <style> inside an inline <svg>).
+    if (SKIP.has(el.tagName.toUpperCase()) || el instanceof SVGElement || isHidden(el)) return "";
     if (el.getAttribute("role") === "dialog" || el.getAttribute("role") === "navigation") return "";
     // An accordion panel left open by the expand step: its saved copy is used instead.
     if (el.getAttribute("role") === "region" && !el.hasAttribute("data-snap-clone") &&

@@ -17,6 +17,15 @@ describe("readable text in each page's first download", () => {
     expect(missing).toEqual([]);
   });
 
+  it("contains no drawing or style code from the page", () => {
+    const withStyleCode = Object.keys(pageText).filter((route) => /@keyframes|@media|animation:\s/.test(pageText[route]));
+    expect(withStyleCode).toEqual([]);
+  });
+
+  it("starts the homepage text with its headline", () => {
+    expect(pageText["/"].startsWith("<h1>")).toBe(true);
+  });
+
   it("shows the Suite page's real text and links, not just its title", () => {
     const body = pageBodyHtml("/platform/suite");
     expect(body).toContain("<h1>WorldAML Suite</h1>");
