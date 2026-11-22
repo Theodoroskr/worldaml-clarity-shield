@@ -7,7 +7,8 @@ export type NewsCategory =
   | "Regulatory Updates" 
   | "Sanctions & Enforcement" 
   | "AML & Financial Crime" 
-  | "GCC Regulatory Updates";
+  | "GCC Regulatory Updates"
+  | "International Business";
 
 export type TrustTier = "A" | "B" | "C";
 
@@ -44,6 +45,10 @@ const categoryLinks: Record<NewsCategory, { label: string; href: string | null }
     { label: "Industries", href: "/industries" },
     { label: "WorldAML API", href: "/api" },
   ],
+  "International Business": [
+    { label: "Industries", href: "/industries" },
+    { label: "Screening & Monitoring", href: "/screening-monitoring" },
+  ],
 };
 
 const categoryColors: Record<NewsCategory, string> = {
@@ -51,6 +56,7 @@ const categoryColors: Record<NewsCategory, string> = {
   "Sanctions & Enforcement": "bg-red-100 text-red-800 border-red-200",
   "AML & Financial Crime": "bg-amber-100 text-amber-800 border-amber-200",
   "GCC Regulatory Updates": "bg-emerald-100 text-emerald-800 border-emerald-200",
+  "International Business": "bg-slate-100 text-slate-800 border-slate-200",
 };
 
 interface NewsCardProps {

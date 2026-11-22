@@ -9,6 +9,7 @@ const VALID_CATEGORIES: NewsCategory[] = [
   "Sanctions & Enforcement",
   "AML & Financial Crime",
   "GCC Regulatory Updates",
+  "International Business",
 ];
 
 /**

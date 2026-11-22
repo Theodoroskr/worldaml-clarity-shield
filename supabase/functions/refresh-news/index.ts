@@ -5,7 +5,8 @@ type Category =
   | "Regulatory Updates"
   | "Sanctions & Enforcement"
   | "AML & Financial Crime"
-  | "GCC Regulatory Updates";
+  | "GCC Regulatory Updates"
+  | "International Business";
 
 interface FeedConfig {
   url: string;
@@ -46,6 +47,8 @@ const FEEDS: FeedConfig[] = [
   // Regulatory Updates
   { url: "https://www.eba.europa.eu/news-press/news/rss.xml", source: "European Banking Authority", category: "Regulatory Updates" },
   { url: "https://www.esma.europa.eu/rss.xml", source: "European Securities and Markets Authority", category: "Regulatory Updates" },
+  // International Business
+  { url: "https://bhubnetwork.com/rss/international.xml", source: "BHub Network", category: "International Business" },
   // Category web searches (fills gaps the direct feeds do not cover, incl. the GCC)
   ...SEARCHES.map(({ query, category }) => ({
     url: searchFeedUrl(query),
@@ -97,11 +100,23 @@ function tag(block: string, name: string): string {
   return match ? decode(match[1]) : "";
 }
 
+// decode() strips URLs from text, so addresses get their own light clean-up.
+function decodeUrl(raw: string): string {
+  return raw
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/gi, "&")
+    .trim();
+}
+
 function link(block: string): string {
   const plain = block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
-  if (plain && plain[1].trim()) return decode(plain[1]);
+  if (plain && /^https?:\/\//.test(decodeUrl(plain[1]))) return decodeUrl(plain[1]);
   const href = block.match(/<link[^>]*href=["']([^"']+)["']/i);
-  return href ? href[1] : "";
+  if (href) return href[1];
+  // Some copies of a feed drop <link> but keep the story address in <guid>.
+  const guid = block.match(/<guid[^>]*>([\s\S]*?)<\/guid>/i);
+  const guidUrl = guid ? decodeUrl(guid[1]) : "";
+  return /^https?:\/\//.test(guidUrl) ? guidUrl : "";
 }
 
 function toIsoDate(raw: string): string {
@@ -236,7 +251,8 @@ async function parseFeed(config: FeedConfig) {
       tags: extractTags(`${title} ${body}`),
       trust_tier: config.source ? "A" : "B",
     };
-  }).filter((item) => item.title && item.source_url);
+  // Skip stories without their own address: they would all share the feed URL and overwrite each other.
+  }).filter((item) => item.title && item.source_url && item.source_url !== config.url);
 }
 
 Deno.serve(async (req) => {
@@ -280,7 +296,8 @@ Deno.serve(async (req) => {
       }
       const { error } = await supabase
         .from("news_updates")
-        .upsert(items, { onConflict: "source_url" });
+        // One row per link: a feed that repeats a story would otherwise fail the whole batch.
+        .upsert([...new Map(items.map((item) => [item.source_url, item])).values()], { onConflict: "source_url" });
       if (error) throw new Error(error.message);
       perFeed[config.url] = items.length;
       stored += items.length;

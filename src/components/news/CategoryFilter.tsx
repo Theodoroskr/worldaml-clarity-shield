@@ -9,6 +9,7 @@ const categories: FilterCategory[] = [
   "Sanctions & Enforcement",
   "AML & Financial Crime",
   "GCC Regulatory Updates",
+  "International Business",
 ];
 
 interface CategoryFilterProps {
