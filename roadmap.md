@@ -1,5 +1,8 @@
 # Roadmap
 
+## HostingB2B demo
+- [ ] Invite George Sarris to a 14-day Screening trial with 10 searches and 5 monitored entities; blocked until a platform administrator is signed in. The connected account has no admin role; no invite or company was created.
+
 - [x] Wire real quote requests + billing into the business account (quote offer → Stripe checkout → provisioned access)
 - [x] Add a link from WorldAML Screening back to WorldAML Business (sidebar tab / button)
 

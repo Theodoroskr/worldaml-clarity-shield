@@ -1,6 +1,6 @@
 // WorldAML admin: invite a client user, attach them to a Suite company,
 // switch on chosen modules and set screening search / monitoring limits.
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2.110.2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { isFreeEmail } from "../_shared/orgCreationPolicy.ts";
