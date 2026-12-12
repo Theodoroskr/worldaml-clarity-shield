@@ -78,7 +78,8 @@ vi.mock("@/integrations/supabase/client", () => {
 });
 
 // Import AFTER mocks so the provider sees the mocked client.
-import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { AuthProvider } from "@/contexts/AuthProvider";
+import { useAuth } from "@/contexts/AuthContext";
 
 function AuthProbe() {
   const { user, profile } = useAuth();

@@ -1,7 +1,10 @@
 # Roadmap
 
+## Dashboard sign-in crash
+- [x] Separate the shared authentication context from the live-updating provider; authentication regression tests, signed-in Business dashboard, Team navigation, reload, and two live provider updates passed.
+
 ## HostingB2B demo
-- [ ] Invite George Sarris to a 14-day Screening trial with 10 searches and 5 monitored entities; blocked until a platform administrator is signed in. The connected account has no admin role; no invite or company was created.
+- [x] Invited George Sarris to HostingB2B’s 14-day Screening trial with 10 searches and 5 monitored entities; saved subscription verified, ends 26 December 2026.
 
 - [x] Wire real quote requests + billing into the business account (quote offer → Stripe checkout → provisioned access)
 - [x] Add a link from WorldAML Screening back to WorldAML Business (sidebar tab / button)
