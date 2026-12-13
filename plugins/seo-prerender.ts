@@ -153,10 +153,10 @@ const routes: Record<string, RouteMeta> = {
     h1: "WorldAML Compliance Platform",
   },
   "/platform/suite": {
-    title: "Compliance Suite — End-to-End Compliance Workspace",
+    title: "WorldAML Suite — KYC, AML, Risk & Reporting",
     description:
-      "All-in-one compliance workspace: customer onboarding, screening, risk assessment, case management and regulatory reporting in a single interface.",
-    h1: "WorldAML Compliance Suite",
+      "WorldAML Suite: KYC/KYB onboarding, AML screening, risk decisioning, transaction monitoring, and regulatory reporting in one platform.",
+    h1: "WorldAML Suite",
   },
   "/platform/api": {
     title: "Compliance API — Programmatic Screening & Verification",
