@@ -14,3 +14,7 @@
 - Academy live-data tests (src/test/helpers/academyTestClient.ts) read module counts via the public get_academy_module_counts lookup and run the admin-only answer-key audit only with an admin session (ACADEMY_ADMIN_ACCESS_TOKEN or a `lovable auth-session` file), skipping otherwise. Why: course content is access-gated, so signed-out reads looked like empty courses.
 - admin-provision-client pins a client version supporting the shared /cors export; older versions prevent startup.
 - Keep AuthContext/useAuth in a non-component module and AuthProvider in its component-only module so React refresh does not replace context beneath mounted consumers.
+- Edge functions pick a Stripe customer from ids stored on the account; an email match is allowed only when hasProvenEmail (supabase/functions/_shared/privacy.ts) is true, and guest emails never select one. Why: a password sign-up does not prove ownership of the mailbox.
+- Edge function logs print addresses through maskEmail, never raw. Why: logs outlive the user's session.
+- Admin-only SECURITY DEFINER functions check has_role (or the service role) inside the body and revoke EXECUTE from PUBLIC and anon; browser-facing tables guard decision columns with invoker triggers keyed on current_user. Why: grants alone left admin actions callable by anyone.
+- Paid access is activated only for a Stripe session that is complete AND paid (zero-total only with an active subscription), started by the same user. Why: "complete" alone can be unpaid.
