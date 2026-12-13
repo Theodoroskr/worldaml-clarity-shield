@@ -1,3 +1,4 @@
+import { HOME_SEO } from "@/data/searchSnippets";
 import SEO from "@/components/SEO";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -15,8 +16,8 @@ const Index = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-       title="AML, KYC & Sanctions Screening Platform"
-       description="Enterprise AML sanctions, PEP, adverse media & KYC/KYB screening across 1,900+ global lists. Trusted by US, UK, EU and UAE compliance teams."
+        title={HOME_SEO.title}
+        description={HOME_SEO.description}
         canonical="/"
         structuredData={[
           {

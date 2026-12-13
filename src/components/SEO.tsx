@@ -69,7 +69,8 @@ const SEO = ({ title, description, canonical, noindex = false, ogType = "website
   const baseTitle = title
     .replace(/\s*[|\-–—]\s*WorldAML(\s+(Academy|Screening|Partner Portal))?\s*$/i, "")
     .trim() || title;
-  const fullTitle = baseTitle === SITE_NAME ? baseTitle : `${baseTitle} | ${SITE_NAME}`;
+  // A title that already leads with the brand is not given the brand suffix again.
+  const fullTitle = baseTitle === SITE_NAME || /^WorldAML\b/i.test(baseTitle) ? baseTitle : `${baseTitle} | ${SITE_NAME}`;
   const canonicalPath = canonical && !/^https?:\/\//i.test(canonical)
     ? (onAcademy ? stripAcademyPrefix(canonical) : canonical)
     : canonical;

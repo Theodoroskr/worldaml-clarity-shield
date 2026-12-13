@@ -30,3 +30,14 @@ export const SANCTIONS_CHECK_SEO = {
     "Try a free sanctions check with no signup: instant name matching against sample OFAC, EU, UN and UK entries, with a match score and source for each hit.",
   h1: "Free sanctions check — try instant OFAC, EU, UN and UK name matching",
 } as const;
+
+/**
+ * / — the homepage title leads with the brand (the SEO component and the
+ * prerender plugin do not append the site name to a title that already starts
+ * with it). "1,900+" is the standard coverage figure used across the site.
+ */
+export const HOME_SEO = {
+  title: "WorldAML — AML, KYC/KYB & Sanctions Screening Platform",
+  description:
+    "WorldAML screens customers against 1,900+ global sanctions, PEP and adverse media lists, with KYC/KYB onboarding and monitoring for regulated firms.",
+} as const;

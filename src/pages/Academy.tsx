@@ -974,6 +974,10 @@ const Academy = () => {
                 working MLROs. Pass the quiz, download a verifiable certificate, and walk into your next audit with the
                 evidence in hand.
               </p>
+              <p className="max-w-2xl -mt-6 mb-10 text-base text-slate-light/70 leading-relaxed">
+                For compliance officers, MLROs, risk teams and onboarding analysts. Two courses are free — AML
+                Fundamentals and Sanctions Screening Essentials — and specialist courses start at €29.
+              </p>
 
 
               <div className="flex flex-col sm:flex-row gap-3 mb-9">

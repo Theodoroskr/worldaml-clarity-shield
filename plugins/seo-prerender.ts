@@ -17,7 +17,7 @@ import { blogPosts, isPostPublished } from "../src/data/blogPosts";
 import { sectionsToHtml } from "./generate-rss";
 import { ACADEMY_COURSE_SEO } from "../src/data/academyCourseSeo";
 import { ACADEMY_SEO } from "../src/data/academySeo";
-import { SANCTIONS_CHECK_SEO, SANCTIONS_LISTS_SEO } from "../src/data/searchSnippets";
+import { SANCTIONS_CHECK_SEO, SANCTIONS_LISTS_SEO, HOME_SEO } from "../src/data/searchSnippets";
 import { allEUSanctionsRegimes } from "../src/data/euSanctionsRegimes";
 import { coverageData } from "../src/data/worldComplianceSources";
 
@@ -70,10 +70,9 @@ interface RouteMeta {
 /* ------------------------------------------------------------------ */
 const routes: Record<string, RouteMeta> = {
   "/": {
-    title: "AML Sanctions, PEP & Adverse Media Screening Platform",
-    description:
-      "Enterprise-grade financial crime screening infrastructure. KYC, KYB, AML sanctions screening, PEP checks, adverse media monitoring for regulated organisations.",
-    h1: "WorldAML — AML Sanctions, PEP & Adverse Media Screening Platform",
+    title: HOME_SEO.title,
+    description: HOME_SEO.description,
+    h1: HOME_SEO.title,
   },
   "/compliance-software/us": {
     title: "Compliance Software for US Banks & Fintechs",
@@ -821,7 +820,7 @@ export function seoPrerender(): Plugin {
       // Update root index.html
       const rootMeta = routes["/"];
       let rootHtml = indexHtml;
-      const rootTitle = `${rootMeta.title} | ${SITE_NAME}`;
+      const rootTitle = /^WorldAML\b/i.test(rootMeta.title) ? rootMeta.title : `${rootMeta.title} | ${SITE_NAME}`;
       rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/, `<title>${rootTitle}</title>`);
       if (rootHtml.includes('<meta name="description"')) {
         rootHtml = rootHtml.replace(

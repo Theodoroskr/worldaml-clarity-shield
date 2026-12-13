@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { SANCTIONS_CHECK_SEO, SANCTIONS_LISTS_SEO } from "@/data/searchSnippets";
+import { HOME_SEO, SANCTIONS_CHECK_SEO, SANCTIONS_LISTS_SEO } from "@/data/searchSnippets";
 import { allSources } from "@/data/sanctionsLists";
 import { coverageCategories } from "@/data/coverageStats";
 
@@ -42,5 +42,25 @@ describe("free sanctions check snippet", () => {
   it("does not promise the paid platform's 1,900+ lists for the free tool", () => {
     expect(SANCTIONS_CHECK_SEO.description).not.toMatch(/1,?900/);
     expect(SANCTIONS_CHECK_SEO.title).not.toMatch(/1,?900/);
+  });
+});
+
+describe("homepage snippet", () => {
+  it("leads with the brand and names the platform, within Google's title window", () => {
+    expect(HOME_SEO.title.startsWith("WorldAML")).toBe(true);
+    expect(HOME_SEO.title).toMatch(/AML/);
+    expect(HOME_SEO.title).toMatch(/KYC\/KYB/);
+    expect(HOME_SEO.title).toMatch(/Sanctions Screening/);
+    expect(HOME_SEO.title.length).toBeLessThanOrEqual(TITLE_WINDOW);
+  });
+
+  it("mentions the 1,900+ global lists and fits the description window", () => {
+    expect(HOME_SEO.description).toContain("1,900+");
+    expect(HOME_SEO.description.length).toBeLessThanOrEqual(DESCRIPTION_WINDOW);
+  });
+
+  it("is not reused by the other rewritten pages", () => {
+    expect(HOME_SEO.title).not.toBe(SANCTIONS_LISTS_SEO.title);
+    expect(HOME_SEO.title).not.toBe(SANCTIONS_CHECK_SEO.title);
   });
 });

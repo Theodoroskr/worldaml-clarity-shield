@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { ACADEMY_SEO } from "@/data/academySeo";
+import { ACADEMY_PRICING, FREE_ACADEMY_COURSES } from "@/data/academyPricing";
 
 /** The SEO component appends the site name; the Academy subdomain's is longer. */
 const BRAND_SUFFIXES = [" | WorldAML", " | WorldAML Academy"];
@@ -37,5 +38,17 @@ describe("Academy search snippet", () => {
     expect(shown).toContain("free aml certification");
     expect(shown).toContain("cpd-accredited");
     expect(shown).toContain("verifiable certificate");
+  });
+
+  it("names who the training is for", () => {
+    const shown = ACADEMY_SEO.description.slice(0, DESCRIPTION_WINDOW).toLowerCase();
+    expect(shown).toContain("compliance officers");
+    expect(shown).toContain("mlros");
+  });
+
+  it("states the real number of free courses and the lowest paid price", () => {
+    const lowestEur = Math.min(...Object.values(ACADEMY_PRICING).map((p) => p.eurCents)) / 100;
+    expect(ACADEMY_SEO.description).toContain(`${FREE_ACADEMY_COURSES.size} free`);
+    expect(ACADEMY_SEO.description).toContain(`from €${lowestEur}`);
   });
 });
