@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
-import { safeOrigin } from "../_shared/security.ts";
+import { hasProvenEmail, safeOrigin } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -47,12 +47,39 @@ serve(async (req) => {
     const user = userData.user;
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-    if (customers.data.length === 0) {
-      return errorResponse("No active subscription found for this account.", 404);
+    // Resolve the billing customer from ids recorded for this account when a
+    // payment was activated. The account email alone is not proof of ownership
+    // of a billing record, so it is only used once the mailbox is proven.
+    const candidates: string[] = [];
+    const [{ data: account }, { data: screeningSubs }] = await Promise.all([
+      supabaseClient.from("business_accounts").select("id, stripe_customer_id").eq("user_id", user.id).maybeSingle(),
+      supabaseClient.from("screening_subscriptions").select("stripe_customer_id")
+        .eq("user_id", user.id).not("stripe_customer_id", "is", null).order("updated_at", { ascending: false }).limit(5),
+    ]);
+    if (account?.stripe_customer_id) candidates.push(account.stripe_customer_id as string);
+    for (const row of screeningSubs ?? []) {
+      if (row.stripe_customer_id) candidates.push(row.stripe_customer_id as string);
+    }
+    if (account?.id) {
+      const { data: bizSubs } = await supabaseClient.from("business_subscriptions").select("stripe_customer_id")
+        .eq("business_account_id", account.id).not("stripe_customer_id", "is", null).limit(5);
+      for (const row of bizSubs ?? []) {
+        if (row.stripe_customer_id) candidates.push(row.stripe_customer_id as string);
+      }
     }
 
-    const customerId = customers.data[0].id;
+    let customerId: string | null = null;
+    for (const id of [...new Set(candidates)]) {
+      const c = await stripe.customers.retrieve(id).catch(() => null);
+      if (c && !(c as { deleted?: boolean }).deleted) { customerId = id; break; }
+    }
+    if (!customerId && hasProvenEmail(user)) {
+      const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+      customerId = customers.data[0]?.id ?? null;
+    }
+    if (!customerId) {
+      return errorResponse("No active subscription found for this account.", 404);
+    }
     const origin = safeOrigin(req);
 
     const portalSession = await stripe.billingPortal.sessions.create({

@@ -1,5 +1,6 @@
 import { Resend } from "npm:resend";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -576,7 +577,7 @@ Deno.serve(async (req) => {
           status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      console.log("[setPassword] Password updated for", email);
+      console.log("[setPassword] Password updated for", maskEmail(email));
       // If no templateId, just return success without sending email
       if (!templateId) {
         return new Response(JSON.stringify({ success: true, action: "password_set", email }), {
@@ -621,7 +622,7 @@ Deno.serve(async (req) => {
     const safeName = escapeHtml(recipientName || "");
     let passwordResetLink: string | undefined;
 
-    console.log("Sending upsell email", { recipientEmail, templateId });
+    console.log("Sending upsell email", { recipient: maskEmail(recipientEmail), templateId });
 
     // Consent / eligibility gate for sales-outreach templates
     const isSalesOutreach =
@@ -664,7 +665,7 @@ Deno.serve(async (req) => {
       }
 
       if (!eligibility?.eligible) {
-        console.log("Blocked upsell send", { recipientEmail, eligibility });
+        console.log("Blocked upsell send", { recipient: maskEmail(recipientEmail), eligible: false });
         return new Response(JSON.stringify({
           error: "This user is not eligible for sales outreach.",
           reason: eligibility?.reason ?? "not_eligible",
@@ -676,7 +677,7 @@ Deno.serve(async (req) => {
 
     if (templateId === "password-reset-academy") {
       console.log("[password-reset] Generating recovery link via admin.generateLink", {
-        email: recipientEmail,
+        email: maskEmail(recipientEmail),
         redirectTo: "https://www.worldaml.com/reset-password",
       });
 
@@ -700,7 +701,7 @@ Deno.serve(async (req) => {
       } else {
         passwordResetLink = resetData?.properties?.action_link;
         if (!passwordResetLink) {
-          console.error("[password-reset] generateLink returned no action_link", { email: recipientEmail });
+          console.error("[password-reset] generateLink returned no action_link", { email: maskEmail(recipientEmail) });
           return new Response(JSON.stringify({ error: "Password reset link was not generated" }), {
             status: 500,
             headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -708,7 +709,7 @@ Deno.serve(async (req) => {
         }
         const linkUrl = passwordResetLink ? new URL(passwordResetLink) : null;
         console.log("[password-reset] generateLink SUCCESS", {
-          email: recipientEmail,
+          email: maskEmail(recipientEmail),
           linkHost: linkUrl?.host,
           linkPath: linkUrl?.pathname,
           hasToken: !!linkUrl?.searchParams.get("token"),

@@ -137,7 +137,17 @@ serve(async (req) => {
     }
 
     const body = await req.json();
-    const { to, name, productName, helpContext, ctaUrl, ctaLabel, reference } = body;
+    const { to, ctaUrl } = body;
+    // Free-text fields are reduced to short plain text (no links or markup).
+    const plain = (v: unknown, max: number) =>
+      typeof v === "string"
+        ? v.replace(/https?:\/\/\S+|www\.\S+/gi, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max)
+        : "";
+    const name = plain(body.name, 60);
+    const productName = plain(body.productName, 80);
+    const helpContext = plain(body.helpContext, 400) || undefined;
+    const ctaLabel = plain(body.ctaLabel, 40) || undefined;
+    const reference = plain(body.reference, 120) || undefined;
 
     if (!to || typeof to !== "string") {
       return new Response(JSON.stringify({ error: "'to' email address is required" }), {
@@ -145,7 +155,7 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    if (!productName || typeof productName !== "string") {
+    if (!productName) {
       return new Response(JSON.stringify({ error: "'productName' is required" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

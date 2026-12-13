@@ -26,7 +26,18 @@ async function resolveOrganisation(
   account: { id?: string; organisation_id?: string | null; company_name?: string | null } | null,
   contactEmail: string,
 ): Promise<string> {
-  if (account?.organisation_id) return account.organisation_id;
+  // Trust the organisation on the business account only when the buyer really
+  // belongs to it; otherwise fall through and resolve it from memberships.
+  if (account?.organisation_id) {
+    const [{ data: orgMember }, { data: productMember }] = await Promise.all([
+      admin.from("suite_org_members").select("user_id")
+        .eq("organization_id", account.organisation_id).eq("user_id", userId).limit(1).maybeSingle(),
+      admin.from("product_members").select("user_id")
+        .eq("organisation_id", account.organisation_id).eq("user_id", userId).limit(1).maybeSingle(),
+    ]);
+    if (orgMember || productMember) return account.organisation_id;
+    log("Ignoring business account organisation the buyer is not a member of", { account: account.id });
+  }
 
   const { data: member } = await admin
     .from("product_members")
@@ -92,7 +103,11 @@ serve(async (req) => {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     const quoteId = session.metadata?.quote_id;
     if (!quoteId) return json({ error: "This payment is not linked to a quote." }, 400);
-    if (session.payment_status !== "paid" && session.status !== "complete") {
+    // Only a fully paid checkout started by this buyer can activate a plan.
+    if (session.metadata?.user_id !== user.id) {
+      return json({ error: "This payment belongs to a different account." }, 403);
+    }
+    if (session.status !== "complete" || session.payment_status !== "paid") {
       return json({ status: "pending" });
     }
 
@@ -105,6 +120,13 @@ serve(async (req) => {
     if (quoteError) throw quoteError;
     if (!quote) return json({ error: "Quote not found" }, 404);
     if (quote.status === "won") return json({ status: "already_active", product: quote.quoted_product_key });
+    // The payment must be the checkout issued for this priced quote.
+    if (!quote.stripe_checkout_session_id || quote.stripe_checkout_session_id !== session.id) {
+      return json({ error: "This payment does not match the quote." }, 400);
+    }
+    if (!quote.quoted_amount_cents && !quote.quoted_price_id) {
+      return json({ error: "This quote has not been priced by our team." }, 409);
+    }
 
     const { data: account } = await admin
       .from("business_accounts")

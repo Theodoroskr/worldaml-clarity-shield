@@ -1,7 +1,7 @@
 // Send 1-day follow-up email to new signups (signed by Evgenios Georgiou)
 // Triggered hourly by pg_cron, also supports manual test mode via { test: true, to: "..." }
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { escapeHtml } from "../_shared/security.ts";
+import { escapeHtml, maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -214,7 +214,7 @@ Deno.serve(async (req) => {
       );
 
       if (!result.ok) {
-        console.error(`[followup][test] FAILED to=${to}: ${result.reason}`);
+        console.error(`[followup][test] FAILED to=${maskEmail(to)}: ${result.reason}`);
         return new Response(
           JSON.stringify({
             ok: false,
@@ -290,7 +290,7 @@ Deno.serve(async (req) => {
       );
 
       if (!result.ok) {
-        console.error(`[followup] FAILED user=${user.user_id} email=${user.email} reason=${result.reason}`);
+        console.error(`[followup] FAILED user=${user.user_id} reason=${result.reason}`);
         await supabase.from("signup_followups_sent").insert({
           user_id: user.user_id,
           email: user.email,

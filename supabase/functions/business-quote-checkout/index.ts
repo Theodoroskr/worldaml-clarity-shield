@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { safeOrigin } from "../_shared/security.ts";
+import { hasProvenEmail, safeOrigin } from "../_shared/security.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -80,7 +80,9 @@ serve(async (req) => {
       const c = await stripe.customers.retrieve(existingCustomer).catch(() => null);
       if (!c || (c as { deleted?: boolean }).deleted) existingCustomer = null;
     }
-    if (!existingCustomer) {
+    // An email match is only used when the buyer has proven they own the
+    // mailbox; otherwise Stripe creates a fresh customer for this checkout.
+    if (!existingCustomer && hasProvenEmail(user)) {
       const list = await stripe.customers.list({ email: user.email!, limit: 1 });
       existingCustomer = list.data[0]?.id ?? null;
       if (existingCustomer && account?.id) {

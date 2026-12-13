@@ -1,6 +1,6 @@
 import { Resend } from "npm:resend";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { isInternalEmail, isKnownRecipient, isSafeLink } from "../_shared/security.ts";
+import { isInternalEmail, isKnownRecipient, isSafeLink, maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
       html,
     });
 
-    console.log(`✅ Notification email sent to ${escapeHtml(email)}: "${safeSubject}"`);
+    console.log(`✅ Notification email sent to ${maskEmail(email)}`);
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

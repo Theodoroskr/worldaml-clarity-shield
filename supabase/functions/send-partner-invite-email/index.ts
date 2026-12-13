@@ -1,4 +1,5 @@
 import { Resend } from "npm:resend";
+import { maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -150,7 +151,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    console.log(`✅ Partner invite sent to ${to} (source: ${source ?? "unknown"})`);
+    console.log(`✅ Partner invite sent to ${maskEmail(to)} (source: ${source ?? "unknown"})`);
     return new Response(JSON.stringify({ success: true }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

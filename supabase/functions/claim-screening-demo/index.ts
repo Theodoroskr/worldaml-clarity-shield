@@ -49,13 +49,19 @@ serve(async (req) => {
     // 1. Resolve (or create) the caller's organisation.
     const { data: membership } = await admin
       .from("suite_org_members")
-      .select("organization_id")
+      .select("organization_id, role")
       .eq("user_id", user.id)
       .order("created_at", { ascending: true })
       .limit(1)
       .maybeSingle();
 
     let orgId = membership?.organization_id as string | undefined;
+
+    // Inside an existing company, only its administrator can claim the demo
+    // (the claim makes the caller the Screening product admin).
+    if (orgId && membership?.role !== "admin") {
+      return json({ error: "admin_required", message: "Ask your workspace administrator to activate the Screening demo.", granted: false }, 403);
+    }
 
     if (!orgId) {
       // Only a deliberate enterprise demo request may create a company:

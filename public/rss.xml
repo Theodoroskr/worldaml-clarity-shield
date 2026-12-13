@@ -6,9 +6,190 @@
   <atom:link href="https://worldaml.com/rss.xml" rel="self" type="application/rss+xml" />
   <description>Practical AML, KYC/KYB, sanctions and regulatory compliance analysis from the WorldAML team.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 22 Nov 2026 19:25:10 GMT</lastBuildDate>
-  <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+  <lastBuildDate>Sun, 13 Dec 2026 18:44:24 GMT</lastBuildDate>
+  <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
   <generator>WorldAML RSS Generator</generator>
+  <item>
+    <title>One Platform for the Whole Compliance Lifecycle: Inside WorldAML Suite</title>
+    <link>https://worldaml.com/blog/worldaml-suite-compliance-lifecycle-platform</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/worldaml-suite-compliance-lifecycle-platform</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[WorldAML Suite brings KYC/KYB, sanctions screening, ongoing monitoring, case management and regulatory reporting into a single multi-tenant platform. Here's how the pieces fit together.]]></description>
+    <content:encoded><![CDATA[<p><img src="https://worldaml.com/images/blog/product-01.jpg" alt="WorldAML Suite compliance dashboard illustration" /></p>
+<p>Most compliance teams don't suffer from a lack of tools — they suffer from too many disconnected ones. Screening in one system, cases in a spreadsheet, monitoring in an inbox, reports assembled by hand. WorldAML Suite was built to close those gaps: one platform that carries a customer from onboarding through ongoing monitoring to regulatory reporting, with a single audit trail underneath.</p>
+<h2>What the Suite covers</h2>
+<ul><li>KYC and KYB onboarding with document verification and identity checks</li><li>Sanctions, PEP and adverse-media screening against 1,900+ global lists</li><li>Ongoing monitoring that re-checks monitored customers daily and raises alerts on change</li><li>Transaction monitoring with 46 baseline rules provisioned for your regulator</li><li>Case management with an immutable audit trail for every decision</li><li>Regulatory report generation for FinCEN, FINTRAC and MOKAS formats</li></ul>
+<h2>Built for organisations, not just users</h2>
+<p>The Suite is multi-tenant by design. Every organisation gets its own isolated workspace, its own team list and its own audit log. Access is managed per module, so a screening analyst, a transaction-monitoring reviewer and an admin each see exactly what their role requires — and nothing more.</p>
+<h2>A single audit trail</h2>
+<p>Every screening decision, case action and monitoring event is mirrored into one immutable audit log per company. When a regulator or internal auditor asks who did what and when, the answer is a query away — not a week of reconciling exports from five systems.</p>
+<blockquote><p>See the Suite in action: request a walkthrough at /contact-sales and we'll map the modules to your regulator's requirements.</p></blockquote>
+<p><a href="https://worldaml.com/blog/worldaml-suite-compliance-lifecycle-platform">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <enclosure url="https://worldaml.com/images/blog/product-01.jpg" type="image/jpeg" />
+    <media:content url="https://worldaml.com/images/blog/product-01.jpg" medium="image" />
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Technology</category>
+    <category>WorldAML Suite</category>
+    <category>compliance platform</category>
+    <category>KYC</category>
+    <category>KYB</category>
+    <category>sanctions screening</category>
+    <category>transaction monitoring</category>
+  </item>
+  <item>
+    <title>AML Certifications Compared: Which One Is Right for Your Career?</title>
+    <link>https://worldaml.com/blog/aml-certifications-compared</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/aml-certifications-compared</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[A plain comparison of AML certifications — free entry-level certificates, ICA qualifications, ACAMS's CAMS and specialist credentials — and how to choose based on your role and experience.]]></description>
+    <content:encoded><![CDATA[<p>Search for 'AML certification' and you will find everything from free online certificates to qualifications that take months of study. They serve different purposes. The right choice depends on where you are in your career, what your employer expects and how much time and money you can invest.</p>
+<h2>The main types of AML certification</h2>
+<table><thead><tr><th>Type</th><th>Best for</th><th>Typical commitment</th></tr></thead><tbody><tr><td>Free or low-cost online certificates</td><td>Newcomers, career changers, staff who need awareness training</td><td>A few hours; online assessment</td></tr><tr><td>ICA certificates and diplomas</td><td>People building a UK or international compliance career</td><td>Weeks to months of structured study and assessment</td></tr><tr><td>ACAMS CAMS</td><td>Experienced professionals wanting a widely recognised global credential</td><td>Eligibility requirements, self-study and a proctored exam</td></tr><tr><td>Specialist credentials</td><td>Analysts focusing on sanctions, fraud or financial crime investigations</td><td>Varies by issuer</td></tr></tbody></table>
+<h2>Entry-level certificates</h2>
+<p>If you are new to compliance, start with a course that teaches the fundamentals: what money laundering is, the risk-based approach, customer due diligence, sanctions, red flags and reporting. Look for a final assessment with a real pass mark, a certificate employers can verify online, and CPD hours you can log.</p>
+<h2>ICA qualifications</h2>
+<p>The International Compliance Association offers a ladder of AML qualifications, from introductory certificates to advanced certificates and diplomas. They are well known in the UK and in many international financial centres and suit people who want structured, assessed learning over several months.</p>
+<h2>ACAMS CAMS</h2>
+<p>The Certified Anti-Money Laundering Specialist (CAMS) credential from ACAMS is one of the most recognised AML qualifications worldwide, particularly in banking and in the US. It requires meeting eligibility criteria, preparing for a substantial exam and maintaining the credential over time. Many candidates take it after a few years in the field, often with employer funding.</p>
+<h2>How to choose</h2>
+<ol><li>Check job adverts for the roles you want — they show which credentials employers in your market actually ask for.</li><li>Start with fundamentals before paying for an advanced qualification; it makes the advanced material far easier.</li><li>Ask your employer about funding and study leave; many support recognised qualifications.</li><li>Pick a specialism once you know your direction — sanctions, transaction monitoring, investigations or governance.</li><li>Keep a CPD log: certificates and hours earned show ongoing development at interviews and appraisals.</li></ol>
+<blockquote><p>WorldAML Academy's AML Fundamentals course is free: pass the assessment with 80% or more to earn a verifiable, CPD-accredited certificate. Specialist courses on KYC, sanctions and more are available when you're ready. Start at /academy.</p></blockquote>
+<p><a href="https://worldaml.com/blog/aml-certifications-compared">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>AML Compliance</category>
+    <category>AML certification</category>
+    <category>CAMS</category>
+    <category>ICA</category>
+    <category>free AML certification</category>
+    <category>CPD</category>
+    <category>AML training</category>
+  </item>
+  <item>
+    <title>AML Obligations for Accountants, Lawyers and Trust and Company Service Providers</title>
+    <link>https://worldaml.com/blog/aml-obligations-accountants-lawyers-tcsps</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/aml-obligations-accountants-lawyers-tcsps</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[A practical guide to AML duties for accountants, lawyers, notaries and trust and company service providers: when the rules apply, due diligence, red flags, reporting and tipping off.]]></description>
+    <content:encoded><![CDATA[<p>Criminals rarely need a bank's help alone to launder money — they need companies set up, trusts formed, property bought and funds moved through client accounts. That is why international standards treat accountants, lawyers, notaries and trust and company service providers (TCSPs) as gatekeepers with their own AML obligations. Supervisors continue to find weak risk assessments and poor beneficial ownership checks across these sectors.</p>
+<h2>When do the rules apply?</h2>
+<p>Under FATF Recommendation 22, which most national regimes follow, lawyers, notaries, other independent legal professionals and accountants are covered when they prepare for or carry out certain transactions for clients. TCSPs are covered for the corporate and trust services they provide.</p>
+<ul><li>Buying and selling real estate or businesses</li><li>Managing client money, securities or other assets</li><li>Managing bank, savings or securities accounts</li><li>Organising contributions for creating, operating or managing companies</li><li>Creating, operating or managing legal persons or arrangements, such as companies and trusts</li><li>Acting as, or arranging for someone to act as, a director, nominee shareholder or trustee, or providing a registered office</li></ul>
+<h2>Core obligations</h2>
+<table><thead><tr><th>Obligation</th><th>What it means in practice</th></tr></thead><tbody><tr><td>Firm-wide risk assessment</td><td>A written assessment of how your services, clients and locations expose you to money laundering</td></tr><tr><td>Client due diligence</td><td>Identify and verify the client and beneficial owners, and understand the purpose of the work</td></tr><tr><td>Enhanced due diligence</td><td>Extra checks for PEPs, high-risk countries and complex or unusual structures</td></tr><tr><td>Ongoing monitoring</td><td>Keep client information current and watch for activity that no longer fits</td></tr><tr><td>Reporting</td><td>Report suspicions to your financial intelligence unit through your nominated officer</td></tr><tr><td>Records and training</td><td>Keep due diligence and transaction records, typically for at least five years, and train staff</td></tr></tbody></table>
+<h2>Red flags specific to professional services</h2>
+<ul><li>A client asks to use your client account to pass funds through without a related legal or accounting service.</li><li>Complex ownership chains or offshore entities with no clear commercial reason.</li><li>Reluctance to explain the source of funds or source of wealth, or explanations that change.</li><li>Unusual urgency, or willingness to pay well above normal fees for speed.</li><li>Instructions that are changed at the last minute to send money to a different party.</li><li>Nominee directors or shareholders where the real controller is hard to identify.</li></ul>
+<h2>Legal privilege and tipping off</h2>
+<p>Many regimes recognise legal professional privilege, which can affect when a lawyer must report. The boundaries are narrow and vary by country, so firms need clear internal guidance and access to their nominated officer. Separately, telling a client — even indirectly — that a report has been made or is being considered can be a criminal offence. Train fee earners on how to pause work without tipping off.</p>
+<h2>Making it workable for smaller firms</h2>
+<ol><li>Use a standard client risk form for every new matter, so risk scoring is consistent.</li><li>Screen clients and beneficial owners against sanctions and PEP lists at onboarding and when lists change.</li><li>Keep a simple log of reviews, decisions and the reasons behind them.</li><li>Refresh client files on a risk-based schedule rather than only when a new matter opens.</li></ol>
+<blockquote><p>WorldAML Suite gives professional firms sanctions and PEP screening, beneficial ownership checks and an audit-ready record of every decision. Explore the WorldAML Academy at /academy or contact us at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/aml-obligations-accountants-lawyers-tcsps">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>AML Compliance</category>
+    <category>DNFBP</category>
+    <category>accountants AML</category>
+    <category>lawyers AML</category>
+    <category>TCSP</category>
+    <category>professional services</category>
+    <category>FATF Recommendation 22</category>
+  </item>
+  <item>
+    <title>UK Economic Crime Act: Failure to Prevent Fraud and Companies House ID Checks Explained</title>
+    <link>https://worldaml.com/blog/uk-eccta-failure-to-prevent-fraud-companies-house-id</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/uk-eccta-failure-to-prevent-fraud-companies-house-id</guid>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[What the UK's Economic Crime and Corporate Transparency Act means now: the failure to prevent fraud offence in force since September 2025 and mandatory identity verification for directors and PSCs.]]></description>
+    <content:encoded><![CDATA[<p>The Economic Crime and Corporate Transparency Act 2023 (ECCTA) is reshaping how UK companies prevent fraud and how the UK company register works. Two of its biggest changes are now live: a corporate offence of failure to prevent fraud, and mandatory identity verification for company directors and people with significant control (PSCs). Both matter for compliance teams — whether you are the company in scope or the firm relying on the register for due diligence.</p>
+<h2>The failure to prevent fraud offence</h2>
+<p>Since 1 September 2025, a large organisation can be criminally liable if an employee, agent, subsidiary or other associated person commits a specified fraud offence intending to benefit the organisation. Prosecutors do not need to show that senior managers ordered or knew about the fraud.</p>
+<ul><li>Who is in scope: large incorporated bodies, subsidiaries and partnerships, including incorporated charities — broadly those meeting two of three tests: more than 250 employees, more than £36 million turnover, more than £18 million in total assets.</li><li>Examples of conduct: dishonest sales practices, hiding important information from customers or investors, and dishonest practices in financial markets.</li><li>The defence: having reasonable fraud prevention procedures in place at the time of the fraud.</li></ul>
+<h2>What reasonable procedures look like</h2>
+<p>Government guidance follows six principles familiar from the Bribery Act. Use them to structure your fraud prevention framework and the evidence behind it.</p>
+<table><thead><tr><th>Principle</th><th>In practice</th></tr></thead><tbody><tr><td>Top-level commitment</td><td>Board ownership, clear tone from the top, named accountable executives</td></tr><tr><td>Risk assessment</td><td>A documented, regularly updated assessment of where associated persons could commit fraud for your benefit</td></tr><tr><td>Proportionate procedures</td><td>Controls matched to the risks identified, not generic policies</td></tr><tr><td>Due diligence</td><td>Checks on the people and partners who act on your behalf</td></tr><tr><td>Communication and training</td><td>Staff understand the policy and how to speak up</td></tr><tr><td>Monitoring and review</td><td>Testing whether controls work and improving them</td></tr></tbody></table>
+<h2>Companies House identity verification</h2>
+<p>Identity verification became a legal requirement on 18 November 2025. New directors must verify before they can be appointed, and existing directors and PSCs were given a 12-month transition, generally tied to their next confirmation statement or an appointed date. Verification can be done directly with Companies House through GOV.UK One Login, or through an Authorised Corporate Service Provider.</p>
+<p>With the transition window now closed, the register shows whether each director and PSC has verified. That is useful information for KYB — but it does not replace your own due diligence.</p>
+<h2>What this means for compliance teams</h2>
+<ol><li>If your organisation is in scope of the fraud offence, make sure the fraud risk assessment exists, is current, and covers agents, introducers and subsidiaries.</li><li>Add verification status from the Companies House register to your KYB checks for UK companies, and treat unverified directors or PSCs as a reason to ask questions.</li><li>Keep verifying beneficial ownership independently: register data is self-declared and a verified identity does not prove the ownership structure is complete.</li><li>Report discrepancies between what customers tell you and what the register shows, where your regime requires it.</li></ol>
+<blockquote><p>WorldAML Suite helps teams run KYB checks, screen directors and owners, and keep a full audit trail of each review. Learn more at /contact-sales, or take our UK AML Training Course at /academy/aml-uk.</p></blockquote>
+<p><a href="https://worldaml.com/blog/uk-eccta-failure-to-prevent-fraud-companies-house-id">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Regulatory Updates</category>
+    <category>ECCTA</category>
+    <category>failure to prevent fraud</category>
+    <category>Companies House</category>
+    <category>identity verification</category>
+    <category>UK regulation</category>
+    <category>PSC</category>
+  </item>
+  <item>
+    <title>How to Reduce False Positives in Sanctions Screening Without Missing Real Matches</title>
+    <link>https://worldaml.com/blog/reduce-false-positives-sanctions-screening</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/reduce-false-positives-sanctions-screening</guid>
+    <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Practical ways to cut false positive sanctions and PEP alerts: better customer data, secondary identifiers, smarter name matching, risk-based thresholds and documented tuning.]]></description>
+    <content:encoded><![CDATA[<p>In many screening programmes, the overwhelming majority of alerts turn out to be false positives. Each one costs analyst time, delays onboarding and, at scale, makes it more likely that a real match is cleared in a hurry. The goal is not fewer alerts at any price — it is fewer alerts without missing the sanctioned name with two letters changed.</p>
+<h2>Why false positives happen</h2>
+<ul><li>Common names: thousands of customers share names with listed individuals.</li><li>Missing data: without a date of birth or nationality, the engine can only compare names.</li><li>Transliteration: one Arabic, Cyrillic or Chinese name can be written in many Latin spellings.</li><li>Loose thresholds: fuzzy matching set very low to be safe returns matches on single shared words.</li><li>Over-broad lists: screening every customer against every list, regardless of relevance.</li></ul>
+<h2>1. Fix the data you screen</h2>
+<p>The cheapest improvement is usually upstream. Collect full names, dates of birth, nationalities and, for companies, registration numbers and countries at onboarding — and send them to the screening engine. Clean obvious errors such as titles in name fields, swapped first and last names, and placeholder dates.</p>
+<h2>2. Use secondary identifiers to discount matches</h2>
+<p>A name match where the date of birth is 30 years apart, or the nationality differs and the list entry has a passport number that does not match, can usually be discounted quickly. Configure your tool to show which identifiers agree and which conflict, so analysts decide on evidence rather than on a single score.</p>
+<h2>3. Tune name matching — carefully</h2>
+<table><thead><tr><th>Technique</th><th>Effect</th><th>Watch out for</th></tr></thead><tbody><tr><td>Name normalisation</td><td>Treats accents, punctuation and word order consistently</td><td>Over-normalising distinct names</td></tr><tr><td>Transliteration variants</td><td>Matches different spellings of the same name</td><td>Variant lists that are too broad</td></tr><tr><td>Risk-based thresholds</td><td>Stricter matching for high-risk customers and payments</td><td>Undocumented differences between segments</td></tr><tr><td>Stop-word handling</td><td>Ignores common company words like 'Ltd' or 'Trading'</td><td>Removing words that are part of a listed name</td></tr></tbody></table>
+<blockquote><p>Always test a tuning change against known variations of listed names before it goes live. A change that cuts alerts by half but misses a sanctioned name with one letter changed is a regulatory finding waiting to happen.</p></blockquote>
+<h2>4. Handle repeat alerts with care</h2>
+<p>When the same customer keeps matching the same list entry, a reviewed and documented 'good guy' decision stops the alert from returning on every re-screen. Set a review date for each one, and make sure the suppression lifts automatically if either the customer data or the list entry changes.</p>
+<h2>5. Measure, document and repeat</h2>
+<ol><li>Track alert volume, false-positive rate and average handling time by list and customer segment.</li><li>Sample cleared alerts regularly to check that decisions were correct and well documented.</li><li>Run above- and below-the-line testing when thresholds change, and keep the results.</li><li>Record who approved each tuning change and why — auditors and supervisors will ask.</li></ol>
+<blockquote><p>WorldAML Suite shows the basis of every match — name, date of birth, nationality — and records each analyst decision for audit. Learn the fundamentals in our free Sanctions Screening course at /academy/sanctions-screening-essentials, or talk to us at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/reduce-false-positives-sanctions-screening">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Sanctions</category>
+    <category>false positives</category>
+    <category>sanctions screening</category>
+    <category>name matching</category>
+    <category>fuzzy matching</category>
+    <category>PEP screening</category>
+    <category>alert tuning</category>
+  </item>
+  <item>
+    <title>AML Compliance for Fintechs and Payment Institutions: A Practical Guide</title>
+    <link>https://worldaml.com/blog/aml-compliance-fintech-payment-institutions</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/aml-compliance-fintech-payment-institutions</guid>
+    <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[How payment institutions, e-money firms and fintechs can build an AML programme that scales: risk assessment, digital onboarding, real-time screening, transaction monitoring and governance.]]></description>
+    <content:encoded><![CDATA[<p>Fintechs grow fast, onboard customers remotely and move money in seconds. Those same strengths are what criminals look for. Supervisors across Europe, the UK and the US have repeatedly found that controls at fast-growing payment and e-money firms did not keep pace with customer numbers. This guide sets out the core of an AML programme that can scale with the business.</p>
+<h2>1. Start with an honest risk assessment</h2>
+<p>Your business-wide risk assessment should reflect how your product can be abused, not a generic template. Consider customer types, countries you serve, delivery channels, and product features such as instant payouts, card issuing, cross-border transfers or crypto on-ramps.</p>
+<ul><li>Which features let money move fastest, or to the most places, with the least friction?</li><li>Where do you rely on partners — banks, card schemes, agents — and who performs which checks?</li><li>Which customer segments are growing fastest, and has the risk assessment caught up with them?</li></ul>
+<h2>2. Digital onboarding that is fast and defensible</h2>
+<p>Remote onboarding is accepted by regulators when it is reliable and documented. Combine document verification, liveness or biometric checks, and data checks against independent sources. For business customers, verify the company, its directors and its beneficial owners before the account goes live.</p>
+<blockquote><p>Speed is not a defence. If growth targets lead you to open accounts before checks are complete, document the risk decision, the limits applied and the deadline for completing verification.</p></blockquote>
+<h2>3. Screening at onboarding and on every payment</h2>
+<p>Payment firms need two kinds of screening: customer screening against sanctions and PEP lists at onboarding and whenever lists change, and payment screening of counterparties and payment details in real time. Missed sanctions matches are among the most serious failures a payment firm can have, because a payment that has left cannot easily be recalled.</p>
+<h2>4. Transaction monitoring tuned to your product</h2>
+<ul><li>Rapid movement of funds in and out of an account with no economic purpose</li><li>Many small incoming payments from unrelated senders — a sign of money mule activity</li><li>Activity that does not match the expected turnover declared at onboarding</li><li>Sudden changes in device, location or payout destination</li><li>Payments to or from high-risk jurisdictions without a clear business reason</li></ul>
+<p>Start with rules that reflect your risk assessment, measure how many alerts each rule produces and how many lead to escalation, and retune regularly. Document every tuning decision — supervisors will ask why a threshold was set where it is.</p>
+<h2>5. Governance that keeps pace with growth</h2>
+<ol><li>Appoint an MLRO with real authority, resources and a direct line to the board.</li><li>Report AML metrics to the board: alert backlogs, overdue reviews, SAR volumes and onboarding exceptions.</li><li>Plan compliance headcount and tooling as part of every growth forecast, not after a backlog appears.</li><li>Train staff on the typologies specific to your product, and keep records of who completed what.</li><li>Commission independent testing of the AML framework at least annually or after major product changes.</li></ol>
+<blockquote><p>WorldAML Suite brings onboarding checks, screening, transaction monitoring and case management into one workspace with a single audit trail. Talk to us about a pilot at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/aml-compliance-fintech-payment-institutions">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>AML Compliance</category>
+    <category>fintech AML</category>
+    <category>payment institutions</category>
+    <category>e-money</category>
+    <category>transaction monitoring</category>
+    <category>digital onboarding</category>
+    <category>EMI</category>
+  </item>
   <item>
     <title>How to Become an AML Analyst: Skills, Certifications and Career Path</title>
     <link>https://worldaml.com/blog/how-to-become-aml-analyst</link>

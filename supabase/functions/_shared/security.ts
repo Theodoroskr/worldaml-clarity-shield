@@ -90,3 +90,5 @@ export function isSafeLink(url: unknown): boolean {
       (u.hostname === "worldaml.com" || u.hostname.endsWith(".worldaml.com"));
   } catch { return false; }
 }
+
+export { hasProvenEmail, maskEmail, safePersonName } from "./privacy.ts";

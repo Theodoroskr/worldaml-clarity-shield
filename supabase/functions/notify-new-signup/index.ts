@@ -1,4 +1,5 @@
 import { Resend } from "npm:resend";
+import { maskEmail, safePersonName } from "../_shared/security.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -65,6 +66,7 @@ Deno.serve(async (req) => {
     const isServiceRole = serviceKey && token === serviceKey;
 
     let callerEmail: string | null = null;
+    let callerCreatedAt = 0;
     if (!isServiceRole) {
       // Otherwise require a valid user JWT
       if (!token) {
@@ -82,6 +84,7 @@ Deno.serve(async (req) => {
         });
       }
       callerEmail = (data.user.email ?? "").toLowerCase();
+      callerCreatedAt = data.user.created_at ? new Date(data.user.created_at).getTime() : 0;
     }
 
     const { full_name, company_name, email, signed_up_at, auto_approved } = await req.json();
@@ -102,6 +105,14 @@ Deno.serve(async (req) => {
       });
     }
 
+    // The welcome email belongs to the moment of sign-up only. An existing
+    // session cannot be used to re-send branded emails to its address.
+    if (!isServiceRole && (!callerCreatedAt || Date.now() - callerCreatedAt > 30 * 60 * 1000)) {
+      return new Response(JSON.stringify({ success: true, message: "Skipped (not a new sign-up)" }), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
     if (!resendApiKey) {
       console.warn("RESEND_API_KEY not set — skipping admin notification");
@@ -114,8 +125,10 @@ Deno.serve(async (req) => {
     const resend = new Resend(resendApiKey);
 
     // HTML-escape all user-supplied values before interpolation
-    const displayName = escapeHtml(full_name || "there");
-    const displayCompany = escapeHtml(company_name || "—");
+    // Names are reduced to plain printable text (no links or markup) so the
+    // message cannot carry caller-written content to a third party.
+    const displayName = escapeHtml(safePersonName(full_name) || "there");
+    const displayCompany = escapeHtml(safePersonName(company_name, 80) || "—");
     const safeEmail = escapeHtml(email);
     const signupTime = signed_up_at
       ? new Date(signed_up_at).toLocaleString("en-GB", { timeZone: "UTC", dateStyle: "long", timeStyle: "short" }) + " UTC"
@@ -225,7 +238,7 @@ Deno.serve(async (req) => {
       subject: `Welcome to WorldAML — Your Compliance Toolkit is Ready`,
       html: welcomeHtml,
     });
-    console.log(`✅ Welcome email sent to: ${safeEmail}`);
+    console.log(`✅ Welcome email sent to: ${maskEmail(email)}`);
 
     // 2. Admin notification + CC compliance
     await sendEmailWithRetry(resend, {
@@ -235,7 +248,7 @@ Deno.serve(async (req) => {
       subject: `New Registration: ${displayName} (${displayCompany}) — ${subjectPrefix}`,
       html,
     });
-    console.log(`✅ Admin notification sent for: ${safeEmail} (cc: ${COMPLIANCE_EMAIL})`);
+    console.log(`✅ Admin notification sent for: ${maskEmail(email)}`);
 
     // Partner Program invite is NOT sent immediately on registration.
     // It is dispatched 1 day after signup by the send-signup-followup cron job.

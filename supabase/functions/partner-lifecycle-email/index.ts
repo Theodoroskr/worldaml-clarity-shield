@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { Resend } from "npm:resend";
+import { maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -231,7 +232,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    console.log(`✅ partner-lifecycle-email (${type}) sent to ${to}`);
+    console.log(`✅ partner-lifecycle-email (${type}) sent to ${maskEmail(to)}`);
     return new Response(JSON.stringify({ success: true }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

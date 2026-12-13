@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
-import { safeOrigin } from "../_shared/security.ts";
+import { hasProvenEmail, safeOrigin } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -74,12 +74,14 @@ serve(async (req) => {
     // Guest checkout: auth optional. Stripe collects email when no session.
     let userEmail: string | undefined;
     let userId: string | undefined;
+    let emailProven = false;
     const authHeader = req.headers.get("Authorization");
     if (authHeader?.startsWith("Bearer ")) {
       const token = authHeader.replace("Bearer ", "");
       const { data } = await supabaseClient.auth.getUser(token);
       if (data.user?.email) userEmail = data.user.email;
       if (data.user?.id) userId = data.user.id;
+      emailProven = hasProvenEmail(data.user);
     }
 
     let body: unknown;
@@ -124,7 +126,9 @@ serve(async (req) => {
     });
 
     let customerId: string | undefined;
-    if (userEmail) {
+    // Reuse an existing Stripe customer only when the buyer has proven they
+    // own the mailbox; otherwise Stripe creates a new customer at checkout.
+    if (userEmail && emailProven) {
       const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
       if (customers.data.length > 0) customerId = customers.data[0].id;
     }

@@ -430,9 +430,18 @@ function CaseDetailDialog({
   };
 
   const downloadEvidence = async (ev: Evidence) => {
-    const { data, error } = await supabase.storage.from("edd-evidence").createSignedUrl(ev.file_path, 60);
-    if (error) return toast({ title: "Download failed", description: error.message, variant: "destructive" });
-    window.open(data.signedUrl, "_blank");
+    // Fetch the file with the signed-in session so access is checked at the
+    // moment of download; no shareable link to the evidence is ever created.
+    const { data, error } = await supabase.storage.from("edd-evidence").download(ev.file_path);
+    if (error || !data) return toast({ title: "Download failed", description: error?.message ?? "File unavailable", variant: "destructive" });
+    const url = URL.createObjectURL(data);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = ev.file_name || "evidence";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
 
   const deleteEvidence = async (ev: Evidence) => {

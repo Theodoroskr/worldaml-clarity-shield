@@ -107,7 +107,6 @@ export default {
       const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? "");
       const body = await request.json().catch(() => ({}));
       const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-      const role = typeof body?.role === "string" ? body.role.slice(0, 60) : "Analyst";
 
       if (!email || !isValidEmail(email)) {
         return new Response(JSON.stringify({ error: "Valid email is required" }), {
@@ -134,7 +133,7 @@ export default {
       const { data: prof } = await admin
         .from("profiles").select("user_id").ilike("email", email).maybeSingle();
       const inviteeUserId: string | null = prof?.user_id ?? null;
-      let q = admin.from("product_members").select("id, user_id").eq("product", "screening");
+      let q = admin.from("product_members").select("id, user_id, role").eq("product", "screening");
       if (!isPlatformAdmin) q = q.in("organisation_id", orgIds);
       q = inviteeUserId
         ? q.or(`invited_email.eq.${email},user_id.eq.${inviteeUserId}`)
@@ -142,6 +141,14 @@ export default {
       const { data: inviteRows } = await q.limit(1);
       if (!inviteRows?.length) return deny("No matching invitation", 403);
       const is_new_user = !inviteRows[0].user_id;
+      // The role shown in the email is the one recorded on the invitation,
+      // never text supplied by the caller.
+      const ROLE_LABELS: Record<string, string> = {
+        admin: "Administrator", manager: "Manager", analyst: "Analyst", viewer: "Viewer",
+        mlro_approver: "MLRO Approver", reviewer: "Reviewer", submitter: "Submitter",
+        owner: "Owner", contributor: "Contributor",
+      };
+      const role = ROLE_LABELS[String(inviteRows[0].role ?? "")] ?? "Team member";
 
       const { data: callerProfile } = await admin
         .from("profiles").select("full_name, email").eq("user_id", caller.id).maybeSingle();

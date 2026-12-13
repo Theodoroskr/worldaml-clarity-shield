@@ -106,7 +106,19 @@ serve(async (req) => {
     });
 
     const session = await stripe.checkout.sessions.retrieve(sessionId);
-    if (session.payment_status !== "paid" && session.status !== "complete") {
+    // Access is granted only once the money has actually arrived. A checkout
+    // can be "complete" while the payment is still unpaid (delayed methods),
+    // so completion alone is never enough. A zero-total checkout (100% promo
+    // code) is accepted only when Stripe confirms an active subscription.
+    let settled = session.status === "complete" && session.payment_status === "paid";
+    if (!settled && session.status === "complete" && session.payment_status === "no_payment_required") {
+      const subId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+      if (subId) {
+        const sub = await stripe.subscriptions.retrieve(subId);
+        settled = sub.status === "active" || sub.status === "trialing";
+      }
+    }
+    if (!settled) {
       return json({ status: "pending" }, 202);
     }
     if ((session.metadata?.product ?? "") !== "worldaml") {

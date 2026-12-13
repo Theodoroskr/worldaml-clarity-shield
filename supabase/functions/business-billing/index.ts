@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { resolveStripeCustomer } from "./customer.ts";
+import { hasProvenEmail } from "../_shared/security.ts";
 
 
 const corsHeaders = {
@@ -50,6 +51,9 @@ serve(async (req) => {
         return !(c as any).deleted;
       },
       findCustomerByEmail: async () => {
+        // Billing records are never selected by an address the caller has
+        // not proven they own; the stored customer id is used instead.
+        if (!hasProvenEmail(user)) return null;
         const list = await stripe.customers.list({ email: user.email!, limit: 1 });
         return list.data[0]?.id ?? null;
       },

@@ -386,6 +386,36 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://worldaml.com/blog/worldaml-suite-compliance-lifecycle-platform</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/aml-certifications-compared</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/aml-obligations-accountants-lawyers-tcsps</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/uk-eccta-failure-to-prevent-fraud-companies-house-id</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/reduce-false-positives-sanctions-screening</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/aml-compliance-fintech-payment-institutions</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://worldaml.com/blog/how-to-become-aml-analyst</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

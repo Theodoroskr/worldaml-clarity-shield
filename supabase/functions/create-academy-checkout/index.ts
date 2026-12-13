@@ -3,7 +3,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { recordReferral, resolvePartnerByCode } from "../_shared/referral.ts";
-import { safeOrigin } from "../_shared/security.ts";
+import { hasProvenEmail, safeOrigin } from "../_shared/security.ts";
 
 
 const corsHeaders = {
@@ -88,6 +88,9 @@ serve(async (req) => {
     let userId: string | undefined;
     let userEmail: string | undefined;
     let isGuest = false;
+    // Guests type their email without proving it, so it never selects an
+    // existing Stripe customer; Stripe creates the customer at checkout.
+    let emailProven = false;
 
     const authHeader = req.headers.get("Authorization");
     if (authHeader?.startsWith("Bearer ")) {
@@ -96,6 +99,7 @@ serve(async (req) => {
       if (userData?.user) {
         userId = userData.user.id;
         userEmail = userData.user.email ?? undefined;
+        emailProven = hasProvenEmail(userData.user);
       }
     }
 
@@ -198,7 +202,7 @@ serve(async (req) => {
 
     // Find or create a Stripe customer for this user
     let customerId: string | undefined;
-    if (userEmail) {
+    if (userEmail && !isGuest && emailProven) {
       const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
       customerId = customers.data[0]?.id;
     }

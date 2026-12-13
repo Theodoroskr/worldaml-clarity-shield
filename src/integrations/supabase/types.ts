@@ -9614,6 +9614,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      admin_notifications_sync_core: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       admin_notify_resolve: {
         Args: { _entity_id: string; _event_type: string; _note?: string }
         Returns: undefined

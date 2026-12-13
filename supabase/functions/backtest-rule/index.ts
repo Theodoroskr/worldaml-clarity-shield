@@ -135,9 +135,12 @@ Deno.serve(async (req) => {
     let customersMap: Record<string, Customer> = {};
     if (txs.length) {
       const customerIds = [...new Set(txs.map(t => t.customer_id).filter(Boolean))];
-      const { data: crs } = await admin
-        .from("suite_customers").select("id, risk_level, kyc_status, country, full_name").in("id", customerIds);
-      (crs ?? []).forEach((c: Customer) => { customersMap[c.id] = c; });
+      // Read customers as the signed-in user so row-level access rules decide
+      // which records are visible; a transaction that points at another
+      // company's customer yields no customer details.
+      const { data: crs } = await supabaseAuth
+        .from("suite_customers").select("id, risk_level, kyc_status, country, name").in("id", customerIds);
+      (crs ?? []).forEach((c: Customer & { name?: string }) => { customersMap[c.id] = { ...c, full_name: c.name }; });
     }
 
     // For comparison, load rule's existing alerts count if rule_id provided

@@ -1,11 +1,11 @@
 {
-  "anchor": "2026-11-22T19:25:10.656Z",
+  "anchor": "2026-12-13T18:44:24.671Z",
   "totalArticles": 42,
-  "releasedCount": 21,
-  "upcomingCount": 21,
+  "releasedCount": 27,
+  "upcomingCount": 15,
   "nextRelease": {
-    "date": "2026-11-24T00:00:00.000Z",
-    "title": "AML Compliance for Fintechs and Payment Institutions: A Practical Guide",
-    "slug": "aml-compliance-fintech-payment-institutions"
+    "date": "2026-12-15T00:00:00.000Z",
+    "title": "Why One-Off Screening Isn't Enough: The Case for Ongoing Monitoring",
+    "slug": "ongoing-sanctions-monitoring-daily-alerts"
   }
 }
