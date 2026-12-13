@@ -777,8 +777,10 @@ export function seoPrerender(): Plugin {
           h1: escapeHtmlAttr(rawMeta.h1),
         };
 
+        // Same rule as the SEO component: a title that already leads with the
+        // brand does not get the brand suffix again.
         const fullTitle =
-          meta.title === SITE_NAME ? meta.title : `${meta.title} | ${SITE_NAME}`;
+          meta.title === SITE_NAME || /^WorldAML\b/i.test(meta.title) ? meta.title : `${meta.title} | ${SITE_NAME}`;
         const canonicalUrl = `${BASE_URL}${route}`;
 
         let html = indexHtml;
@@ -820,15 +822,15 @@ export function seoPrerender(): Plugin {
       // Update root index.html
       const rootMeta = routes["/"];
       let rootHtml = indexHtml;
-      const rootTitle = /^WorldAML\b/i.test(rootMeta.title) ? rootMeta.title : `${rootMeta.title} | ${SITE_NAME}`;
+      const rootTitle = escapeHtmlAttr(/^WorldAML\b/i.test(rootMeta.title) ? rootMeta.title : `${rootMeta.title} | ${SITE_NAME}`);
       rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/, `<title>${rootTitle}</title>`);
       if (rootHtml.includes('<meta name="description"')) {
         rootHtml = rootHtml.replace(
           /<meta name="description" content="[^"]*"[^>]*/,
-          `<meta data-rh="true" name="description" content="${rootMeta.description}"`
+          `<meta data-rh="true" name="description" content="${escapeHtmlAttr(rootMeta.description)}"`
         );
       } else {
-        rootHtml = rootHtml.replace("</head>", `  <meta data-rh="true" name="description" content="${rootMeta.description}" />\n  </head>`);
+        rootHtml = rootHtml.replace("</head>", `  <meta data-rh="true" name="description" content="${escapeHtmlAttr(rootMeta.description)}" />\n  </head>`);
       }
       rootHtml = rootHtml.replace("</head>", `  <link data-rh="true" rel="canonical" href="${BASE_URL}/" />\n  </head>`);
       rootHtml = rootHtml.replace(HIDDEN_H1, () => pageBodyHtml("/"));
