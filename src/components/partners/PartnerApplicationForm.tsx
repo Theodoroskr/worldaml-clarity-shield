@@ -12,6 +12,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
 import { getWebAttribution } from "@/lib/webAttribution";
+import HoneypotField from "@/components/forms/HoneypotField";
+import { honeypotValue } from "@/lib/honeypot";
 
 const PartnerApplicationForm = () => {
   const { user } = useAuth();
@@ -81,6 +83,7 @@ const PartnerApplicationForm = () => {
       supabase.functions
         .invoke("submit-form", {
           body: {
+            website: honeypotValue(),
             form_type: "partner-application",
             first_name: nameParts[0] || form.company_name.trim(),
             last_name: nameParts.slice(1).join(" ") || "-",
@@ -134,6 +137,7 @@ const PartnerApplicationForm = () => {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
+<HoneypotField />
           <div>
             <Label htmlFor="company_name">Company Name *</Label>
             <Input id="company_name" value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} required maxLength={200} />

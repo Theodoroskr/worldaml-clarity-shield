@@ -11,6 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { calculateLeadScore, isFreeEmail, type BookDemoLead } from "@/lib/leadScoring";
 import { getWebAttribution } from "@/lib/webAttribution";
+import HoneypotField from "@/components/forms/HoneypotField";
+import { honeypotValue } from "@/lib/honeypot";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
@@ -98,6 +100,7 @@ const BookDemoForm = () => {
     try {
       const { error } = await supabase.functions.invoke("submit-form", {
         body: {
+          website: honeypotValue(),
           form_type: "book_demo",
           first_name: form.first_name,
           last_name: form.last_name,
@@ -149,6 +152,7 @@ const BookDemoForm = () => {
 
   return (
     <form onSubmit={onSubmit} className="rounded-xl border border-divider bg-white p-6 md:p-8 space-y-5">
+<HoneypotField />
       <div>
         <h3 className="text-2xl font-bold text-navy">Book your Suite demo</h3>
         <p className="mt-1 text-sm text-text-secondary">

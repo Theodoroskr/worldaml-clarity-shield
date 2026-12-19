@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { getWebAttribution } from "@/lib/webAttribution";
+import HoneypotField from "@/components/forms/HoneypotField";
+import { honeypotValue } from "@/lib/honeypot";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -130,6 +132,7 @@ export const CasinoDemoRequestForm = () => {
             apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
           },
           body: JSON.stringify({
+            website: honeypotValue(),
             form_type: "casino-aml-demo-us",
             first_name: data.firstName,
             last_name: data.lastName,
@@ -193,6 +196,7 @@ export const CasinoDemoRequestForm = () => {
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+<HoneypotField />
         <div className="grid md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label htmlFor="casino-firstName">

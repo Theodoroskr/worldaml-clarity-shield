@@ -28,10 +28,10 @@ const base = {
 
 describe("Infocredit Group lead forwarding", () => {
   it("posts to the group CRM lead endpoint", () => {
-    expect(ICG_LEADS_URL).toBe("https://infocredit-group-connect.lovable.app/api/public/leads");
+    expect(ICG_LEADS_URL).toBe("https://connect.infocreditgroup.com/api/public/leads");
   });
 
-  it("sends site, name, contact, product, service, topic, message, UTM and page details", () => {
+  it("sends site, name, contact, product, form type, message, UTM and page details", () => {
     const p = buildIcgLeadPayload(base);
     expect(p).toMatchObject({
       site: "worldaml.com",
@@ -41,22 +41,32 @@ describe("Infocredit Group lead forwarding", () => {
       phone: "+357 22 000000",
       country: "Cyprus",
       product: "Partner Program",
-      service: "Reseller",
-      topic: "Partner enquiry",
+      form_type: "Partner Enquiry",
       utm_source: "linkedin",
       utm_medium: "social",
       utm_campaign: "nov",
-      utm_content: "post1",
       page_url: "https://worldaml.com/partners?utm_source=linkedin",
-      referrer: "https://worldaml.com/pricing",
       consent_marketing: true,
     });
     expect(p.message).toContain("We'd like to resell.");
+    expect(p.message).toContain("Enquiry type: Reseller");
   });
 
-  it("never sends the honeypot field, so real leads are not discarded as bots", () => {
+  it("names demo forms 'Request Demo' and the sales form 'Contact Sales'", () => {
+    expect(buildIcgLeadPayload({ ...base, form_type: "book_demo" }).form_type).toBe("Request Demo");
+    expect(buildIcgLeadPayload({ ...base, form_type: "casino-aml-demo-us" }).form_type).toBe("Request Demo");
+    expect(buildIcgLeadPayload({ ...base, form_type: "contact-sales" }).form_type).toBe("Contact Sales");
+  });
+
+  it("sends only the fields the receiver documents", () => {
+    const allowed = ["site", "name", "email", "company", "job_title", "phone", "country", "product", "form_type",
+      "message", "consent_marketing", "utm_source", "utm_medium", "utm_campaign", "page_url", "website"];
+    for (const k of Object.keys(buildIcgLeadPayload(base))) expect(allowed).toContain(k);
+  });
+
+  it("always sends the honeypot field empty, so real leads are not discarded as bots", () => {
     const p = buildIcgLeadPayload(base);
-    expect(p).not.toHaveProperty("website");
+    expect(p.website).toBe("");
     expect(p.message).toContain("Company website: https://acme.io");
   });
 

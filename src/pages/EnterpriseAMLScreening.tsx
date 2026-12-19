@@ -25,6 +25,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { getWebAttribution } from "@/lib/webAttribution";
+import HoneypotField from "@/components/forms/HoneypotField";
+import { honeypotValue } from "@/lib/honeypot";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 
 /**
@@ -102,6 +104,7 @@ const EnterpriseAMLScreening = () => {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
         body: JSON.stringify({
+          website: honeypotValue(),
           form_type: "contact-sales",
           first_name: d.firstName,
           last_name: d.lastName,
@@ -209,6 +212,7 @@ const EnterpriseAMLScreening = () => {
                   </div>
                 ) : (
                   <form onSubmit={onSubmit} className="space-y-4" noValidate>
+<HoneypotField />
                     <div className="grid sm:grid-cols-2 gap-4">
                       {field("firstName", "First name")}
                       {field("lastName", "Last name")}

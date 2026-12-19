@@ -1,7 +1,7 @@
 // Forwards website enquiries to the Infocredit Group CRM lead receiver.
 // The payload builder is pure (no Deno APIs) so it can be unit-tested.
 
-export const ICG_LEADS_URL = "https://infocredit-group-connect.lovable.app/api/public/leads";
+export const ICG_LEADS_URL = "https://connect.infocreditgroup.com/api/public/leads";
 export const ICG_SITE = "worldaml.com";
 
 export interface IcgLeadInput {
@@ -22,13 +22,13 @@ export interface IcgLeadInput {
   metadata?: Record<string, unknown> | null;
 }
 
-const TOPICS: Record<string, string> = {
-  "contact-sales": "Sales enquiry / demo request",
-  contact_sales: "Sales enquiry / demo request",
-  book_demo: "Book a demo",
-  "partner-application": "Partner application",
-  "partner-contact": "Partner enquiry",
-  "casino-aml-demo-us": "US casino AML demo request",
+// Form names as the group CRM lists them.
+const FORM_LABELS: Record<string, string> = {
+  "contact-sales": "Contact Sales",
+  contact_sales: "Contact Sales",
+  book_demo: "Request Demo",
+  "partner-application": "Partner Application",
+  "partner-contact": "Partner Enquiry",
 };
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : v == null ? "" : String(v).trim());
@@ -37,10 +37,10 @@ const cut = (v: unknown, n: number): string | undefined => {
   return s ? s.slice(0, n) : undefined;
 };
 
-export function icgTopicFor(formType: string): string {
+export function icgFormTypeFor(formType: string): string {
   const key = str(formType).toLowerCase();
-  if (TOPICS[key]) return TOPICS[key];
-  if (/-demo-us$/.test(key)) return "US AML demo request";
+  if (FORM_LABELS[key]) return FORM_LABELS[key];
+  if (/-demo-us$/.test(key)) return "Request Demo";
   return key.replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 }
 
@@ -53,7 +53,8 @@ export function buildIcgLeadPayload(input: IcgLeadInput): Record<string, unknown
 
   // Extra details the group CRM has no field for are appended to the message.
   const details = [
-    ["Job title", input.job_title],
+    ["Enquiry type", service],
+    ["Form", input.form_type],
     ["Industry", input.industry],
     ["Region", input.region],
     ["Account type", input.account_type],
@@ -64,6 +65,7 @@ export function buildIcgLeadPayload(input: IcgLeadInput): Record<string, unknown
     ["Company website", md.website],
     ["Partner referral code", md.referral_code],
     ["Lead score", md.lead_score],
+    ["Referrer", at.cta_referrer || at.referrer],
   ]
     .filter(([, v]) => str(v))
     .map(([k, v]) => `${k}: ${str(v)}`);
@@ -75,7 +77,7 @@ export function buildIcgLeadPayload(input: IcgLeadInput): Record<string, unknown
 
   const payload: Record<string, unknown> = {
     site: ICG_SITE,
-    form_type: cut(input.form_type, 150),
+    form_type: cut(icgFormTypeFor(input.form_type), 150),
     name: cut(`${str(input.first_name)} ${str(input.last_name)}`, 150),
     email: str(input.email).slice(0, 255),
     company: cut(input.company, 200),
@@ -83,21 +85,17 @@ export function buildIcgLeadPayload(input: IcgLeadInput): Record<string, unknown
     phone: cut(input.phone, 40),
     country: cut(input.country, 100),
     product: cut(input.product, 200),
-    service: cut(service, 150),
-    topic: cut(icgTopicFor(input.form_type), 200),
     message: cut(message, 3000),
     consent_marketing: md.marketing_consent === true,
     utm_source: cut(at.utm_source, 200),
     utm_medium: cut(at.utm_medium, 200),
     utm_campaign: cut(at.utm_campaign, 200),
-    utm_content: cut(at.utm_content, 200),
-    utm_term: cut(at.utm_term, 200),
     page_url: cut(pageUrl, 1000),
-    referrer: cut(at.cta_referrer || at.referrer, 1000),
-    first_page_visited: cut(at.first_page_visited, 1000),
   };
-  // Never send `website`: the receiver treats it as a bot honeypot.
   for (const k of Object.keys(payload)) if (payload[k] === undefined) delete payload[k];
+  // The receiver's bot trap: must be present and empty. Submissions that
+  // filled the hidden field are dropped by submit-form before reaching here.
+  payload.website = "";
   return payload;
 }
 
@@ -117,6 +115,14 @@ export async function forwardLeadToIcg(payload: Record<string, unknown>): Promis
         signal: AbortSignal.timeout(8000),
       });
       const text = await res.text().catch(() => "");
+      let confirmed = true;
+      try {
+        confirmed = JSON.parse(text)?.ok !== false;
+      } catch { /* non-JSON success body */ }
+      if (res.ok && !confirmed) {
+        console.error(`Infocredit Group CRM did not confirm the lead [${res.status}]: ${text.slice(0, 300)}`);
+        return false;
+      }
       if (res.ok) {
         console.log(`Lead forwarded to Infocredit Group CRM [${res.status}] ${text.slice(0, 200)}`);
         return true;

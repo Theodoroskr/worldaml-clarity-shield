@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { getWebAttribution } from "@/lib/webAttribution";
+import HoneypotField from "@/components/forms/HoneypotField";
+import { honeypotValue } from "@/lib/honeypot";
 import { supabase } from "@/integrations/supabase/client";
 
 const partnerTypes = [
@@ -92,6 +94,7 @@ const PartnerContactSection = () => {
             apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
           },
           body: JSON.stringify({
+            website: honeypotValue(),
             form_type: "partner-contact",
             first_name: form.firstName,
             last_name: form.lastName,
@@ -170,6 +173,7 @@ const PartnerContactSection = () => {
             onSubmit={handleSubmit}
             className="space-y-6 bg-background border border-divider rounded-xl p-6 md:p-8 shadow-sm"
           >
+<HoneypotField />
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="p-firstName">First Name <span className="text-red-500">*</span></Label>

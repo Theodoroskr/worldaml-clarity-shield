@@ -232,6 +232,16 @@ Deno.serve(async (req) => {
 
     } = body;
 
+    // Bot trap: the hidden "website" field stays empty for real visitors.
+    // Answer as if accepted so bots learn nothing; store and send nothing.
+    if (typeof body?.website === "string" ? body.website.trim() : body?.website) {
+      console.warn("Honeypot field filled — submission dropped");
+      return new Response(JSON.stringify({ success: true, message: "Form submitted successfully" }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Validate required fields
     if (!form_type || !first_name || !last_name || !email) {
       return new Response(

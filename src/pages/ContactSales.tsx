@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { getWebAttribution } from "@/lib/webAttribution";
+import HoneypotField from "@/components/forms/HoneypotField";
+import { honeypotValue } from "@/lib/honeypot";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 
 
@@ -244,6 +246,7 @@ Preferred start date and number of seats below.`,
             "apikey": import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
           },
           body: JSON.stringify({
+            website: honeypotValue(),
             form_type: "contact-sales",
             first_name: formData.firstName,
             last_name: formData.lastName,
@@ -334,6 +337,7 @@ Preferred start date and number of seats below.`,
 
 
               <form onSubmit={handleSubmit} className="space-y-8">
+<HoneypotField />
                 {/* Product Selection */}
                 <div className="space-y-4">
                   <Label className="text-body font-semibold text-navy">
