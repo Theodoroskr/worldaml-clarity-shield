@@ -10,12 +10,12 @@
 
 /** /resources/sanctions-lists — searchers want a list directory with sources. */
 export const SANCTIONS_LISTS_SEO = {
-  title: "Global Sanctions Lists Database: OFAC, EU, UN, UK",
+  title: "Global Sanctions Lists Directory: OFAC, EU, UN, UK",
   // The "33" must equal allSources.length and "156 … 64" must match the
   // sanctions category in coverageStats.ts (enforced by search-snippets.test.ts).
   description:
-    "Free directory of 33 sanctions and AML lists — OFAC SDN, UN, EU, UK OFSI and more — with official sources. We screen 156 sanctions lists in 64 countries.",
-  h1: "Global Sanctions Lists Database",
+    "Free directory: 33 sanctions and AML lists by jurisdiction. Official OFAC SDN, UN, EU and UK OFSI sources. Screening: 156 sanctions lists in 64 countries.",
+  h1: "Global Sanctions Lists Directory",
 } as const;
 
 /**

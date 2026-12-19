@@ -304,7 +304,7 @@ const SanctionsLists = () => {
             </div>
 
             <h1 className="text-h1 font-bold text-navy mb-5">
-              Global Sanctions Lists Database
+              {SANCTIONS_LISTS_SEO.h1}
             </h1>
 
             <p className="text-body-lg text-text-secondary mb-4 max-w-2xl leading-relaxed">
@@ -340,13 +340,28 @@ const SanctionsLists = () => {
                 { label: "Sanctions lists", value: "156" },
                 { label: "Warning & enforcement lists", value: "1,128" },
                 { label: "Fitness & probity lists", value: "164" },
-                { label: "Updated", value: "Continuously" },
+                { label: "Screening data updates", value: "Continuously" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <div className="text-h3 font-bold text-navy">{stat.value}</div>
                   <div className="text-body-sm text-text-tertiary">{stat.label}</div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-6 max-w-2xl rounded-lg border border-border bg-card p-4">
+              <h2 className="text-body font-semibold text-navy mb-2">Directory scope and updates</h2>
+              <p className="text-body-sm text-text-secondary leading-relaxed">
+                The {allSources.length} entries below are a reference directory, not the full
+                screening database. Each card shows the list’s jurisdiction and official publisher.
+                WorldAML separately screens {sanctionsCategory.total} sanctions lists across{" "}
+                {sanctionsCategory.countries} countries and bodies, with data updated continuously
+                as regulators publish.
+              </p>
+              <p className="text-body-sm text-text-secondary leading-relaxed mt-2">
+                For a current designation, open the official source; publishers update on their
+                own schedules.
+              </p>
             </div>
           </div>
         </div>
