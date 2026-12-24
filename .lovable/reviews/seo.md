@@ -4,11 +4,11 @@
 
 | Finding | Level | State |
 |---|---|---|
-| Improve the transaction-monitoring guide snippet | low | failing |
-| Public pages explain their purpose clearly | low | passing |
-| Page metadata is relevant and route-aware | low | passing |
-| Shared link previews describe the platform | low | passing |
-| Structured data is valid for the visible content | low | passing |
+| Strengthen the transaction monitoring red flags guide | low | failing |
+| Public pages explain their purpose clearly | mid | passing |
+| Homepage search metadata is clear and specific | low | passing |
+| Homepage sharing preview is well described | low | passing |
+| Homepage structured data matches the page | low | passing |
 | Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
@@ -24,6 +24,6 @@ The last three passing rows come from the older metadata-basics scan and are sta
 
 ## Proposed correction
 
-Improve the title, description, and opening of `/blog/transaction-monitoring-red-flags` to clearly communicate its 25 actionable red flags, while preserving its coverage of placement, layering, structuring, and suspicious-activity indicators.
+The latest scan flags the same guide again after the title, description, and opening correction. Do not repeat that change or treat unchanged traffic figures as proof it failed. Add an immediately useful quick-reference summary drawn only from the guide’s existing indicators, preserving placement, layering, structuring, and suspicious-activity coverage. Keep the accurate “25+” wording: the existing guide contains 26 indicators.
 
 The scanner’s Search Console snapshot reports 2,949 impressions, 4 clicks, and average position 12.6. These are the baseline, not a guarantee of improvement.
