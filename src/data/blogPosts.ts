@@ -1092,6 +1092,22 @@ export const blogPosts: BlogPost[] = [
         type: "intro",
         text: "Which transaction patterns should your AML team investigate? This guide gives you 25+ practical transaction monitoring red flags, with examples of cash deposits below reporting thresholds, rapid transfers with no business purpose, and unexplained high-value purchases. Find indicators by placement, layering, and integration stage, alongside high-risk geography and customer behaviour, then use the calibration guidance to tune monitoring rules to customer risk. A red flag is a reason to investigate in context, not proof of money laundering.",
       },
+      { type: "h2", text: "Transaction Monitoring Red Flags at a Glance" },
+      {
+        type: "p",
+        text: "Common AML transaction monitoring red flags include repeated deposits below reporting thresholds, rapid transfers without an economic purpose, unexplained asset purchases, and transactions inconsistent with a customer's profile. Use this quick reference to find the relevant section, then assess the full pattern in context.",
+      },
+      {
+        type: "table",
+        headers: ["Pattern", "Example red flag", "Guide section"],
+        rows: [
+          ["Cash structuring", "Multiple cash deposits just below reporting thresholds on successive days", "Placement Stage Red Flags"],
+          ["Rapid movement of funds", "Funds moving in and out within hours with no apparent economic rationale", "Layering Stage Red Flags"],
+          ["Unexplained asset purchases", "High-value purchases inconsistent with customer income", "Integration Stage Red Flags"],
+          ["High-risk geography", "Transactions routed through jurisdictions with no apparent business connection", "High-Risk Geography Indicators"],
+          ["Reluctance to explain funds", "Customer reluctant to provide source of funds or source of wealth documentation", "Behavioural Red Flags"],
+        ],
+      },
       { type: "h2", text: "Placement Stage Red Flags" },
       {
         type: "p",
