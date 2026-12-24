@@ -1077,9 +1077,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "transaction-monitoring-red-flags",
-    title: "Transaction Monitoring Red Flags: 25 Indicators of Suspicious Activity",
+    title: "Transaction Monitoring: 25+ AML Red Flags & Examples",
     description:
-      "A reference guide to the most important transaction monitoring red flags for AML compliance — covering structuring, layering, high-risk geography indicators, and sector-specific patterns.",
+      "Spot suspicious activity with 25+ transaction monitoring red flags and examples, from structuring to layering. Use risk-based guidance to calibrate AML rules.",
     category: "AML Compliance",
     date: "2025-02-05",
     readTime: 9,
@@ -1090,7 +1090,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "intro",
-        text: "Transaction monitoring is the engine of any AML programme — but it is only as good as the red flags it is configured to detect. Knowing which indicators are most likely to reflect genuine money laundering activity, and distinguishing them from legitimate unusual transactions, is both an art and a science. This reference guide collects 25 of the most operationally significant red flags, organised by money laundering stage.",
+        text: "Which transaction patterns should your AML team investigate? This guide gives you 25+ practical transaction monitoring red flags, with examples of cash deposits below reporting thresholds, rapid transfers with no business purpose, and unexplained high-value purchases. Find indicators by placement, layering, and integration stage, alongside high-risk geography and customer behaviour, then use the calibration guidance to tune monitoring rules to customer risk. A red flag is a reason to investigate in context, not proof of money laundering.",
       },
       { type: "h2", text: "Placement Stage Red Flags" },
       {
