@@ -141,6 +141,13 @@
       "when": 1798709780079,
       "tag": "0019_security_email_proof_and_screening_gates",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798710413198,
+      "tag": "0020_security_hardening_round_three",
+      "breakpoints": true
     }
   ]
 }

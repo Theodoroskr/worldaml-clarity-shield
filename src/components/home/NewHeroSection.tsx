@@ -157,10 +157,10 @@ export const NewHeroSection = () => {
   // registration flow that grants 5 free screenings on activation.
   const startDemo = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    const term = query.trim();
     const { data } = await supabase.auth.getSession();
     if (data.session) {
-      navigate(term ? `/screening?demo=1&q=${encodeURIComponent(term)}` : "/screening?demo=1");
+      // The typed name stays out of the page address (history and server logs).
+      navigate("/screening?demo=1");
       return;
     }
     setDemoOpen(true);

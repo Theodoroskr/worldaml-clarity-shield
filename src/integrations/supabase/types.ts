@@ -9517,6 +9517,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      academy_template_file_is_published: {
+        Args: { _name: string }
+        Returns: boolean
+      }
       admin_add_org_member: {
         Args: {
           _acknowledge_unverified?: boolean

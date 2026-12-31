@@ -1,5 +1,6 @@
 import { Resend } from "npm:resend";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -49,7 +50,7 @@ async function tagWarmLeadAndNotify(opts: {
           issued_at: new Date().toISOString(),
         },
       });
-      console.log(`✅ Warm lead tagged: ${email} (${course_title})`);
+      console.log(`✅ Warm lead tagged: ${maskEmail(email)}`);
     }
   } catch (e) {
     console.error("⚠️ Warm lead insert failed (non-fatal):", (e as Error).message);
@@ -264,7 +265,7 @@ Deno.serve(async (req) => {
         email, holder_name, course_title, score, certificate_url, resend,
       });
     } else {
-      console.log(`ℹ️ Skipping sales notification/warm-lead tagging for allow-listed recipient: ${email}`);
+      console.log(`ℹ️ Skipping sales notification/warm-lead tagging for allow-listed recipient: ${maskEmail(email)}`);
     }
 
     return new Response(JSON.stringify({ success: true }), {

@@ -2,7 +2,7 @@
 // Triggered hourly by pg_cron. Supports manual test mode via { test: true, to: "..." }.
 // CC'd to compliance@infocreditgroup.com for visibility.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { escapeHtml, isAuthorizedScheduledCall } from "../_shared/security.ts";
+import { escapeHtml, isAuthorizedScheduledCall, maskEmail } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -158,12 +158,12 @@ Deno.serve(async (req) => {
       }
       const result = await sendOne(RESEND_API_KEY, to, String(body.name ?? "").trim());
       if (!result.ok) {
-        console.error(`[nudge][test] FAILED to=${to}: ${result.reason}`);
+        console.error(`[nudge][test] FAILED to=${maskEmail(to)}: ${result.reason}`);
         return new Response(JSON.stringify({ ok: false, test: true, to, reason: result.reason, status: result.status ?? null }), {
           status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      console.log(`[nudge][test] sent to=${to} cc=${result.cc.join(",")} id=${result.messageId}`);
+      console.log(`[nudge][test] sent to=${maskEmail(to)} cc=${result.cc.length} id=${result.messageId}`);
       return new Response(JSON.stringify({ ok: true, test: true, to, cc: result.cc, message_id: result.messageId }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

@@ -84,14 +84,32 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { email, full_name } = await req.json();
-
-    if (!email) {
-      return new Response(JSON.stringify({ error: "Missing email" }), {
+    const body = await req.json().catch(() => ({}));
+    const requestedEmail = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (!requestedEmail || requestedEmail.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(requestedEmail)) {
+      return new Response(JSON.stringify({ error: "Missing or invalid email" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    // The message only ever goes to the address stored on an account that is
+    // actually approved; the name comes from that account too.
+    const { data: approved } = await supabase
+      .from("profiles")
+      .select("email, full_name, status")
+      .ilike("email", requestedEmail.replace(/[\\%_]/g, "\\$&"))
+      .eq("status", "approved")
+      .limit(1)
+      .maybeSingle();
+    if (!approved?.email) {
+      return new Response(JSON.stringify({ error: "No approved account uses this email" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const email: string = approved.email;
+    const full_name: string | null = approved.full_name ?? null;
 
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
     if (!resendApiKey) {

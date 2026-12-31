@@ -323,7 +323,8 @@ Deno.serve(async (req) => {
 
         const recipients: string[] =
           mode === "test"
-            ? [String(payload?.test_email || actorEmail || "")].filter((e) => /.+@.+\..+/.test(e))
+            // A test always goes to the administrator who requested it.
+            ? [String(actorEmail || "")].filter((e) => /.+@.+\..+/.test(e))
             : (rep.recipients ?? []).filter((e: string) => /.+@.+\..+/.test(e));
 
         if (!recipients.length) {
@@ -358,7 +359,7 @@ Deno.serve(async (req) => {
         report_type: rep.report_type,
         period_start: from.toISOString(),
         period_end: to.toISOString(),
-        recipients: mode === "test" ? [payload?.test_email || actorEmail].filter(Boolean) : (rep.recipients ?? []),
+        recipients: mode === "test" ? [actorEmail].filter(Boolean) : (rep.recipients ?? []),
         status,
         error_message: errorMessage,
         summary,
