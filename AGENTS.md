@@ -18,3 +18,5 @@
 - Edge function logs print addresses through maskEmail, never raw. Why: logs outlive the user's session.
 - Admin-only SECURITY DEFINER functions check has_role (or the service role) inside the body and revoke EXECUTE from PUBLIC and anon; browser-facing tables guard decision columns with invoker triggers keyed on current_user. Why: grants alone left admin actions callable by anyone.
 - Paid access is activated only for a Stripe session that is complete AND paid (zero-total only with an active subscription), started by the same user. Why: "complete" alone can be unpaid.
+- Database functions that hand out access by email address act automatically only when user_has_proven_email / caller_has_proven_email is true (invite, verified provider, or emailed sign-in link); admin RPCs otherwise need an explicit acknowledge flag, which is audited. Why: password sign-ups are auto-confirmed, so an address alone proves nothing.
+- Screening tables are gated in RLS by screening_org_entitled (read/use) and screening_is_org_admin (rule management), not bare org membership. Why: page-only checks were bypassable through the table API.
