@@ -63,8 +63,8 @@ const AcademyAnnualSuccess = () => {
   const { hasAnnualPass, isLoading: purchasesLoading, refetch } = useAcademyPurchases();
 
   const { data: receipt, isLoading: receiptLoading } = useQuery({
-    queryKey: ["annual-pass-receipt", sessionId],
-    enabled: !!sessionId,
+    queryKey: ["annual-pass-receipt", sessionId, user?.id],
+    enabled: !!sessionId && !!user?.id,
     staleTime: 5 * 60 * 1000,
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke("get-academy-annual-receipt", {

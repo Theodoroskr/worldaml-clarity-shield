@@ -1,6 +1,7 @@
 // deno-lint-ignore-file no-explicit-any
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -11,9 +12,23 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    // A receipt is only ever shown to the signed-in buyer.
+    const authHeader = req.headers.get("Authorization") ?? "";
+    if (!authHeader.startsWith("Bearer ")) return json({ error: "Sign in required" }, 401);
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { global: { headers: { Authorization: authHeader } } },
+    );
+    const { data: userData, error: userErr } = await supabase.auth.getUser(
+      authHeader.slice("Bearer ".length),
+    );
+    const userId = userData?.user?.id;
+    if (userErr || !userId) return json({ error: "Sign in required" }, 401);
+
     const body = await req.json().catch(() => ({}));
-    const sessionId: string | undefined = body?.session_id;
-    if (!sessionId || !sessionId.startsWith("cs_")) {
+    const sessionId: unknown = body?.session_id;
+    if (typeof sessionId !== "string" || !/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) {
       return json({ error: "Missing or invalid session_id" }, 400);
     }
 
@@ -27,6 +42,10 @@ serve(async (req) => {
 
     // Only Academy annual-pass sessions are served here, and only once paid.
     if (session.metadata?.kind !== "annual_pass") {
+      return json({ error: "Not found" }, 404);
+    }
+    // The checkout must have been started by this same account.
+    if (!session.metadata?.user_id || session.metadata.user_id !== userId) {
       return json({ error: "Not found" }, 404);
     }
     if (session.payment_status !== "paid") {

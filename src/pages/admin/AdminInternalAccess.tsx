@@ -158,16 +158,29 @@ export default function AdminInternalAccess() {
 
   const invite = useMutation({
     mutationFn: async () => {
-      const { data, error } = await supabase.rpc("admin_invite_internal", {
-        _email: email.trim(),
-        _note: note.trim() || null,
-        _access_role: accessRole,
-        _department: department === "none" ? null : department,
-      });
+      const send = (acknowledge: boolean) =>
+        supabase.rpc("admin_invite_internal", {
+          _email: email.trim(),
+          _note: note.trim() || null,
+          _access_role: accessRole,
+          _department: department === "none" ? null : department,
+          _acknowledge_unverified: acknowledge,
+        });
+      let { data, error } = await send(false);
       if (error) throw error;
+      if ((data as { status?: string } | null)?.status === "needs_verification") {
+        // An account already uses this address but never proved it controls the mailbox.
+        const ok = window.confirm(
+          `An account already exists for ${email.trim()}, but it has not verified this email address, so it may not belong to the person you expect.\n\nGrant internal admin access only if you have confirmed the account holder yourself.`,
+        );
+        if (!ok) return { status: "cancelled" };
+        ({ data, error } = await send(true));
+        if (error) throw error;
+      }
       return data as { status?: string };
     },
     onSuccess: (res) => {
+      if (res?.status === "cancelled") return;
       if (res?.status === "already_active") {
         toast.info("This user already has internal access.");
         return;

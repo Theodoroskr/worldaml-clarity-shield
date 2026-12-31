@@ -452,10 +452,24 @@ export default function AdminUsers() {
     }
 
     setActionLoading(profile.id);
-    const { error } = await supabase.rpc("admin_grant_suite_access", {
-      target_email: profile.email,
-      target_regulator: selectedRegulator,
-    });
+    const grant = (acknowledge: boolean) =>
+      supabase.rpc("admin_grant_suite_access", {
+        target_email: profile.email,
+        target_regulator: selectedRegulator,
+        acknowledge_unverified: acknowledge,
+      });
+    let { error } = await grant(false);
+    if (error?.message?.includes("EMAIL_NOT_VERIFIED")) {
+      // The account has never proven it controls this mailbox.
+      const ok = window.confirm(
+        `${profile.email} has not verified this email address, so the account may not belong to the person you expect.\n\nGrant Suite access only if you have confirmed the account holder yourself.`,
+      );
+      if (!ok) {
+        setActionLoading(null);
+        return;
+      }
+      ({ error } = await grant(true));
+    }
     if (error) toast.error(error.message);
     else {
       toast.success("Suite access granted with regulator assigned");

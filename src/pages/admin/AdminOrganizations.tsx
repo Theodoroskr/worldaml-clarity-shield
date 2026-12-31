@@ -148,26 +148,29 @@ export default function AdminOrganizations() {
     // Add members — look up user_id by email from profiles
     const validMembers = form.members.filter(m => m.email.trim());
     for (const member of validMembers) {
-      const { data: profile } = await supabase.from("profiles").select("user_id").eq("email", member.email.trim()).single();
-      if (profile) {
-        const { error: memberErr } = await supabase.from("suite_org_members").insert({
-          organization_id: (org as any).id,
-          user_id: profile.user_id,
-          role: member.role,
-          invited_email: member.email.trim(),
-          joined_at: new Date().toISOString(),
-        } as any);
-        if (memberErr) {
-          toast({ title: `Failed to add ${member.email}`, description: memberErr.message, variant: "destructive" });
-        }
-        // Also grant suite access
-        await supabase.rpc("admin_grant_suite_access", {
-          target_email: member.email.trim(),
-          target_regulator: form.regulator,
+      const addMember = async (acknowledge: boolean) =>
+        supabase.rpc("admin_add_org_member", {
+          _org: (org as any).id,
+          _email: member.email.trim(),
+          _role: member.role,
+          _regulator: form.regulator,
+          _acknowledge_unverified: acknowledge,
         });
-      } else {
-        // Store as invited (no user_id yet) — we'll use a placeholder approach
-        // For now just track the invitation
+      let { data: res, error: memberErr } = await addMember(false);
+      if (!memberErr && (res as { status?: string } | null)?.status === "needs_verification") {
+        // The account exists but has never proven it controls this mailbox.
+        const ok = window.confirm(
+          `The account for ${member.email.trim()} has not verified its email address, so it may not belong to the person you expect.\n\nAdd it to ${form.name} only if you have confirmed the account holder yourself.`,
+        );
+        if (!ok) {
+          toast({ title: `Skipped ${member.email}`, description: "Email address not verified." });
+          continue;
+        }
+        ({ data: res, error: memberErr } = await addMember(true));
+      }
+      if (memberErr) {
+        toast({ title: `Failed to add ${member.email}`, description: memberErr.message, variant: "destructive" });
+      } else if ((res as { status?: string } | null)?.status === "not_found") {
         toast({ title: `User not found: ${member.email}`, description: "They'll need to sign up first.", variant: "default" });
       }
     }

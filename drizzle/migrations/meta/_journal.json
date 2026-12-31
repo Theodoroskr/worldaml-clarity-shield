@@ -134,6 +134,13 @@
       "when": 1798705617351,
       "tag": "0018_form_submission_rate_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798709780079,
+      "tag": "0019_security_email_proof_and_screening_gates",
+      "breakpoints": true
     }
   ]
 }

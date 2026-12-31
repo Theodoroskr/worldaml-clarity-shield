@@ -9517,6 +9517,16 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      admin_add_org_member: {
+        Args: {
+          _acknowledge_unverified?: boolean
+          _email: string
+          _org: string
+          _regulator?: string
+          _role: string
+        }
+        Returns: Json
+      }
       admin_analytics: { Args: { _from: string; _to: string }; Returns: Json }
       admin_approve_partner_application: {
         Args: {
@@ -9559,23 +9569,24 @@ export type Database = {
         }
         Returns: undefined
       }
-      admin_grant_suite_access:
-        | { Args: { target_email: string }; Returns: undefined }
-        | {
-            Args: { target_email: string; target_regulator?: string }
-            Returns: undefined
-          }
-      admin_invite_internal:
-        | { Args: { _email: string; _note?: string }; Returns: Json }
-        | {
-            Args: {
-              _access_role: string
-              _department: string
-              _email: string
-              _note: string
-            }
-            Returns: Json
-          }
+      admin_grant_suite_access: {
+        Args: {
+          acknowledge_unverified?: boolean
+          target_email: string
+          target_regulator?: string
+        }
+        Returns: undefined
+      }
+      admin_invite_internal: {
+        Args: {
+          _access_role: string
+          _acknowledge_unverified?: boolean
+          _department: string
+          _email: string
+          _note: string
+        }
+        Returns: Json
+      }
       admin_list_courses_with_stripe: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9757,6 +9768,14 @@ export type Database = {
       calculate_customer_risk_score: {
         Args: { p_customer_id: string }
         Returns: Json
+      }
+      calculate_customer_risk_score_guard: {
+        Args: { p_customer_id: string }
+        Returns: undefined
+      }
+      caller_has_proven_email: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
       cert_rank: { Args: { _level: string }; Returns: number }
       consume_form_rate_limit: {
@@ -10078,11 +10097,13 @@ export type Database = {
           user_id: string
         }[]
       }
+      screening_is_org_admin: { Args: { _org: string }; Returns: boolean }
       screening_is_org_member: { Args: { _org: string }; Returns: boolean }
       screening_module_active: {
         Args: { _module: string; _organisation_id: string }
         Returns: boolean
       }
+      screening_org_entitled: { Args: { _org: string }; Returns: boolean }
       screening_team_members: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -10235,6 +10256,7 @@ export type Database = {
         Returns: number
       }
       user_can_use_module: { Args: { _module: string }; Returns: boolean }
+      user_has_proven_email: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
       adverse_media_status:
