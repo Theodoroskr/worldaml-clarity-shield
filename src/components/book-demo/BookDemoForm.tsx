@@ -13,6 +13,7 @@ import { calculateLeadScore, isFreeEmail, type BookDemoLead } from "@/lib/leadSc
 import { getWebAttribution } from "@/lib/webAttribution";
 import HoneypotField from "@/components/forms/HoneypotField";
 import { honeypotValue } from "@/lib/honeypot";
+import HumanVerificationField, { type HumanVerificationValue } from "@/components/forms/HumanVerificationField";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
@@ -56,6 +57,9 @@ const BookDemoForm = () => {
     use_cases: productPrefill ? [productPrefill] : (["aml"] as string[]),
     message: "",
   });
+  const [verification, setVerification] = useState<HumanVerificationValue>({ token: "", answer: "" });
+  const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [verificationReset, setVerificationReset] = useState(0);
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -83,6 +87,11 @@ const BookDemoForm = () => {
       toast.error("Pick at least one use case");
       return;
     }
+    if (!verification.answer.trim()) {
+      setVerificationError("Please answer the security check before submitting.");
+      return;
+    }
+    setVerificationError(null);
 
     setSubmitting(true);
 
@@ -98,9 +107,11 @@ const BookDemoForm = () => {
     });
 
     try {
-      const { error } = await supabase.functions.invoke("submit-form", {
+      const { data, error } = await supabase.functions.invoke("submit-form", {
         body: {
           website: honeypotValue(),
+          challenge_token: verification.token,
+          challenge_answer: verification.answer.trim(),
           form_type: "book_demo",
           first_name: form.first_name,
           last_name: form.last_name,
@@ -127,7 +138,10 @@ const BookDemoForm = () => {
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        setVerificationReset((n) => n + 1);
+        throw new Error(data?.error || error.message || "Submission failed. Please try again.");
+      }
 
       setSubmitted(true);
       toast.success("Thanks! Our team will reach out within one business day.");
@@ -292,6 +306,17 @@ const BookDemoForm = () => {
           rows={3}
         />
       </div>
+
+      <HumanVerificationField
+        id="book-demo-check"
+        value={verification}
+        onChange={(next) => {
+          setVerification(next);
+          if (next.answer.trim()) setVerificationError(null);
+        }}
+        error={verificationError}
+        resetKey={verificationReset}
+      />
 
       <Button type="submit" variant="accent" size="lg" className="w-full" disabled={submitting}>
         {submitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting…</> : "Request my demo"}

@@ -14,12 +14,16 @@ import { toast } from "sonner";
 import { getWebAttribution } from "@/lib/webAttribution";
 import HoneypotField from "@/components/forms/HoneypotField";
 import { honeypotValue } from "@/lib/honeypot";
+import HumanVerificationField, { type HumanVerificationValue } from "@/components/forms/HumanVerificationField";
 
 const PartnerApplicationForm = () => {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [verification, setVerification] = useState<HumanVerificationValue>({ token: "", answer: "" });
+  const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [verificationReset, setVerificationReset] = useState(0);
   const [termsError, setTermsError] = useState<string | null>(null);
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [form, setForm] = useState({
@@ -49,6 +53,11 @@ const PartnerApplicationForm = () => {
       return;
     }
     setTermsError(null);
+    if (!verification.answer.trim()) {
+      setVerificationError("Please answer the security check before submitting.");
+      return;
+    }
+    setVerificationError(null);
     const consentTimestamp = new Date().toISOString();
 
 
@@ -84,6 +93,8 @@ const PartnerApplicationForm = () => {
         .invoke("submit-form", {
           body: {
             website: honeypotValue(),
+            challenge_token: verification.token,
+            challenge_answer: verification.answer.trim(),
             form_type: "partner-application",
             first_name: nameParts[0] || form.company_name.trim(),
             last_name: nameParts.slice(1).join(" ") || "-",
@@ -214,6 +225,16 @@ const PartnerApplicationForm = () => {
               </span>
             </label>
           </div>
+          <HumanVerificationField
+            id="partner-app-check"
+            value={verification}
+            onChange={(next) => {
+              setVerification(next);
+              if (next.answer.trim()) setVerificationError(null);
+            }}
+            error={verificationError}
+            resetKey={verificationReset}
+          />
           <Button type="submit" className="w-full" disabled={loading}>
 
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}

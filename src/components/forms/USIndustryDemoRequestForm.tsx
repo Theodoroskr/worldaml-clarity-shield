@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { getWebAttribution } from "@/lib/webAttribution";
 import HoneypotField from "@/components/forms/HoneypotField";
 import { honeypotValue } from "@/lib/honeypot";
+import HumanVerificationField, { type HumanVerificationValue } from "@/components/forms/HumanVerificationField";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -120,6 +121,9 @@ export const USIndustryDemoRequestForm = ({
 }: USIndustryDemoRequestFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [verification, setVerification] = useState<HumanVerificationValue>({ token: "", answer: "" });
+  const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [verificationReset, setVerificationReset] = useState(0);
 
   const {
     register,
@@ -135,6 +139,11 @@ export const USIndustryDemoRequestForm = ({
   const consent = watch("consent");
 
   const onSubmit = async (data: FormData) => {
+    if (!verification.answer.trim()) {
+      setVerificationError("Please answer the security check before submitting.");
+      return;
+    }
+    setVerificationError(null);
     setIsSubmitting(true);
     try {
       const response = await fetch(
@@ -147,6 +156,8 @@ export const USIndustryDemoRequestForm = ({
           },
           body: JSON.stringify({
             website: honeypotValue(),
+            challenge_token: verification.token,
+            challenge_answer: verification.answer.trim(),
             form_type: formType,
             first_name: data.firstName,
             last_name: data.lastName,
@@ -173,12 +184,16 @@ export const USIndustryDemoRequestForm = ({
         },
       );
 
-      if (!response.ok) throw new Error("Submission failed");
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => null);
+        setVerificationReset((n) => n + 1);
+        throw new Error(errBody?.error || "Something went wrong. Please try again or email info@worldaml.com.");
+      }
 
       setIsSubmitted(true);
       toast.success("Thanks — a US compliance specialist will be in touch.");
-    } catch {
-      toast.error("Something went wrong. Please try again or email info@worldaml.com.");
+    } catch (err: any) {
+      toast.error(err?.message || "Something went wrong. Please try again or email info@worldaml.com.");
     } finally {
       setIsSubmitting(false);
     }
@@ -398,6 +413,17 @@ export const USIndustryDemoRequestForm = ({
             <p className="text-body-sm text-destructive">{errors.consent.message}</p>
           )}
         </div>
+
+        <HumanVerificationField
+          id="us-industry-check"
+          value={verification}
+          onChange={(next) => {
+            setVerification(next);
+            if (next.answer.trim()) setVerificationError(null);
+          }}
+          error={verificationError}
+          resetKey={verificationReset}
+        />
 
         <Button type="submit" variant="accent" size="lg" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? (

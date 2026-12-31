@@ -2112,6 +2112,25 @@ export type Database = {
         }
         Relationships: []
       }
+      form_submission_rate_limits: {
+        Row: {
+          count: number
+          key: string
+          reset_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number
+          key: string
+          reset_at: string
+        }
+        Update: {
+          count?: number
+          key?: string
+          reset_at?: string
+        }
+        Relationships: []
+      }
       form_submissions: {
         Row: {
           account_type: string | null
@@ -9740,6 +9759,13 @@ export type Database = {
         Returns: Json
       }
       cert_rank: { Args: { _level: string }; Returns: number }
+      consume_form_rate_limit: {
+        Args: { p_key: string; p_max: number; p_window_seconds: number }
+        Returns: {
+          allowed: boolean
+          remaining: number
+        }[]
+      }
       current_partner_cert_level: {
         Args: Record<PropertyKey, never>
         Returns: string

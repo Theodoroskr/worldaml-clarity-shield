@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getWebAttribution } from "@/lib/webAttribution";
 import HoneypotField from "@/components/forms/HoneypotField";
 import { honeypotValue } from "@/lib/honeypot";
+import HumanVerificationField, { type HumanVerificationValue } from "@/components/forms/HumanVerificationField";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 
 
@@ -81,6 +82,9 @@ const ContactSales = () => {
     country: "",
     message: "",
   });
+  const [verification, setVerification] = useState<HumanVerificationValue>({ token: "", answer: "" });
+  const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [verificationReset, setVerificationReset] = useState(0);
 
 
   // Pre-select product based on URL params
@@ -230,6 +234,11 @@ Preferred start date and number of seats below.`,
       return;
     }
     setTermsError(null);
+    if (!verification.answer.trim()) {
+      setVerificationError("Please answer the security check before submitting.");
+      return;
+    }
+    setVerificationError(null);
 
 
     setIsSubmitting(true);
@@ -247,6 +256,8 @@ Preferred start date and number of seats below.`,
           },
           body: JSON.stringify({
             website: honeypotValue(),
+            challenge_token: verification.token,
+            challenge_answer: verification.answer.trim(),
             form_type: "contact-sales",
             first_name: formData.firstName,
             last_name: formData.lastName,
@@ -275,8 +286,15 @@ Preferred start date and number of seats below.`,
         }
       );
 
-      if (!response.ok) throw new Error("Submission failed");
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => null);
+        const msg = errBody?.error || "Submission failed";
+        setVerificationReset((n) => n + 1);
+        toast({ title: "Submission Failed", description: msg, variant: "destructive" });
+        return;
+      }
 
+      setVerificationReset((n) => n + 1);
 
 
 
@@ -551,6 +569,17 @@ Preferred start date and number of seats below.`,
                   </div>
                 </div>
 
+
+                <HumanVerificationField
+                  id="contact-sales-check"
+                  value={verification}
+                  onChange={(next) => {
+                    setVerification(next);
+                    if (next.answer.trim()) setVerificationError(null);
+                  }}
+                  error={verificationError}
+                  resetKey={verificationReset}
+                />
 
                 <Button 
                   type="submit" 

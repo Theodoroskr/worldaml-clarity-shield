@@ -17,6 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getWebAttribution } from "@/lib/webAttribution";
 import HoneypotField from "@/components/forms/HoneypotField";
 import { honeypotValue } from "@/lib/honeypot";
+import HumanVerificationField, { type HumanVerificationValue } from "@/components/forms/HumanVerificationField";
 import { supabase } from "@/integrations/supabase/client";
 
 const partnerTypes = [
@@ -33,6 +34,9 @@ const PartnerContactSection = () => {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [termsError, setTermsError] = useState<string | null>(null);
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [verification, setVerification] = useState<HumanVerificationValue>({ token: "", answer: "" });
+  const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [verificationReset, setVerificationReset] = useState(0);
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -81,6 +85,11 @@ const PartnerContactSection = () => {
       return;
     }
     setTermsError(null);
+    if (!verification.answer.trim()) {
+      setVerificationError("Please answer the security check before submitting.");
+      return;
+    }
+    setVerificationError(null);
 
     setSubmitting(true);
     const consentTimestamp = new Date().toISOString();
@@ -95,6 +104,8 @@ const PartnerContactSection = () => {
           },
           body: JSON.stringify({
             website: honeypotValue(),
+            challenge_token: verification.token,
+            challenge_answer: verification.answer.trim(),
             form_type: "partner-contact",
             first_name: form.firstName,
             last_name: form.lastName,
@@ -123,7 +134,12 @@ const PartnerContactSection = () => {
         },
       );
 
-      if (!response.ok) throw new Error("Submission failed");
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => null);
+        const msg = errBody?.error || "Submission failed";
+        setVerificationReset((n) => n + 1);
+        throw new Error(msg);
+      }
 
       // Partner invite email is dispatched server-side by the signup
       // follow-up cron (send-signup-followup) — not directly from the browser.
@@ -147,9 +163,10 @@ const PartnerContactSection = () => {
       });
       setTermsAccepted(false);
       setMarketingConsent(false);
+      setVerificationReset((n) => n + 1);
 
-    } catch {
-      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
+    } catch (err: any) {
+      toast({ title: "Error", description: err?.message || "Something went wrong. Please try again.", variant: "destructive" });
     } finally {
       setSubmitting(false);
     }
@@ -290,6 +307,17 @@ const PartnerContactSection = () => {
             </div>
 
 
+
+            <HumanVerificationField
+              id="partner-contact-check"
+              value={verification}
+              onChange={(next) => {
+                setVerification(next);
+                if (next.answer.trim()) setVerificationError(null);
+              }}
+              error={verificationError}
+              resetKey={verificationReset}
+            />
 
             <Button type="submit" size="lg" className="w-full" disabled={submitting}>
               {submitting ? "Submitting..." : (<>Submit Partner Enquiry <Send className="ml-2 h-4 w-4" /></>)}

@@ -27,6 +27,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getWebAttribution } from "@/lib/webAttribution";
 import HoneypotField from "@/components/forms/HoneypotField";
 import { honeypotValue } from "@/lib/honeypot";
+import HumanVerificationField, { type HumanVerificationValue } from "@/components/forms/HumanVerificationField";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
 
 /**
@@ -83,6 +84,8 @@ const EnterpriseAMLScreening = () => {
   const [marketing, setMarketing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [verification, setVerification] = useState<HumanVerificationValue>({ token: "", answer: "" });
+  const [verificationReset, setVerificationReset] = useState(0);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
@@ -93,6 +96,7 @@ const EnterpriseAMLScreening = () => {
     const errs: Record<string, string> = {};
     if (!parsed.success) parsed.error.issues.forEach((i) => (errs[String(i.path[0])] = i.message));
     if (!terms) errs.terms = "Please accept the Terms & Conditions and Privacy Policy.";
+    if (!verification.answer.trim()) errs.verification = "Please answer the security check before submitting.";
     setErrors(errs);
     if (Object.keys(errs).length || !parsed.success) return;
 
@@ -105,6 +109,8 @@ const EnterpriseAMLScreening = () => {
         headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
         body: JSON.stringify({
           website: honeypotValue(),
+          challenge_token: verification.token,
+          challenge_answer: verification.answer.trim(),
           form_type: "contact-sales",
           first_name: d.firstName,
           last_name: d.lastName,
@@ -132,10 +138,14 @@ const EnterpriseAMLScreening = () => {
           },
         }),
       });
-      if (!res.ok) throw new Error("failed");
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => null);
+        setVerificationReset((n) => n + 1);
+        throw new Error(errBody?.error || "Please try again or email sales.");
+      }
       setDone(true);
-    } catch {
-      toast({ title: "Something went wrong", description: "Please try again or email sales.", variant: "destructive" });
+    } catch (err: any) {
+      toast({ title: "Something went wrong", description: err?.message || "Please try again or email sales.", variant: "destructive" });
     } finally {
       setSubmitting(false);
     }
@@ -252,6 +262,16 @@ const EnterpriseAMLScreening = () => {
                         Send me product news and regulatory updates (optional).
                       </Label>
                     </div>
+                    <HumanVerificationField
+                      id="enterprise-aml-check"
+                      value={verification}
+                      onChange={(next) => {
+                        setVerification(next);
+                        if (next.answer.trim()) setErrors((prev) => ({ ...prev, verification: "" }));
+                      }}
+                      error={errors.verification || null}
+                      resetKey={verificationReset}
+                    />
                     <Button type="submit" variant="accent" size="lg" className="w-full" disabled={submitting}>
                       {submitting ? "Sending…" : <>Request demo <Send className="ml-2 h-4 w-4" /></>}
                     </Button>

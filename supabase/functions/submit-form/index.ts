@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "npm:resend";
 import { normaliseCode, recordReferral, resolvePartnerByCode } from "../_shared/referral.ts";
 import { buildIcgLeadPayload, checkIcgKey, forwardLeadToIcg } from "../_shared/icgLeadForward.ts";
+import { createMathChallenge, isTestOrBlockedEmail, verifyMathChallenge } from "../_shared/botProtection.ts";
 
 
 const corsHeaders = {
@@ -148,34 +149,29 @@ function formatProducts(products: string[] | undefined): string {
 
 // Rate limit: 5 submissions per IP per hour
 const RATE_LIMIT_MAX = 5;
-const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour in ms
+const RATE_LIMIT_WINDOW_SECONDS = 60 * 60; // 1 hour
+const CHALLENGE_LIMIT_MAX = 30;
 
-// In-memory rate limit store (per isolate; resets on cold start)
-// Key: "ip:hour-bucket" → count
-const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
-
-function getRateLimitKey(ip: string): string {
-  // Bucket by IP + current hour slot
-  const hourSlot = Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS);
-  return `${ip}:${hourSlot}`;
-}
-
-function checkRateLimit(ip: string): { allowed: boolean; remaining: number } {
-  const key = getRateLimitKey(ip);
-  const now = Date.now();
-  const entry = rateLimitStore.get(key);
-
-  if (!entry || now > entry.resetAt) {
-    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return { allowed: true, remaining: RATE_LIMIT_MAX - 1 };
+async function consumeRateLimit(
+  supabase: any,
+  key: string,
+  max: number,
+  windowSeconds: number,
+): Promise<{ allowed: boolean; remaining: number }> {
+  const { data, error } = await supabase.rpc("consume_form_rate_limit", {
+    p_key: key,
+    p_max: max,
+    p_window_seconds: windowSeconds,
+  });
+  if (error) {
+    console.error("Rate limit RPC error:", error.message);
+    return { allowed: true, remaining: max };
   }
-
-  if (entry.count >= RATE_LIMIT_MAX) {
-    return { allowed: false, remaining: 0 };
-  }
-
-  entry.count += 1;
-  return { allowed: true, remaining: RATE_LIMIT_MAX - entry.count };
+  const row = Array.isArray(data) ? data[0] : data;
+  return {
+    allowed: Boolean(row?.allowed ?? true),
+    remaining: Number(row?.remaining ?? 0),
+  };
 }
 
 Deno.serve(async (req) => {
@@ -189,26 +185,25 @@ Deno.serve(async (req) => {
     req.headers.get("x-real-ip") ||
     "unknown";
 
-  // Rate limit check. Dry-run verification requests (no writes, no email, no
-  // CRM call) are exempt so mappings can be validated in bulk.
-  const isDryRunRequest = req.headers.get("x-dry-run") === "true";
-  const { allowed, remaining } = isDryRunRequest
-    ? { allowed: true, remaining: RATE_LIMIT_MAX }
-    : checkRateLimit(ip);
-  if (!allowed) {
-    return new Response(
-      JSON.stringify({ error: "Too many requests. Please try again later." }),
-      {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+  const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+  // Issue a fresh signed math challenge for public forms
+  const url = new URL(req.url);
+  if (req.method === "GET" && url.searchParams.get("action") === "challenge") {
+    const rl = await consumeRateLimit(supabase, `challenge:${ip}`, CHALLENGE_LIMIT_MAX, RATE_LIMIT_WINDOW_SECONDS);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), {
         status: 429,
-        headers: {
-          ...corsHeaders,
-          "Content-Type": "application/json",
-          "Retry-After": "3600",
-          "X-RateLimit-Limit": String(RATE_LIMIT_MAX),
-          "X-RateLimit-Remaining": "0",
-        },
-      },
-    );
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "3600" },
+      });
+    }
+    const challenge = await createMathChallenge(supabaseServiceKey);
+    return new Response(JSON.stringify(challenge), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
   }
 
   try {
@@ -229,17 +224,72 @@ Deno.serve(async (req) => {
       region,
       metadata,
       referral_code,
+      challenge_token,
+      challenge_answer,
 
     } = body;
 
+    // Dry-run mode: build and return the group CRM lead payload only —
+    // nothing is stored, emailed, or forwarded.
+    const isDryRunRequest = req.headers.get("x-dry-run") === "true";
+    const dryRun = body?.dry_run === true;
+
     // Bot trap: the hidden "website" field stays empty for real visitors.
-    // Answer as if accepted so bots learn nothing; store and send nothing.
-    if (typeof body?.website === "string" ? body.website.trim() : body?.website) {
-      console.warn("Honeypot field filled — submission dropped");
+    // Test/scanner domains (example.com, .tst, etc.) are also silently dropped.
+    if (
+      (typeof body?.website === "string" ? body.website.trim() : body?.website) ||
+      (!dryRun && isTestOrBlockedEmail(email))
+    ) {
+      console.warn("Bot or test-domain submission silently dropped");
       return new Response(JSON.stringify({ success: true, message: "Form submitted successfully" }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    // Persistent database-backed rate limit per IP (exempt only for dry-run checks)
+    const { allowed, remaining } = dryRun && isDryRunRequest
+      ? { allowed: true, remaining: RATE_LIMIT_MAX }
+      : await consumeRateLimit(supabase, `ip:${ip}`, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_SECONDS);
+    if (!allowed) {
+      return new Response(
+        JSON.stringify({ error: "Too many requests. Please try again later." }),
+        {
+          status: 429,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+            "Retry-After": String(RATE_LIMIT_WINDOW_SECONDS),
+            "X-RateLimit-Limit": String(RATE_LIMIT_MAX),
+            "X-RateLimit-Remaining": "0",
+          },
+        },
+      );
+    }
+
+    // Server-verified math challenge + minimum fill-time + single-use nonce
+    if (!(dryRun && isDryRunRequest)) {
+      const check = await verifyMathChallenge(challenge_token, challenge_answer, supabaseServiceKey);
+      if (!check.ok) {
+        const messages: Record<typeof check.reason, string> = {
+          missing: "Please complete the security check before submitting.",
+          malformed: "Invalid security check. Please refresh the question and try again.",
+          too_fast: "Please wait a few seconds before submitting the form.",
+          expired: "Security check expired. Please refresh the question and try again.",
+          wrong_answer: "Incorrect answer to the security check. Please try again.",
+        };
+        return new Response(JSON.stringify({ error: messages[check.reason] }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const nonceCheck = await consumeRateLimit(supabase, `nonce:${check.nonce}`, 1, 1800);
+      if (!nonceCheck.allowed) {
+        return new Response(
+          JSON.stringify({ error: "Security check already used. Please refresh the question and try again." }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
     }
 
     // Validate required fields
@@ -268,15 +318,6 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-
-    // Dry-run mode: build and return the group CRM lead payload only —
-    // nothing is stored, emailed, or forwarded.
-    const dryRun = body?.dry_run === true;
-
-    // Store in database
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // ── Partner referral attribution ────────────────────────────────────
     // A referral code entered on the form is validated against active
