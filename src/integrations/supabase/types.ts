@@ -94,6 +94,48 @@ export type Database = {
         }
         Relationships: []
       }
+      academy_certificate_payments: {
+        Row: {
+          amount_cents: number
+          certificate_id: string
+          created_at: string
+          currency: string
+          paid_at: string | null
+          status: string
+          stripe_session_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          certificate_id: string
+          created_at?: string
+          currency: string
+          paid_at?: string | null
+          status: string
+          stripe_session_id: string
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          certificate_id?: string
+          created_at?: string
+          currency?: string
+          paid_at?: string | null
+          status?: string
+          stripe_session_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_certificate_payments_certificate_id_fkey"
+            columns: ["certificate_id"]
+            isOneToOne: true
+            referencedRelation: "academy_certificates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       academy_certificates: {
         Row: {
           course_id: string
@@ -104,6 +146,7 @@ export type Database = {
           holder_name: string
           id: string
           issued_at: string
+          pdf_included: boolean
           score: number
           share_token: string
           user_id: string
@@ -118,6 +161,7 @@ export type Database = {
           holder_name: string
           id?: string
           issued_at?: string
+          pdf_included?: boolean
           score: number
           share_token?: string
           user_id: string
@@ -131,6 +175,7 @@ export type Database = {
           holder_name?: string
           id?: string
           issued_at?: string
+          pdf_included?: boolean
           score?: number
           share_token?: string
           user_id?: string

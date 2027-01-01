@@ -495,8 +495,8 @@ const AcademyCourseContent = ({ embedded = false }: { embedded?: boolean } = {})
               </div>
               <h2 className="text-2xl font-bold text-foreground mb-2">Start this course free</h2>
               <p className="text-muted-foreground mb-6">
-                Create a free account to access course modules, take the quiz, and earn your certificate for{" "}
-                <span className="font-semibold text-foreground">{course.title}</span>.
+                Create a free account to access course modules, take the quiz, and earn your free badge for{" "}
+                <span className="font-semibold text-foreground">{course.title}</span>. The verified PDF certificate is an optional €4.99 upgrade; paid-course and Annual Pass certificates are included.
               </p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center">
                 <Button asChild>
@@ -1033,7 +1033,7 @@ const AcademyCourseContent = ({ embedded = false }: { embedded?: boolean } = {})
               <div className="max-w-md mx-auto text-center py-12">
                 <Lock className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-subtitle font-semibold mb-2">Sign In Required</h3>
-                <p className="text-muted-foreground mb-6">Create a free account to take the quiz and earn your certificate.</p>
+                <p className="text-muted-foreground mb-6">Create a free account to take the quiz and earn your badge. A verified PDF certificate is an optional €4.99 upgrade.</p>
                 <Button asChild>
                   <Link to="/signup">Create Free Account</Link>
                 </Button>
@@ -1173,7 +1173,7 @@ const AcademyCourseContent = ({ embedded = false }: { embedded?: boolean } = {})
                             }).length} of {questions?.length || 0}
                           </span> correctly.
                           {quizScore >= PASS_THRESHOLD
-                            ? " Your certificate is ready to view and share."
+                            ? (gate.isPaid ? " Your certificate is ready to view and share; the PDF is included." : " Your achievement is ready to view and share. Badges are free; a new free-course PDF is an optional €4.99 upgrade, included with an Annual Pass.")
                             : ` You need ${PASS_THRESHOLD}% to unlock your certificate. Review every question and explanation below, then retake the quiz.`}
                         </p>
                         <div className="flex flex-wrap gap-2">

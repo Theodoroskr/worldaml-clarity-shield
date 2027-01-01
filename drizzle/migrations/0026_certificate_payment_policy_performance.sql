@@ -1,0 +1,1 @@
+ALTER POLICY "Learners read own certificate checkout" ON public.academy_certificate_payments USING (user_id=(SELECT auth.uid()));

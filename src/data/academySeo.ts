@@ -16,5 +16,5 @@ export const ACADEMY_SEO = {
   description:
     // "2 free" must equal FREE_ACADEMY_COURSES.size and "€29" the lowest paid
     // course price (enforced by src/test/academy-seo.test.ts).
-    "Free AML certification online for compliance officers, MLROs and analysts: 2 free CPD-accredited courses with a verifiable certificate, more from €29.",
+    "Free AML certification for compliance officers & MLROs: 2 free CPD-accredited courses. Verifiable certificate PDFs €4.99; paid courses from €29.",
 } as const;

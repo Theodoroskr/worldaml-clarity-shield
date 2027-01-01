@@ -1,5 +1,9 @@
 # Roadmap
 
+## Certificate pricing
+- [ ] Add secure €4.99 free-course PDF checkout, preserving existing awards and included certificates
+- [ ] Verify purchase rules, download protection and learner-facing controls
+
 ## Spam enquiry cleanup
 - [x] Delete the 299 confirmed orphaned spam alerts, leaving genuine leads and other notifications alone
 - [x] Reject the reported spam identities and prevent test-mode filtering bypasses

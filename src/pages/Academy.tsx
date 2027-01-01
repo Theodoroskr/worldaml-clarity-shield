@@ -1827,8 +1827,8 @@ const Academy = () => {
               <h2 className="text-headline text-foreground mb-3">Free AML Courses with Certificate</h2>
               <p className="text-body-lg text-muted-foreground max-w-2xl mx-auto">
                 Looking for free AML courses with a certificate you can actually show an employer or auditor?
-                Two Academy courses are completely free — learn at your own pace, pass the quiz, and download
-                a verifiable certificate instantly.
+                Start with our free Academy courses — learn at your own pace, pass the quiz, and earn
+                a free badge. The verified PDF certificate is an optional €4.99 upgrade.
               </p>
             </div>
             <div className="grid md:grid-cols-2 gap-6">
@@ -1837,7 +1837,7 @@ const Academy = () => {
                 <p className="text-body-sm text-muted-foreground leading-relaxed">
                   Our most popular free AML course with certificate: how money laundering and terrorist financing
                   work, KYC and customer due diligence, red flags, and the risk-based approach. Pass the
-                  end-of-course quiz and your free AML certificate is issued immediately with a unique
+                  end-of-course quiz and your free digital badge is issued immediately with a unique
                   verification token.
                 </p>
               </div>
@@ -1851,8 +1851,9 @@ const Academy = () => {
               </div>
             </div>
             <p className="text-body-sm text-muted-foreground text-center mt-8">
-              Both free courses include the full learning material, the scored quiz and the downloadable
-              certificate — no credit card, no trial period, no hidden fees.
+              Free courses include the full learning material, the scored quiz and a free digital badge.
+              Optional verified PDF certificates cost €4.99 each. Paid-course and Annual Pass awards
+              include PDFs, and all previously issued certificates remain free.
             </p>
           </div>
         </section>
@@ -1870,7 +1871,7 @@ const Academy = () => {
               <div className="rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-body font-semibold text-foreground mb-2">Free AML Certification Courses</h3>
                 <p className="text-body-sm text-muted-foreground leading-relaxed">
-                  Start with a free AML certification: AML Fundamentals and Sanctions Screening Essentials cost nothing. Pass the end-of-course quiz and download a verifiable certificate — no payment required.
+                  Start with a free AML certification: AML Fundamentals and Sanctions Screening Essentials cost nothing. Pass the end-of-course quiz to earn a free badge and online verification. A verified PDF certificate is an optional €4.99 upgrade.
                 </p>
               </div>
               <div className="rounded-2xl border border-border bg-card p-6">
@@ -1956,11 +1957,11 @@ const Academy = () => {
               {[
                 {
                   q: "Are there free AML courses with a certificate?",
-                  a: "Yes. AML Fundamentals and Sanctions Screening Essentials are free AML courses with a certificate included — the full course material, the quiz and the verifiable PDF certificate all cost nothing.",
+                  a: "Yes. AML Fundamentals and Sanctions Screening Essentials are free AML courses with an optional PDF certificate — the full course material, the quiz and the digital badge all cost nothing. A verified PDF certificate costs €4.99; paid-course and Annual Pass certificates are included, and existing awards remain free.",
                 },
                 {
                   q: "Is there a free AML KYC certification course?",
-                  a: "Yes. The WorldAML Academy includes a free AML KYC certification course — start with AML Fundamentals at no cost, pass the end-of-course quiz, and download a verifiable certificate with a unique verification token.",
+                  a: "Yes. The WorldAML Academy includes a free AML KYC certification course — start with AML Fundamentals at no cost, pass the end-of-course quiz, and earn a free badge with a unique verification token. The PDF certificate is an optional €4.99 upgrade.",
                 },
                 {
                   q: "Are the AML certificates verifiable?",
@@ -1976,7 +1977,7 @@ const Academy = () => {
                 },
                 {
                   q: "How much does AML certification cost?",
-                  a: "AML Fundamentals and Sanctions Screening Essentials are free, including the certificate. Specialist, regional and sector courses are a one-off payment per course, with discounts when you buy several or choose the annual pass.",
+                  a: "AML Fundamentals and Sanctions Screening Essentials are free to study, with free badges. Their new PDF certificates cost €4.99 each; existing awards stay free. Specialist, regional and sector courses are a one-off payment per course, with discounts when you buy several or choose the annual pass.",
                 },
                 {
                   q: "Who is the Academy for?",

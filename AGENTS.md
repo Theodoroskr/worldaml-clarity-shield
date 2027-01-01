@@ -23,3 +23,5 @@
 - product_access.seats_used is maintained only by triggers on product_members (which also refuse a Screening member beyond the purchased seats); provisioning code never writes it. Why: each path that added members left the count stale and the seat check trusted it.
 - Academy purchases are 'failed' only when a payment was attempted (decided by stripe-academy-webhook/checkoutOutcome.ts); a checkout left unpaid is 'expired' (shown as Abandoned) and raises no admin alert. Why: abandoned checkouts flooded Action Required as critical payment failures.
 - Academy certificate issue details are snapshotted and pinned on academy_certificates; public verification and learner CPD totals use those snapshots. Why: course expansion must not retroactively inflate historical awards.
+
+- Academy official certificate PDFs are generated only by the certificate service after checking pinned inclusion or a paid Stripe session tied to the signed-in learner and award; the public verification record and badges stay free. Why: a client-only download gate cannot enforce an optional paid upgrade.

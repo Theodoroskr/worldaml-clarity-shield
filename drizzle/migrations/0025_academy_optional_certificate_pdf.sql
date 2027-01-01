@@ -1,0 +1,11 @@
+ALTER TABLE public.academy_certificates ADD COLUMN pdf_included boolean NOT NULL DEFAULT false;
+UPDATE public.academy_certificates SET pdf_included=true;
+CREATE OR REPLACE FUNCTION public.pin_certificate_pdf_inclusion() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF TG_OP='INSERT' THEN NEW.pdf_included := EXISTS(SELECT 1 FROM public.academy_courses WHERE id=NEW.course_id AND price_eur_cents>0) OR EXISTS(SELECT 1 FROM public.academy_course_purchases WHERE user_id=NEW.user_id AND course_slug='__annual_pass__' AND status='paid' AND (expires_at IS NULL OR expires_at>now())); ELSE NEW.pdf_included:=OLD.pdf_included; END IF; RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.pin_certificate_pdf_inclusion() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER pin_certificate_pdf_inclusion BEFORE INSERT OR UPDATE ON public.academy_certificates FOR EACH ROW EXECUTE FUNCTION public.pin_certificate_pdf_inclusion();
+CREATE TABLE public.academy_certificate_payments (certificate_id uuid PRIMARY KEY REFERENCES public.academy_certificates(id) ON DELETE CASCADE, user_id uuid NOT NULL, stripe_session_id text NOT NULL UNIQUE, status text NOT NULL CHECK(status IN ('pending','paid')), currency text NOT NULL CHECK(currency IN ('eur','usd','gbp','inr')), amount_cents integer NOT NULL CHECK(amount_cents>0), paid_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX academy_certificate_payments_user_idx ON public.academy_certificate_payments(user_id);
+GRANT SELECT ON public.academy_certificate_payments TO authenticated;
+GRANT ALL ON public.academy_certificate_payments TO service_role;
+ALTER TABLE public.academy_certificate_payments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Learners read own certificate checkout" ON public.academy_certificate_payments FOR SELECT TO authenticated USING(user_id=auth.uid());
