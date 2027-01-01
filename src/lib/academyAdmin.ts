@@ -200,7 +200,12 @@ export const ACADEMY_DEFINITIONS: MetricDefinition[] = [
   {
     term: "Failed",
     detail:
-      "A purchase row explicitly marked failed. No Stripe failure reason is stored today, so failed and expired sessions are not separated in the database.",
+      "A purchase where a payment was actually attempted and declined. Only these raise the 'Academy payment failed' alert.",
+  },
+  {
+    term: "Abandoned",
+    detail:
+      "A checkout the visitor opened and left without trying to pay (stored as status 'expired' once Stripe closes the session, about 24 hours later). Not a payment failure.",
   },
   {
     term: "Refunded",

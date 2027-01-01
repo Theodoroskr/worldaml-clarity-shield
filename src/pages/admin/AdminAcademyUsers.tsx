@@ -39,7 +39,7 @@ interface Purchase {
   course_slug: string;
   amount_cents: number;
   currency: string;
-  status: "pending" | "paid" | "failed" | "refunded";
+  status: "pending" | "paid" | "failed" | "expired" | "refunded";
   paid_at: string | null;
   created_at: string;
   expires_at: string | null;
@@ -51,6 +51,7 @@ interface AcademyUser {
   paidCount: number;
   pendingCount: number;
   failedCount: number;
+  abandonedCount: number;
   totalSpentCents: number;
   currency: string;
   lastActivity: string;
@@ -174,6 +175,7 @@ export default function AdminAcademyUsers() {
         paidCount: paid.length,
         pendingCount: purchaseList.filter((r) => r.status === "pending").length,
         failedCount: purchaseList.filter((r) => r.status === "failed").length,
+        abandonedCount: purchaseList.filter((r) => r.status === "expired").length,
         totalSpentCents,
         currency,
         lastActivity,
@@ -354,7 +356,7 @@ export default function AdminAcademyUsers() {
           isCorporateEmail(u.profile.email) ? "yes" : "no",
           u.courses.join("|"),
           u.courses.map((c) => titleOf(c)).join("|"),
-          u.paidCount > 0 ? `${u.paidCount} paid` : u.pendingCount ? "pending checkout" : u.failedCount ? "failed checkout" : "no purchase",
+          u.paidCount > 0 ? `${u.paidCount} paid` : u.pendingCount ? "pending checkout" : u.failedCount ? "failed checkout" : u.abandonedCount ? "abandoned checkout" : "no purchase",
           String(u.paidCount),
           String(u.pendingCount),
           String(u.failedCount),
@@ -470,7 +472,7 @@ export default function AdminAcademyUsers() {
         />
         <KpiCard
           label="Signed up (no purchase)" value={stats.pending} accent="amber" scope="Lifetime"
-          info="Academy users with no purchase in 'paid' status — includes pending and failed checkouts."
+          info="Academy users with no purchase in 'paid' status — includes pending, abandoned and failed checkouts."
         />
         <KpiCard
           label="Corporate emails" value={stats.corporate} accent="blue" scope="Lifetime"
@@ -683,6 +685,10 @@ export default function AdminAcademyUsers() {
                         ) : u.failedCount > 0 ? (
                           <Badge variant="outline" className="bg-rose-50 text-rose-700 border-rose-200">
                             Failed checkout
+                          </Badge>
+                        ) : u.abandonedCount > 0 ? (
+                          <Badge variant="outline" className="bg-muted text-muted-foreground">
+                            Abandoned checkout
                           </Badge>
                         ) : (
                           <Badge variant="outline" className="bg-muted text-muted-foreground">

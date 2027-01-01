@@ -3,6 +3,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { Resend } from "npm:resend";
+import { unfinishedCheckoutOutcome } from "./checkoutOutcome.ts";
 
 // Public webhook — no CORS needed for Stripe callbacks, but include for browser debugging
 const corsHeaders = {
@@ -580,31 +581,31 @@ serve(async (req) => {
         .eq("stripe_session_id", sessionId)
         .maybeSingle();
 
-      // Only flag rows that aren't already paid
-      if (!purchase || purchase.status !== "paid") {
-        const { error } = await supabase
-          .from("academy_course_purchases")
-          .update({ status: "failed" })
-          .eq("stripe_session_id", sessionId)
-          .neq("status", "paid");
-        if (error) console.error("Failed to mark purchase failed:", error);
-      }
-
-      const customerEmail =
-        session.customer_details?.email ?? session.customer_email ?? null;
-
       const sessionPaymentIntentId =
         typeof session.payment_intent === "string"
           ? session.payment_intent
           : session.payment_intent?.id ?? null;
 
-      // Only alert admins when a real payment attempt happened.
-      // Pure abandonment (expired with no payment_intent and no prior pending row)
-      // is noise — skip the email but still log.
-      const paymentWasAttempted =
-        event.type === "checkout.session.async_payment_failed" ||
-        !!sessionPaymentIntentId ||
-        (purchase && purchase.status === "pending" && (purchase.amount_cents ?? 0) > 0 && !!purchase.course_slug);
+      // "failed" only when a payment was really attempted; a checkout the
+      // visitor simply left is "expired" (abandoned) and raises no alert.
+      const { paymentAttempted: paymentWasAttempted, status: unfinishedStatus } =
+        unfinishedCheckoutOutcome(event.type, sessionPaymentIntentId);
+
+      // Only touch rows that aren't already paid
+      if (!purchase || purchase.status !== "paid") {
+        const { error } = await supabase
+          .from("academy_course_purchases")
+          .update({
+            status: unfinishedStatus,
+            ...(sessionPaymentIntentId ? { stripe_payment_intent_id: sessionPaymentIntentId } : {}),
+          })
+          .eq("stripe_session_id", sessionId)
+          .neq("status", "paid");
+        if (error) console.error(`Failed to mark purchase ${unfinishedStatus}:`, error);
+      }
+
+      const customerEmail =
+        session.customer_details?.email ?? session.customer_email ?? null;
 
       if (paymentWasAttempted) {
         await notifyAdminPaymentIssue({

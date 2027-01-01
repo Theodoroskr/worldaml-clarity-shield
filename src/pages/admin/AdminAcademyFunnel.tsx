@@ -43,7 +43,7 @@ interface Purchase {
   course_slug: string;
   amount_cents: number;
   currency: string;
-  status: "pending" | "paid" | "failed" | "refunded";
+  status: "pending" | "paid" | "failed" | "expired" | "refunded";
   paid_at: string | null;
   created_at: string;
 }
@@ -638,7 +638,7 @@ export default function AdminAcademyFunnel() {
 
 
           <p className="text-[11px] text-muted-foreground">
-            Signups counted by <code>profiles.created_at</code> in range. Checkout = any purchase row created in range (paid/pending/failed/refunded). Paid = at least one <code>paid</code> purchase in range. Users are deduplicated; revenue sums all paid purchases in range.
+            Signups counted by <code>profiles.created_at</code> in range. Checkout = any purchase row created in range (paid/pending/failed/abandoned/refunded). Paid = at least one <code>paid</code> purchase in range. Users are deduplicated; revenue sums all paid purchases in range.
           </p>
         </>
       )}

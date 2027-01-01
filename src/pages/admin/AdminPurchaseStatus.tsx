@@ -19,7 +19,7 @@ type PurchaseRow = {
   course_slug: string;
   amount_cents: number;
   currency: string;
-  status: "pending" | "paid" | "failed" | "refunded";
+  status: "pending" | "paid" | "failed" | "expired" | "refunded";
   stripe_session_id: string | null;
   stripe_payment_intent_id: string | null;
   paid_at: string | null;
@@ -35,7 +35,7 @@ export default function AdminPurchaseStatus() {
   const [rows, setRows] = useState<PurchaseRow[]>([]);
   const [profiles, setProfiles] = useState<Record<string, { email: string | null; full_name: string | null }>>({});
   const [loading, setLoading] = useState(false);
-  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "paid" | "failed" | "refunded">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "paid" | "failed" | "expired" | "refunded">("all");
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("created_at");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
@@ -175,6 +175,7 @@ export default function AdminPurchaseStatus() {
     const paidRows = rows.filter((r) => r.status === "paid");
     const pendingRows = rows.filter((r) => r.status === "pending");
     const failedRows = rows.filter((r) => r.status === "failed");
+    const abandonedRows = rows.filter((r) => r.status === "expired");
     const refundedRows = rows.filter((r) => r.status === "refunded");
 
     const now = Date.now();
@@ -202,6 +203,7 @@ export default function AdminPurchaseStatus() {
       pending: pendingRows.length,
       paid: paidRows.length,
       failed: failedRows.length,
+      abandoned: abandonedRows.length,
       refunded: refundedRows.length,
       grossRevenue: sum(paidRows),
       netRevenue: sum(paidRows) - sum(refundedRows),
@@ -227,6 +229,8 @@ export default function AdminPurchaseStatus() {
         return <Badge variant="outline" className="text-amber-400 border-amber-400">pending</Badge>;
       case "failed":
         return <Badge variant="destructive">failed</Badge>;
+      case "expired":
+        return <Badge variant="outline" className="text-muted-foreground">abandoned</Badge>;
       case "refunded":
         return <Badge variant="secondary">refunded</Badge>;
       default:
@@ -301,7 +305,7 @@ export default function AdminPurchaseStatus() {
         <KpiCard
           label="Payment success rate" value={`${totals.successRate}%`} accent="blue"
           sub={`${totals.paid} paid vs ${totals.failed} failed`}
-          info="Paid ÷ (paid + failed). Pending checkouts are excluded because they have not reached a final state yet."
+          info="Paid ÷ (paid + failed). Failed means a payment was attempted and declined. Pending and abandoned checkouts are excluded because no payment was attempted."
         />
         <KpiCard
           label="Value in pending" value={money(totals.pendingValue)} accent="amber"
@@ -351,11 +355,12 @@ export default function AdminPurchaseStatus() {
       </div>
 
       {/* Status counts */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
         <StatCard label="Total rows" value={totals.total} />
         <StatCard label="Pending" value={totals.pending} accent="amber" />
         <StatCard label="Paid" value={totals.paid} accent="emerald" />
         <StatCard label="Failed" value={totals.failed} accent="rose" />
+        <StatCard label="Abandoned" value={totals.abandoned} accent="slate" />
         <StatCard label="Refunded" value={totals.refunded} accent="slate" />
       </div>
 
@@ -364,14 +369,14 @@ export default function AdminPurchaseStatus() {
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
           <div className="flex gap-2 flex-wrap">
-            {(["all", "pending", "paid", "failed", "refunded"] as const).map((s) => (
+            {(["all", "pending", "paid", "failed", "expired", "refunded"] as const).map((s) => (
               <Button
                 key={s}
                 variant={statusFilter === s ? "default" : "outline"}
                 size="sm"
                 onClick={() => setStatusFilter(s)}
               >
-                {s === "all" ? "All" : s.charAt(0).toUpperCase() + s.slice(1)}
+                {s === "all" ? "All" : s === "expired" ? "Abandoned" : s.charAt(0).toUpperCase() + s.slice(1)}
               </Button>
             ))}
           </div>
