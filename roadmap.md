@@ -1,5 +1,13 @@
 # Roadmap
 
+## Go-live preparation (1 Jan 2027)
+- [x] Require email confirmation for new sign-ups; existing accounts unchanged
+- [x] Keep RCM out of launch recommendations and partner product lists
+- [x] Keep MRZ customer names out of Screening URLs
+- [x] Require Screening entitlement for Screening writes
+- [x] Restrict retention sweeps to privileged callers and preserve the admin action
+- [~] Move seven legacy scheduled jobs to managed Vault-backed schedules (blocked: legacy jobs cannot be changed by the scheduling tools; direct cron SQL is blocked)
+
 ## Dashboard sign-in crash
 - [x] Separate the shared authentication context from the live-updating provider; authentication regression tests, signed-in Business dashboard, Team navigation, reload, and two live provider updates passed.
 

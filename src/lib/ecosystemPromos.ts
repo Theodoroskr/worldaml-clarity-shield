@@ -1,6 +1,6 @@
-import { Shield, Scale, Search, type LucideIcon } from "lucide-react";
+import { Shield, Search, type LucideIcon } from "lucide-react";
 
-export type EcosystemProductId = "suite" | "rcm" | "quickcheck";
+export type EcosystemProductId = "suite" | "quickcheck";
 
 export interface EcosystemProduct {
   id: EcosystemProductId;
@@ -26,16 +26,6 @@ export const ECOSYSTEM_PRODUCTS: Record<EcosystemProductId, EcosystemProduct> = 
     appHref: "/suite",
     appLabel: "Go to Suite",
   },
-  rcm: {
-    id: "rcm",
-    name: "Regulatory Compliance Management",
-    blurb: "Manage regulatory obligations, controls, assessments, tasks and evidence.",
-    icon: Scale,
-    exploreHref: "/platform/regulatory-reporting",
-    exploreLabel: "Learn More",
-    appHref: "/rcm",
-    appLabel: "Go to RCM",
-  },
   quickcheck: {
     id: "quickcheck",
     name: "Sanctions Quick Check",
@@ -51,7 +41,7 @@ export function productForCourse(input?: { category?: string | null; title?: str
   const text = `${input?.category ?? ""} ${input?.title ?? ""}`.toLowerCase();
   if (!text.trim()) return null;
   if (/sanction|pep|screening|adverse media/.test(text)) return ECOSYSTEM_PRODUCTS.quickcheck;
-  if (/regulat|governance|obligation|risk assessment|ewra/.test(text)) return ECOSYSTEM_PRODUCTS.rcm;
+  if (/regulat|governance|obligation|risk assessment|ewra/.test(text)) return ECOSYSTEM_PRODUCTS.suite;
   if (/kyc|kyb|cdd|onboard|ubo|beneficial owner|transaction monitoring|aml|financial crime|mlro/.test(text)) {
     return ECOSYSTEM_PRODUCTS.suite;
   }
@@ -63,8 +53,6 @@ export function promoHeadline(product: EcosystemProduct): string {
   switch (product.id) {
     case "quickcheck":
       return "Put your learning into practice";
-    case "rcm":
-      return "See how regulatory obligations can be managed operationally";
     default:
       return "Explore practical KYC & KYB workflows";
   }

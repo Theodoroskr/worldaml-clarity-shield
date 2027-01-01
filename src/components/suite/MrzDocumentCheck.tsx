@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { AlertTriangle, Camera, CheckCircle2, ClipboardPaste, Info, Loader2, MinusCircle, RefreshCcw, ScanLine, Search, Upload, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { revealPii } from "@/lib/suite/pii";
+import { handoffToScreening } from "@/lib/suite/screeningHandoff";
 import {
   MRZ_DISCLAIMER, compareNames, countryAlpha2, countryName, expirySection, extractionSection,
   maskDocNumber, parseMrz, structureSection, type CheckStatus, type MrzParseResult, type SectionResult,
@@ -457,7 +458,11 @@ export function MrzDocumentCheck({ customer, open, onOpenChange, onUpdated }: {
               <Button variant="ghost" size="sm" onClick={reset}><RefreshCcw className="w-3.5 h-3.5 mr-1" />Check another document</Button>
               <div className="flex gap-2">
                 {saved && (
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/suite/screening?q=${encodeURIComponent(screenName)}`)}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handoffToScreening(customer.id, screenName, navigate)}
+                  >
                     <Search className="w-3.5 h-3.5 mr-1" />Screen confirmed name
                   </Button>
                 )}

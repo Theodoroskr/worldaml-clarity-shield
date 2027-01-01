@@ -56,15 +56,6 @@ export const PARTNER_PRODUCTS: PartnerProduct[] = [
     useCases: ["Sanctions coverage gap", "Transaction monitoring rules", "Alert backlog reduction"],
   },
   {
-    id: "rcm",
-    name: "Regulatory Change Management",
-    positioning: "Track obligations, controls and assessments across jurisdictions.",
-    idealFor: "Multi-jurisdiction compliance and risk teams.",
-    problem: "Obligations tracked in documents, with no link to controls or evidence.",
-    sellingPoints: ["Obligation-to-control mapping", "Assessment workflows", "Evidence library", "Jurisdiction coverage"],
-    useCases: ["Regulatory inspection prep", "Group-wide obligation register"],
-  },
-  {
     id: "academy",
     name: "WorldAML Academy",
     positioning: "CPD-accredited AML training and certification for compliance staff.",

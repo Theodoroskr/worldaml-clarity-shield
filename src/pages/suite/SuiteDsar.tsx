@@ -127,10 +127,13 @@ export default function SuiteDsar() {
 
   const runSweep = async () => {
     setSweeping(true);
-    const { data, error } = await supabase.rpc("sweep_retention");
+    const { data, error } = await supabase.functions.invoke("run-retention-sweep", { body: {} });
     setSweeping(false);
-    if (error) { toast.error(error.message); return; }
-    toast.success(`Sweep complete — ${(data as any)?.total ?? 0} records processed`);
+    if (error || data?.error) {
+      toast.error(data?.error || error?.message || "The retention sweep could not be run.");
+      return;
+    }
+    toast.success(`Sweep complete — ${data?.total ?? 0} records processed`);
     loadAll();
   };
 

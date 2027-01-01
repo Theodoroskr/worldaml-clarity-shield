@@ -148,6 +148,13 @@
       "when": 1798710413198,
       "tag": "0020_security_hardening_round_three",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798838377862,
+      "tag": "0021_launch_security_hardening",
+      "breakpoints": true
     }
   ]
 }

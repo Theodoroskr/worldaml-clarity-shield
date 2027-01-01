@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   UserCheck,
   ScanSearch,
-  Scale,
   GraduationCap,
   Target,
   AlertTriangle,
@@ -21,7 +20,6 @@ const PRODUCT_META: Record<string, { icon: any; accent: string; ring: string; la
   suite: { icon: ShieldCheck, accent: "text-teal", ring: "bg-teal/10", label: "Platform" },
   onboarding: { icon: UserCheck, accent: "text-sky-600", ring: "bg-sky-500/10", label: "Onboarding" },
   screening: { icon: ScanSearch, accent: "text-violet-600", ring: "bg-violet-500/10", label: "Screening" },
-  rcm: { icon: Scale, accent: "text-amber-600", ring: "bg-amber-500/10", label: "Governance" },
   academy: { icon: GraduationCap, accent: "text-emerald-600", ring: "bg-emerald-500/10", label: "Training" },
 };
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, Scale, Search, Shield } from "lucide-react";
+import { ArrowRight, Building2, Search, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   ECOSYSTEM_PRODUCTS,
@@ -53,9 +53,8 @@ export function ExploreWorldAML() {
       <p className="text-xs text-muted-foreground mt-0.5 mb-2">
         Discover more tools to support your compliance work.
       </p>
-      <div className="grid gap-2 md:grid-cols-3">
+      <div className="grid gap-2 md:grid-cols-2">
         <ProductDiscoveryCard product={ECOSYSTEM_PRODUCTS.suite} surface="explore" />
-        <ProductDiscoveryCard product={ECOSYSTEM_PRODUCTS.rcm} surface="explore" />
         <ProductDiscoveryCard product={ECOSYSTEM_PRODUCTS.quickcheck} surface="explore" />
       </div>
     </div>
@@ -113,14 +112,13 @@ export function CourseCrossSell({
 const TOOLS = [
   { label: "Sanctions Quick Check", href: "/?demo=1", icon: Search },
   { label: "WorldAML Suite", href: "/platform/suite", icon: Shield },
-  { label: "Regulatory Compliance Management", href: "/platform/regulatory-reporting", icon: Scale },
 ];
 
 export function WorldAMLTools() {
   return (
     <div>
       <h2 className="text-sm font-semibold text-foreground mb-2">WorldAML Tools</h2>
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {TOOLS.map((t) => (
           <Link
             key={t.href}
