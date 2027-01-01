@@ -59,25 +59,79 @@ const PartnerApplicationForm = () => {
     }
     setVerificationError(null);
     const consentTimestamp = new Date().toISOString();
-
+    const nameParts = form.contact_name.trim().split(/\s+/);
+    const applicationId = crypto.randomUUID();
 
     setLoading(true);
-    const { data: inserted, error } = await supabase.from("partner_applications").insert({
-      user_id: user.id,
-      company_name: form.company_name.trim(),
-      website: form.website.trim() || null,
-      partner_type: form.partner_type,
-      description: form.description.trim() || null,
-      contact_name: form.contact_name.trim() || null,
-      contact_email: form.contact_email.trim().toLowerCase() || null,
-      contact_phone: form.contact_phone.trim() || null,
-      country: form.country.trim() || null,
-    } as any).select("id").maybeSingle();
+    try {
+      // Verify the security check and submit the lead before creating the
+      // application record, so a failed check never produces a success state.
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-form`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify({
+          website: honeypotValue(),
+          challenge_token: verification.token,
+          challenge_answer: verification.answer.trim(),
+          form_type: "partner-application",
+          first_name: nameParts[0] || form.company_name.trim(),
+          last_name: nameParts.slice(1).join(" ") || "-",
+          email: form.contact_email.trim().toLowerCase(),
+          phone: form.contact_phone.trim() || undefined,
+          company: form.company_name.trim(),
+          country: form.country.trim() || undefined,
+          message: form.description.trim() || undefined,
+          products: ["partnership"],
+          metadata: {
+            partner_type: form.partner_type,
+            website: form.website.trim() || undefined,
+            application_id: applicationId,
+            attribution: getWebAttribution(),
+            terms_accepted: true,
+            terms_accepted_at: consentTimestamp,
+            marketing_consent: marketingConsent,
+            marketing_consent_at: marketingConsent ? consentTimestamp : null,
+            consent_timestamp: consentTimestamp,
+            consent_text:
+              "I accept the Terms & Conditions and the Privacy Policy." +
+              (marketingConsent
+                ? " I'd like to receive marketing communications about WorldAML products, events and regulatory updates."
+                : ""),
+          },
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        const message = result?.error || "We couldn't submit your application. Please try again.";
+        setVerificationError(message);
+        setVerificationReset((n) => n + 1);
+        toast.error(message);
+        return;
+      }
 
-    if (error) {
-      toast.error("Failed to submit application. Please try again.");
-      console.error(error);
-    } else {
+      const { data: inserted, error } = await supabase.from("partner_applications").insert({
+        id: applicationId,
+        user_id: user.id,
+        company_name: form.company_name.trim(),
+        website: form.website.trim() || null,
+        partner_type: form.partner_type,
+        description: form.description.trim() || null,
+        contact_name: form.contact_name.trim() || null,
+        contact_email: form.contact_email.trim().toLowerCase() || null,
+        contact_phone: form.contact_phone.trim() || null,
+        country: form.country.trim() || null,
+      } as any).select("id").maybeSingle();
+
+      if (error) {
+        console.error(error);
+        setVerificationReset((n) => n + 1);
+        toast.error("Your enquiry was received, but we couldn't save your partner application. Please contact our partnerships team.");
+        return;
+      }
+
       setSubmitted(true);
       toast.success("Application submitted!");
       // Fire-and-forget notifications (admin alert + applicant thank-you)
@@ -86,46 +140,13 @@ const PartnerApplicationForm = () => {
           .invoke("notify-partner-application", { body: { application_id: inserted.id } })
           .catch((e) => console.error("notify-partner-application failed:", e));
       }
-      // Fire-and-forget group CRM lead creation (Form Type = Partner Request,
-      // Topic = Partnership, plus lead-source & visit-summary attribution).
-      const nameParts = form.contact_name.trim().split(/\s+/);
-      supabase.functions
-        .invoke("submit-form", {
-          body: {
-            website: honeypotValue(),
-            challenge_token: verification.token,
-            challenge_answer: verification.answer.trim(),
-            form_type: "partner-application",
-            first_name: nameParts[0] || form.company_name.trim(),
-            last_name: nameParts.slice(1).join(" ") || "-",
-            email: form.contact_email.trim().toLowerCase(),
-            phone: form.contact_phone.trim() || undefined,
-            company: form.company_name.trim(),
-            country: form.country.trim() || undefined,
-            message: form.description.trim() || undefined,
-            products: ["partnership"],
-            metadata: {
-              partner_type: form.partner_type,
-              website: form.website.trim() || undefined,
-              application_id: inserted?.id,
-              attribution: getWebAttribution(),
-              terms_accepted: true,
-              terms_accepted_at: consentTimestamp,
-              marketing_consent: marketingConsent,
-              marketing_consent_at: marketingConsent ? consentTimestamp : null,
-              consent_timestamp: consentTimestamp,
-              consent_text:
-                "I accept the Terms & Conditions and the Privacy Policy." +
-                (marketingConsent
-                  ? " I'd like to receive marketing communications about WorldAML products, events and regulatory updates."
-                  : ""),
-
-            },
-          },
-        })
-        .catch((e) => console.error("submit-form (partner) failed:", e));
+    } catch (e) {
+      console.error("submit-form (partner) failed:", e);
+      setVerificationReset((n) => n + 1);
+      toast.error("We couldn't submit your application. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   if (submitted) {
