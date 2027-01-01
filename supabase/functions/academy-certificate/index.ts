@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.110.2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2.110.2/cors";
-import Stripe from "https://esm.sh/stripe@18.5.0?target=deno";
+import Stripe from "npm:stripe@18.5.0";
 import { z } from "npm:zod@3.25.76";
 import { safeOrigin } from "../_shared/security.ts";
 import { CERTIFICATE_TOKEN_PATTERN, CERTIFICATE_PRICES, certificatePdfAllowed, certificateSessionPaid } from "../_shared/certificatePricing.ts";

@@ -203,6 +203,7 @@ const CourseOverview = ({ course, moduleTitles = [], priceLabel, embedded = fals
                 <p className="text-body text-muted-foreground max-w-2xl">
                   Read each module, then take the end-of-course quiz. Pass it and you get a CPD certificate with its own
                   verification link that employers and regulators can check online.
+                  {course.price_eur_cents === 0 && " Learning, your digital badge and online verification are free. The verified PDF is an optional €4.99 upgrade, included with an Annual Pass. Existing awards remain free."}
                 </p>
               </section>
             </div>

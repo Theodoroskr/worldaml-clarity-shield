@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Certificate pricing
-- [ ] Add secure €4.99 free-course PDF checkout, preserving existing awards and included certificates
-- [ ] Verify purchase rules, download protection and learner-facing controls
+- [x] Add secure €4.99 free-course PDF checkout, preserving all 1,803 existing awards and included certificates
+- [x] Verify 55 focused tests, active Stripe prices, real PDF downloads for old/new token formats and simulated paid/unpaid/mobile controls; no real payment was charged
 
 ## Spam enquiry cleanup
 - [x] Delete the 299 confirmed orphaned spam alerts, leaving genuine leads and other notifications alone

@@ -25,14 +25,14 @@ export interface AcademyCourseSeo {
 export const ACADEMY_COURSE_SEO: Record<string, AcademyCourseSeo> = {
   // ── Free ──────────────────────────────────────────────────────────
   "aml-fundamentals": {
-    title: "AML Fundamentals Course — Free CPD Certificate",
+    title: "AML Fundamentals — Free Course & CPD Badge",
     description:
-      "Free online AML course: the three stages of money laundering, FATF rules, red flags and SAR filing. 25 minutes, CPD-accredited, verifiable certificate.",
+      "Free online AML course: money laundering, FATF rules, red flags and SAR filing. Earn a free badge; optional verified PDF certificate €4.99.",
   },
   "sanctions-screening-essentials": {
-    title: "Sanctions Screening Course — Free Certificate",
+    title: "Sanctions Screening — Free Course & Badge",
     description:
-      "Free sanctions screening training: OFAC, EU, UN and UK regimes, fuzzy matching, false positives and handling a hit. CPD-accredited, verifiable certificate.",
+      "Free sanctions screening course: OFAC, EU, UN and UK regimes, fuzzy matching and false positives. Free badge; optional verified PDF certificate €4.99.",
   },
 
   // ── Foundational & regional ───────────────────────────────────────

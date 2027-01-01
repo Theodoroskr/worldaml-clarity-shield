@@ -177,7 +177,7 @@ const AcademyCertificate = () => {
                 </div>
 
                 <p className="text-body text-muted-foreground mb-1">This certifies that</p>
-                <h2 className="text-display text-primary mb-4" style={{ fontFamily: "Georgia, serif" }}>
+                <h2 className="text-display text-primary mb-4 break-words" style={{ fontFamily: "Georgia, serif" }}>
                   {cert.holder_name}
                 </h2>
 
@@ -193,13 +193,13 @@ const AcademyCertificate = () => {
                   </div>
                 )}
 
-                <div className="flex items-center justify-center gap-6 text-body-sm text-muted-foreground">
+                <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6 text-body-sm text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <CheckCircle className="h-4 w-4 text-emerald-500" />
                     Verified
                   </span>
                   <span>Issued: {format(new Date(cert.issued_at), "dd MMMM yyyy")}</span>
-                  <span>ID: {cert.share_token.toUpperCase()}</span>
+                  <span className="min-w-0 break-all">ID: {cert.share_token.toUpperCase()}</span>
                 </div>
 
                 <div className="mt-4 pt-4 border-t border-border flex items-center justify-center gap-2">
