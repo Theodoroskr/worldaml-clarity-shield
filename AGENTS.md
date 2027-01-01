@@ -25,3 +25,5 @@
 - Academy certificate issue details are snapshotted and pinned on academy_certificates; public verification and learner CPD totals use those snapshots. Why: course expansion must not retroactively inflate historical awards.
 
 - Academy official certificate PDFs are generated only by the certificate service after checking pinned inclusion or a paid Stripe session tied to the signed-in learner and award; the public verification record and badges stay free. Why: a client-only download gate cannot enforce an optional paid upgrade.
+
+- The admin is two areas defined in src/lib/adminAreas.ts: Business Admin (/admin) and Academy Admin (/academy-admin), both rendered by AdminLayout with an `area` prop behind the admin PortalGuard; every menu item, alert type (notificationArea) and shared-feed metric belongs to exactly one area, pages used by both take an `area` prop, and old /admin Academy paths resolve through resolveAdminPath; src/test/admin-areas.test.ts enforces it. Why: the owner wants Academy and Business administration fully separate with no shared items.

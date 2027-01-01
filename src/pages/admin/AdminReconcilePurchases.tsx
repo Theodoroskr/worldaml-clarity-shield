@@ -160,7 +160,7 @@ export default function AdminReconcilePurchases() {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Reconcile Academy Purchases</h1>
-          <AdminPageAttention path="/admin/reconcile-purchases" className="ml-2" />
+          <AdminPageAttention path="/academy-admin/reconcile-purchases" className="ml-2" />
           <p className="text-sm text-muted-foreground mt-1">
             Cross-checks every <code className="text-xs">pending</code> Academy purchase against its
             Stripe Checkout Session and flips truly-paid rows to <code className="text-xs">paid</code>.
@@ -173,7 +173,7 @@ export default function AdminReconcilePurchases() {
         </Button>
       </div>
 
-      <AdminActionRequired path="/admin/reconcile-purchases" />
+      <AdminActionRequired path="/academy-admin/reconcile-purchases" />
 
       {/* Current exposure */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

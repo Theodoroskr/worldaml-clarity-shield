@@ -10,8 +10,9 @@ import AdminFilters from "@/components/admin/AdminFilters";
 import { Funnel, Panel, RankList, SectionHeading } from "@/components/admin/AnalyticsPrimitives";
 import { useAdminAnalytics } from "@/hooks/useAdminAnalytics";
 import {
-  DateRange, PortalKey, RANGE_LABELS, RangeKey, fmtEur, fmtEurCents, fmtNum, rate, resolveRange,
+  BUSINESS_PORTALS, DateRange, PortalKey, RANGE_LABELS, RangeKey, fmtEur, fmtEurCents, fmtNum, rate, resolveRange,
 } from "@/lib/adminAnalytics";
+import { withoutAcademyMetrics } from "@/lib/adminAreas";
 import { exportSummaryCsv, exportSummaryPdf } from "@/lib/adminReportExport";
 import { Button } from "@/components/ui/button";
 
@@ -31,8 +32,8 @@ function KeyValues({ data }: { data: Record<string, number | string> }) {
 }
 
 const PORTAL_TABS: Record<PortalKey, string[]> = {
-  all: ["overview", "academy", "business", "partners", "marketing"],
-  academy: ["overview", "academy"],
+  all: ["overview", "business", "partners", "marketing"],
+  academy: ["overview"],
   business: ["overview", "business"],
   partners: ["overview", "partners"],
   marketing: ["overview", "marketing"],
@@ -41,7 +42,6 @@ const PORTAL_TABS: Record<PortalKey, string[]> = {
 
 const TAB_LABELS: Record<string, string> = {
   overview: "Overview",
-  academy: "Academy",
   business: "Business",
   partners: "Partners",
   marketing: "Marketing",
@@ -65,9 +65,8 @@ export default function AdminAnalytics() {
   const series = a?.series.map((p) => ({ ...p, bucket: format(new Date(p.date), "d MMM") })) ?? [];
 
   const LINE_PORTALS: Record<string, PortalKey[]> = {
-    users: ["academy", "business", "platform"],
+    users: ["business", "platform"],
     leads: ["marketing", "business"],
-    starts: ["academy"],
     searches: ["platform", "business"],
   };
   const showLine = (key: string) => portal === "all" || LINE_PORTALS[key].includes(portal);
@@ -80,7 +79,7 @@ export default function AdminAnalytics() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">Analytics</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Deep-dive breakdowns per area of the WorldAML ecosystem — {rangeLabel}.
+            Deep-dive breakdowns for Business, Partners and Marketing — {rangeLabel}.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -90,6 +89,7 @@ export default function AdminAnalytics() {
             custom={custom}
             onCustom={setCustom}
             portal={portal}
+            portals={BUSINESS_PORTALS}
             onPortal={(p) => {
               setPortal(p);
               const next = PORTAL_TABS[p];
@@ -101,8 +101,8 @@ export default function AdminAnalytics() {
             refreshing={isFetching}
             lastUpdated={a?.generated_at ?? null}
           />
-          <Button size="sm" variant="outline" className="h-9" disabled={!a} onClick={() => a && exportSummaryCsv(a, rangeLabel)}>CSV</Button>
-          <Button size="sm" variant="outline" className="h-9" disabled={!a} onClick={() => a && exportSummaryPdf(a, rangeLabel)}>PDF</Button>
+          <Button size="sm" variant="outline" className="h-9" disabled={!a} onClick={() => a && exportSummaryCsv(a, rangeLabel, "business")}>CSV</Button>
+          <Button size="sm" variant="outline" className="h-9" disabled={!a} onClick={() => a && exportSummaryPdf(a, rangeLabel, "business")}>PDF</Button>
         </div>
       </div>
 
@@ -133,7 +133,6 @@ export default function AdminAnalytics() {
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                     {showLine("users") && <Line type="monotone" dataKey="users" name="New users" stroke="hsl(var(--primary))" dot={false} strokeWidth={2} />}
                     {showLine("leads") && <Line type="monotone" dataKey="leads" name="Leads" stroke="hsl(var(--accent))" dot={false} strokeWidth={2} />}
-                    {showLine("starts") && <Line type="monotone" dataKey="starts" name="Course starts" stroke="#f59e0b" dot={false} strokeWidth={2} />}
                     {showLine("searches") && <Line type="monotone" dataKey="searches" name="Sanctions searches" stroke="#06b6d4" dot={false} strokeWidth={2} />}
 
                   </LineChart>
@@ -141,42 +140,9 @@ export default function AdminAnalytics() {
               </div>
             </Panel>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <Panel title="Selected period"><KeyValues data={a.current} /></Panel>
-              <Panel title="Previous period"><KeyValues data={a.previous} /></Panel>
-              <Panel title="Lifetime"><KeyValues data={a.lifetime} /></Panel>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="academy" className="space-y-4 pt-4">
-            <SectionHeading title="Learner funnel" hint={rangeLabel} />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <Panel title="Signup → certificate">
-                <Funnel steps={[
-                  { label: "Signups", value: a.academy.funnel.signups },
-                  { label: "Started a course", value: a.academy.funnel.started },
-                  { label: "Completed a course", value: a.academy.funnel.completed },
-                  { label: "Certificate issued", value: a.academy.funnel.certified },
-                ]} />
-                <p className="text-[11px] text-muted-foreground">
-                  Completion rate {a.academy.completion_rate}% · {fmtNum(a.academy.no_activity_users)} learners with no activity yet
-                </p>
-              </Panel>
-              <Panel title="Revenue by course">
-                <RankList items={a.academy.revenue_by_course.map((c) => ({
-                  label: c.slug, value: c.orders, sub: fmtEurCents(c.revenue_cents),
-                }))} />
-              </Panel>
-              <Panel title="Top courses">
-                <RankList items={a.academy.top_courses.map((c) => ({ label: c.title, value: c.enrolments, sub: `${c.completions} completed` }))} />
-              </Panel>
-              <Panel title="Learners">
-                <KeyValues data={{
-                  learners_with_activity: a.academy.learners_with_activity,
-                  paying_users: a.academy.paying_users,
-                  repeat_purchasers: a.academy.repeat_purchasers,
-                  certificates_lifetime: a.lifetime.certificates,
-                }} />
-              </Panel>
+              <Panel title="Selected period"><KeyValues data={withoutAcademyMetrics(a.current)} /></Panel>
+              <Panel title="Previous period"><KeyValues data={withoutAcademyMetrics(a.previous)} /></Panel>
+              <Panel title="Lifetime"><KeyValues data={withoutAcademyMetrics(a.lifetime)} /></Panel>
             </div>
           </TabsContent>
 

@@ -20,11 +20,13 @@ interface Props {
   refreshing?: boolean;
   onDownload?: () => void;
   lastUpdated?: string | null;
+  /** Areas offered in the area filter; defaults to all of them. */
+  portals?: PortalKey[];
 }
 
 export default function AdminFilters({
   rangeKey, onRangeKey, custom, onCustom, portal, onPortal,
-  onRefresh, refreshing, onDownload, lastUpdated,
+  onRefresh, refreshing, onDownload, lastUpdated, portals,
 }: Props) {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -60,14 +62,16 @@ export default function AdminFilters({
         </div>
       )}
 
+      {(portals?.length ?? 2) > 1 && (
       <Select value={portal} onValueChange={(v) => onPortal(v as PortalKey)}>
         <SelectTrigger className="w-[170px] h-9"><SelectValue /></SelectTrigger>
         <SelectContent className="bg-popover z-50">
-          {(Object.keys(PORTAL_LABELS) as PortalKey[]).map((k) => (
+          {(portals ?? (Object.keys(PORTAL_LABELS) as PortalKey[])).map((k) => (
             <SelectItem key={k} value={k}>{PORTAL_LABELS[k]}</SelectItem>
           ))}
         </SelectContent>
       </Select>
+      )}
 
       <Button variant="outline" size="sm" className="h-9" onClick={onRefresh} disabled={refreshing}>
         <RefreshCw className={cn("w-4 h-4 mr-2", refreshing && "animate-spin")} />

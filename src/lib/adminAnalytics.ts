@@ -36,6 +36,9 @@ export const PORTAL_LABELS: Record<PortalKey, string> = {
   marketing: "Marketing",
 };
 
+/** Area filter options in Business Admin — the Academy has its own admin. */
+export const BUSINESS_PORTALS: PortalKey[] = ["all", "business", "partners", "platform", "marketing"];
+
 export interface DateRange {
   from: Date;
   to: Date;

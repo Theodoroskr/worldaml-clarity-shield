@@ -13,10 +13,12 @@ import {
   CATEGORY_LABELS,
   EVENT_MAP,
   notificationActionUrl,
+  eventTypesForArea,
   priorityColour,
   priorityLabel,
   timeAgo,
 } from "@/lib/adminNotifications";
+import { ADMIN_AREAS } from "@/lib/adminAreas";
 
 const STATUS_FILTERS = ["all", "open", "unread", "action_required", "resolved", "ignored"] as const;
 type StatusFilter = (typeof STATUS_FILTERS)[number];
@@ -32,7 +34,9 @@ const STATUS_LABELS: Record<StatusFilter, string> = {
 
 export default function AdminNotificationCentre() {
   const navigate = useNavigate();
-  const { notifications, loading, refresh, markRead, markAllRead, ignore, unignore } = useAdminNotifications();
+  const { notifications, loading, refresh, markRead, markAllRead, ignore, unignore, area } = useAdminNotifications();
+  const config = ADMIN_AREAS[area];
+  const categories = Array.from(new Set(eventTypesForArea(area).map((e) => e.category)));
   const [status, setStatus] = useState<StatusFilter>("all");
   const [category, setCategory] = useState<string>("all");
   const [search, setSearch] = useState("");
@@ -58,10 +62,10 @@ export default function AdminNotificationCentre() {
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <Bell className="h-5 w-5 text-primary" /> Notification Centre
-            <AdminPageAttention path="/admin/notifications" />
+            <Bell className="h-5 w-5 text-primary" /> {area === "academy" ? "Academy Alerts" : "Notification Centre"}
+            <AdminPageAttention path={config.notifications} />
           </h1>
-          <p className="text-sm text-muted-foreground">Complete history of admin notifications — open, resolved and ignored.</p>
+          <p className="text-sm text-muted-foreground">{area === "academy" ? "Academy payment and checkout alerts only — open, resolved and ignored." : "Complete history of Business Admin notifications — open, resolved and ignored."}</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => refresh()} disabled={loading}>
@@ -70,7 +74,7 @@ export default function AdminNotificationCentre() {
           <Button variant="outline" size="sm" onClick={() => markAllRead()}>
             <Check className="mr-1.5 h-3.5 w-3.5" /> Mark all as read
           </Button>
-          <Button size="sm" onClick={() => navigate("/admin/notification-settings")}>
+          <Button size="sm" onClick={() => navigate(config.notificationSettings)}>
             <Settings2 className="mr-1.5 h-3.5 w-3.5" /> Notification settings
           </Button>
         </div>
@@ -86,9 +90,9 @@ export default function AdminNotificationCentre() {
         <Button size="sm" variant={category === "all" ? "secondary" : "ghost"} className="h-7 text-xs" onClick={() => setCategory("all")}>
           All categories
         </Button>
-        {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
+        {categories.length > 1 && categories.map((key) => (
           <Button key={key} size="sm" variant={category === key ? "secondary" : "ghost"} className="h-7 text-xs" onClick={() => setCategory(key)}>
-            {label}
+            {CATEGORY_LABELS[key] ?? key}
           </Button>
         ))}
       </div>

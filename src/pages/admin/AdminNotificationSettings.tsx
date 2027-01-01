@@ -2,10 +2,11 @@ import { Bell, Mail, MonitorSmartphone } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { useAdminNotifications } from "@/hooks/useAdminNotifications";
-import { CATEGORY_LABELS, EVENT_TYPES, defaultsForRole } from "@/lib/adminNotifications";
+import { CATEGORY_LABELS, defaultsForRole, eventTypesForArea } from "@/lib/adminNotifications";
 
 export default function AdminNotificationSettings() {
-  const { prefs, savePref, department } = useAdminNotifications();
+  const { prefs, savePref, department, area } = useAdminNotifications();
+  const EVENT_TYPES = eventTypesForArea(area);
 
   const categories = Array.from(new Set(EVENT_TYPES.map((e) => e.category)));
 
@@ -23,7 +24,7 @@ export default function AdminNotificationSettings() {
         </h1>
         <p className="text-sm text-muted-foreground">
           Control your own in-app and email notifications. Defaults follow your role
-          {department ? ` (${department})` : ""}. Partner Programme notification recipients remain configurable on the Partner Program page.
+          {department ? ` (${department})` : ""}.{area === "business" ? " Partner Programme notification recipients remain configurable on the Partner Program page." : " Only Academy alerts are listed here."}
         </p>
       </div>
 

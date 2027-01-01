@@ -2,6 +2,7 @@
  * Admin notification system — shared catalogue & helpers.
  * One engine powers: sidebar counts, page-level alerts, and the global bell/history.
  */
+import { ADMIN_AREAS, AdminArea, notificationArea, resolveAdminPath } from "@/lib/adminAreas";
 
 export type NotificationPriority = "critical" | "action_required" | "attention" | "information";
 export type NotificationStatus = "open" | "resolved";
@@ -66,10 +67,10 @@ export const EVENT_TYPES: EventTypeMeta[] = [
   { eventType: "partner_application_pending", label: "New Partner Applications", category: "partners", navPath: "/admin/partners", actionLabel: "Review", defaults: { inApp: true, email: true } },
   { eventType: "partner_deal_pending", label: "New Deal Registrations", category: "partners", navPath: "/admin/partners", actionLabel: "Review", defaults: { inApp: true, email: true } },
   { eventType: "partner_access_issue", label: "Partner Portal Access Issues", category: "partners", navPath: "/admin/partners", actionLabel: "Fix", defaults: { inApp: true, email: false } },
-  { eventType: "purchase_failed", label: "Failed Payments", category: "finance", navPath: "/admin/purchase-status", actionLabel: "View", notDismissible: false, defaults: { inApp: true, email: true } },
-  { eventType: "purchase_stale_pending", label: "Pending Payment Issues", category: "finance", navPath: "/admin/purchase-status", actionLabel: "View", defaults: { inApp: true, email: true } },
-  { eventType: "purchase_reconciliation", label: "Reconciliation Issues", category: "finance", navPath: "/admin/reconcile-purchases", actionLabel: "Reconcile", defaults: { inApp: true, email: true } },
-  { eventType: "purchase_success", label: "Successful Purchase", category: "finance", navPath: "/admin/purchase-status", actionLabel: "View", informational: true, defaults: { inApp: false, email: false } },
+  { eventType: "purchase_failed", label: "Failed Payments", category: "finance", navPath: "/academy-admin/purchase-status", actionLabel: "View", notDismissible: false, defaults: { inApp: true, email: true } },
+  { eventType: "purchase_stale_pending", label: "Pending Payment Issues", category: "finance", navPath: "/academy-admin/purchase-status", actionLabel: "View", defaults: { inApp: true, email: true } },
+  { eventType: "purchase_reconciliation", label: "Reconciliation Issues", category: "finance", navPath: "/academy-admin/reconcile-purchases", actionLabel: "Reconcile", defaults: { inApp: true, email: true } },
+  { eventType: "purchase_success", label: "Successful Purchase", category: "finance", navPath: "/academy-admin/purchase-status", actionLabel: "View", informational: true, defaults: { inApp: false, email: false } },
   { eventType: "new_lead", label: "New Leads", category: "marketing", navPath: "/admin/forms", actionLabel: "View", defaults: { inApp: true, email: true } },
   { eventType: "demo_request", label: "Demo Requests", category: "marketing", navPath: "/admin/forms", actionLabel: "View", defaults: { inApp: true, email: true } },
   { eventType: "business_enquiry", label: "New Business Enquiries", category: "business", navPath: "/admin/business", actionLabel: "View", defaults: { inApp: true, email: true } },
@@ -88,7 +89,16 @@ export function notificationActionUrl(n: AdminNotification): string {
   if (n.entity_type === "form_submission" && n.entity_id) {
     return `/admin/dashboard?enquiry=${encodeURIComponent(n.entity_id)}`;
   }
-  return n.action_url || EVENT_MAP[n.event_type]?.navPath || "/admin/notifications";
+  return (
+    resolveAdminPath(n.action_url) ||
+    EVENT_MAP[n.event_type]?.navPath ||
+    ADMIN_AREAS[notificationArea(n)].notifications
+  );
+}
+
+/** Alert types a given admin area owns — used by its settings and filters. */
+export function eventTypesForArea(area: AdminArea): EventTypeMeta[] {
+  return EVENT_TYPES.filter((e) => notificationArea({ event_type: e.eventType, category: e.category, nav_path: e.navPath }) === area);
 }
 
 /** Role-based defaults — used when an admin has no saved preference for an event type. */

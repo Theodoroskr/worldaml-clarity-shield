@@ -2,11 +2,18 @@ import { csvCell } from "@/lib/csvSafe";
 import jsPDF from "jspdf";
 import { format } from "date-fns";
 import type { AdminAnalytics } from "./adminAnalytics";
+import type { AdminArea } from "./adminAreas";
+
+/** Metrics that describe the Academy; each admin area exports only its own. */
+const ACADEMY_SUMMARY_METRICS = [
+  "Paid orders", "Revenue (EUR)", "Courses started", "Courses completed", "Certificates issued",
+  "Certificates", "Lifetime revenue (EUR)", "Unreconciled purchases",
+];
 
 /** Aggregated KPI rows shared by the CSV export, the PDF export and the email report. */
-export function summaryRows(a: AdminAnalytics): { metric: string; value: string; scope: string }[] {
+export function summaryRows(a: AdminAnalytics, area?: AdminArea): { metric: string; value: string; scope: string }[] {
   const eur = (c: number) => `€${Math.round((c ?? 0) / 100).toLocaleString()}`;
-  return [
+  const rows = [
     { metric: "New users", value: String(a.current.new_users ?? 0), scope: "Period" },
     { metric: "Active users", value: String(a.current.active_users ?? 0), scope: "Period" },
     { metric: "New leads", value: String(a.current.new_leads ?? 0), scope: "Period" },
@@ -29,6 +36,8 @@ export function summaryRows(a: AdminAnalytics): { metric: string; value: string;
     { metric: "Unreconciled purchases", value: String(a.actions.unreconciled_purchases ?? 0), scope: "Now" },
     { metric: "Open Suite alerts", value: String(a.actions.open_alerts ?? 0), scope: "Now" },
   ];
+  if (!area) return rows;
+  return rows.filter((r) => ACADEMY_SUMMARY_METRICS.includes(r.metric) === (area === "academy"));
 }
 
 function download(blob: Blob, filename: string) {
@@ -41,34 +50,42 @@ function download(blob: Blob, filename: string) {
 }
 
 /** Aggregated CSV — no personal data is included. */
-export function exportSummaryCsv(a: AdminAnalytics, label: string) {
-  const rows = summaryRows(a);
+export function exportSummaryCsv(a: AdminAnalytics, label: string, area?: AdminArea) {
+  const rows = summaryRows(a, area);
+  const academy = area !== "business";
+  const business = area !== "academy";
   const csv = [
-    `WorldAML admin summary,${label}`,
+    `WorldAML ${area === "academy" ? "Academy admin" : area === "business" ? "Business admin" : "admin"} summary,${label}`,
     `Generated,${format(new Date(a.generated_at), "yyyy-MM-dd HH:mm")}`,
     "",
     "Metric,Value,Scope",
     ...rows.map((r) => `${csvCell(r.metric)},${csvCell(r.value)},${csvCell(r.scope)}`),
-    "",
-    "Top courses,Enrolments,Completions",
-    ...a.academy.top_courses.map((c) => `${csvCell(c.title)},${c.enrolments},${c.completions}`),
-    "",
-    "Top lead sources,Leads",
-    ...a.marketing.by_referrer.map((r) => `${csvCell(r.label)},${r.n}`),
-    "",
-    "Top partners,Deals,Pipeline EUR",
-    ...a.partners.top_partners.map((p) => `${csvCell(p.name)},${p.deals},${p.pipeline_eur}`),
+    ...(academy ? [
+      "",
+      "Top courses,Enrolments,Completions",
+      ...a.academy.top_courses.map((c) => `${csvCell(c.title)},${c.enrolments},${c.completions}`),
+    ] : []),
+    ...(business ? [
+      "",
+      "Top lead sources,Leads",
+      ...a.marketing.by_referrer.map((r) => `${csvCell(r.label)},${r.n}`),
+      "",
+      "Top partners,Deals,Pipeline EUR",
+      ...a.partners.top_partners.map((p) => `${csvCell(p.name)},${p.deals},${p.pipeline_eur}`),
+    ] : []),
   ].join("\n");
   download(new Blob([csv], { type: "text/csv;charset=utf-8" }), `worldaml-admin-${format(new Date(), "yyyyMMdd-HHmm")}.csv`);
 }
 
 /** Aggregated PDF summary for management circulation. */
-export function exportSummaryPdf(a: AdminAnalytics, label: string) {
+export function exportSummaryPdf(a: AdminAnalytics, label: string, area?: AdminArea) {
+  const academy = area !== "business";
+  const business = area !== "academy";
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   let y = 56;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.text("WorldAML — Internal Performance Summary", 48, y);
+  doc.text(area === "academy" ? "WorldAML Academy — Performance Summary" : "WorldAML — Internal Performance Summary", 48, y);
   y += 18;
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
@@ -98,26 +115,28 @@ export function exportSummaryPdf(a: AdminAnalytics, label: string) {
   };
 
   section("Key performance indicators");
-  summaryRows(a).forEach((r) => line(`${r.metric} (${r.scope.toLowerCase()})`, r.value));
+  summaryRows(a, area).forEach((r) => line(`${r.metric} (${r.scope.toLowerCase()})`, r.value));
 
-  if (a.academy.top_courses.length) {
+  if (academy && a.academy.top_courses.length) {
     section("Top courses");
     a.academy.top_courses.forEach((c) => line(c.title, `${c.enrolments} enrolments · ${c.completions} completed`));
   }
-  if (a.marketing.by_referrer.length) {
+  if (business && a.marketing.by_referrer.length) {
     section("Top lead sources");
     a.marketing.by_referrer.forEach((r) => line(r.label, String(r.n)));
   }
-  if (a.partners.top_partners.length) {
+  if (business && a.partners.top_partners.length) {
     section("Top partners");
     a.partners.top_partners.forEach((p) => line(p.name, `${p.deals} deals · €${p.pipeline_eur.toLocaleString()}`));
   }
 
   section("Requires attention");
-  line("Pending partner applications", String(a.actions.pending_partner_apps ?? 0));
-  line("Deals awaiting review", String(a.actions.deals_pending_review ?? 0));
-  line("Unreconciled purchases", String(a.actions.unreconciled_purchases ?? 0));
-  line("Open Suite alerts", String(a.actions.open_alerts ?? 0));
+  if (business) {
+    line("Pending partner applications", String(a.actions.pending_partner_apps ?? 0));
+    line("Deals awaiting review", String(a.actions.deals_pending_review ?? 0));
+    line("Open Suite alerts", String(a.actions.open_alerts ?? 0));
+  }
+  if (academy) line("Unreconciled purchases", String(a.actions.unreconciled_purchases ?? 0));
 
-  doc.save(`worldaml-admin-${format(new Date(), "yyyyMMdd-HHmm")}.pdf`);
+  doc.save(`worldaml-${area === "academy" ? "academy-" : ""}admin-${format(new Date(), "yyyyMMdd-HHmm")}.pdf`);
 }

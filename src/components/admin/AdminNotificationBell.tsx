@@ -16,6 +16,7 @@ import {
   timeAgo,
 } from "@/lib/adminNotifications";
 import { useState } from "react";
+import { ADMIN_AREAS } from "@/lib/adminAreas";
 
 function Row({ n, onClose }: { n: DecoratedNotification; onClose: () => void }) {
   const navigate = useNavigate();
@@ -70,7 +71,7 @@ function Row({ n, onClose }: { n: DecoratedNotification; onClose: () => void }) 
 export default function AdminNotificationBell() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const { notifications, unreadCount, active, markAllRead } = useAdminNotifications();
+  const { notifications, unreadCount, active, markAllRead, area } = useAdminNotifications();
 
   const recent = notifications.filter((n) => !n.ignored).slice(0, 40);
   const others = recent.filter((n) => !n.active);
@@ -119,7 +120,7 @@ export default function AdminNotificationBell() {
             className="w-full text-xs"
             onClick={() => {
               setOpen(false);
-              navigate("/admin/notifications");
+              navigate(ADMIN_AREAS[area].notifications);
             }}
           >
             View all notifications

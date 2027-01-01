@@ -9,6 +9,8 @@ import { useNavigate } from "react-router-dom";
 import DataFreshness from "@/components/admin/DataFreshness";
 
 interface Group {
+  /** Academy checks appear only in Academy Admin; the rest only in Business Admin. */
+  academy?: boolean;
   key: string;
   title: string;
   description: string;
@@ -16,12 +18,13 @@ interface Group {
   columns: { key: string; label: string }[];
 }
 
-const GROUPS: Group[] = [
+const ALL_GROUPS: Group[] = [
   {
+    academy: true,
     key: "stale_pending_payments",
     title: "Checkouts stuck in pending",
     description: "Started more than 2 hours ago and never confirmed as paid.",
-    path: "/admin/reconcile-purchases",
+    path: "/academy-admin/reconcile-purchases",
     columns: [
       { key: "course_slug", label: "Course" },
       { key: "amount_cents", label: "Amount (cents)" },
@@ -29,10 +32,11 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    academy: true,
     key: "purchases_without_user",
     title: "Purchases with no matching profile",
     description: "Orders whose buyer profile cannot be found.",
-    path: "/admin/purchase-status",
+    path: "/academy-admin/purchase-status",
     columns: [
       { key: "course_slug", label: "Course" },
       { key: "created_at", label: "Created" },
@@ -74,7 +78,8 @@ const GROUPS: Group[] = [
   },
 ];
 
-export default function AdminDataQuality() {
+export default function AdminDataQuality({ area = "business" }: { area?: "business" | "academy" }) {
+  const GROUPS = ALL_GROUPS.filter((g) => !!g.academy === (area === "academy"));
   const navigate = useNavigate();
   const { data, isLoading, isFetching, refetch, dataUpdatedAt, error } = useQuery({
     queryKey: ["admin-data-quality"],
@@ -94,9 +99,9 @@ export default function AdminDataQuality() {
     <div className="p-6 space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Data quality</h1>
+          <h1 className="text-2xl font-bold text-foreground">{area === "academy" ? "Academy data checks" : "Data quality"}</h1>
           <p className="text-sm text-muted-foreground">
-            Inconsistencies detected directly against the live ecosystem records.
+            {area === "academy" ? "Inconsistencies detected in live Academy purchase records." : "Inconsistencies detected directly against the live business records."}
           </p>
         </div>
         <DataFreshness updatedAt={dataUpdatedAt} refreshing={isFetching} onRefresh={() => refetch()} />

@@ -122,10 +122,15 @@ function nextSend(r: ReportRow): string {
   return format(next, "d MMM yyyy · HH:mm 'UTC'");
 }
 
-export default function AdminReports() {
+export default function AdminReports({ area = "business" }: { area?: "business" | "academy" }) {
+  const academyOnly = area === "academy";
+  /** Each admin area schedules only its own report types. */
+  const areaTypes = Object.entries(REPORT_TYPES).filter(([k]) => (k === "academy") === academyOnly);
+  const emptyForm = { ...EMPTY, report_type: academyOnly ? "academy" : EMPTY.report_type };
+  const ownsType = (t: string | null) => (t === "academy") === academyOnly;
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ ...EMPTY });
+  const [form, setForm] = useState({ ...emptyForm });
   const [recipientInput, setRecipientInput] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<ReportRow | null>(null);
   const [preview, setPreview] = useState<{ name: string; html: string } | null>(null);
@@ -133,17 +138,17 @@ export default function AdminReports() {
   const [historyFilter, setHistoryFilter] = useState("all");
 
   const reports = useQuery({
-    queryKey: ["admin-reports"],
+    queryKey: ["admin-reports", area],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("admin_reports").select("*").order("created_at", { ascending: false });
       if (error) throw error;
-      return (data ?? []) as ReportRow[];
+      return ((data ?? []) as ReportRow[]).filter((r) => ownsType(r.report_type));
     },
   });
 
   const runs = useQuery({
-    queryKey: ["admin-report-runs"],
+    queryKey: ["admin-report-runs", area],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("admin_report_runs")
@@ -151,7 +156,7 @@ export default function AdminReports() {
         .order("created_at", { ascending: false })
         .limit(50);
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []).filter((r: any) => ownsType(r.report_type));
     },
   });
 
@@ -169,7 +174,7 @@ export default function AdminReports() {
     qc.invalidateQueries({ queryKey: ["admin-report-runs"] });
   };
 
-  const openNew = () => { setForm({ ...EMPTY }); setRecipientInput(""); setOpen(true); };
+  const openNew = () => { setForm({ ...emptyForm }); setRecipientInput(""); setOpen(true); };
   const openEdit = (r: ReportRow) => {
     setForm({
       id: r.id,
@@ -219,7 +224,7 @@ export default function AdminReports() {
       }
     },
     onSuccess: () => {
-      setOpen(false); setForm({ ...EMPTY }); invalidate();
+      setOpen(false); setForm({ ...emptyForm }); invalidate();
       toast({ title: form.id ? "Report updated" : "Report saved" });
     },
     onError: (e: Error) => toast({ title: "Could not save report", description: e.message, variant: "destructive" }),
@@ -313,7 +318,7 @@ export default function AdminReports() {
     <div className="p-4 sm:p-6 space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Reports</h1>
+          <h1 className="text-2xl font-bold text-foreground">{academyOnly ? "Academy Reports" : "Reports"}</h1>
           <AdminPageAttention path="/admin/reports" className="ml-2" />
           <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
             Aggregated internal reports emailed to the team on a schedule. Figures only — no customer personal data
@@ -500,7 +505,7 @@ export default function AdminReports() {
                 <Select value={form.report_type} onValueChange={(v) => setForm({ ...form, report_type: v })}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-popover z-50">
-                    {Object.entries(REPORT_TYPES).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
+                    {areaTypes.map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
                   </SelectContent>
                 </Select>
                 <p className="text-[11px] text-muted-foreground">{REPORT_TYPE_HINTS[form.report_type]}</p>

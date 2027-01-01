@@ -13,7 +13,7 @@ import { usePartner } from "@/hooks/usePartner";
  * Admin routes (/admin/*) remain accessible only to admins — this guard just
  * prevents partner-only users from landing on /admin, /suite, /rcm or /dashboard.
  */
-const RESTRICTED_PREFIXES = ["/admin", "/suite", "/rcm", "/dashboard"];
+const RESTRICTED_PREFIXES = ["/admin", "/academy-admin", "/suite", "/rcm", "/dashboard"];
 
 export default function PartnerOnlyRouteGuard() {
   const location = useLocation();

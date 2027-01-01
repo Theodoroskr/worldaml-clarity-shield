@@ -3,6 +3,7 @@ User-agent: Googlebot
 Allow: /
 Disallow: /login
 Disallow: /admin
+Disallow: /academy-admin
 Disallow: /signup
 Disallow: /dashboard
 Disallow: /forgot-password
@@ -12,6 +13,7 @@ User-agent: Bingbot
 Allow: /
 Disallow: /login
 Disallow: /admin
+Disallow: /academy-admin
 Disallow: /signup
 Disallow: /dashboard
 Disallow: /forgot-password
@@ -58,6 +60,7 @@ User-agent: *
 Allow: /
 Disallow: /login
 Disallow: /admin
+Disallow: /academy-admin
 Disallow: /signup
 Disallow: /dashboard
 Disallow: /forgot-password

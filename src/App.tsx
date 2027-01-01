@@ -189,6 +189,8 @@ const BusinessScreeningDemo = lazyWithRetry(() => import("./pages/business/Busin
 const BusinessQuotes = lazyWithRetry(() => import("./pages/business/BusinessQuotes"));
 const BusinessResources = lazyWithRetry(() => import("./pages/business/BusinessResources"));
 const AdminRecognition = lazyWithRetry(() => import("./pages/admin/AdminRecognition"));
+const AcademyAdminDashboard = lazyWithRetry(() => import("./pages/academy-admin/AcademyAdminDashboard"));
+const LegacyAdminRedirect = lazyWithRetry(() => import("./components/admin/LegacyAdminRedirect"));
 
 const AcademyLogin = lazyWithRetry(() => import("./pages/auth/AcademyLogin"));
 const PartnerLogin = lazyWithRetry(() => import("./pages/auth/PartnerLogin"));
@@ -394,18 +396,35 @@ const App = () => (
                   <Route path="two-step" element={<AdminTwoStep />} />
                   <Route path="data-quality" element={<AdminDataQuality />} />
 
-                  <Route path="reconcile-purchases" element={<AdminReconcilePurchases />} />
-                  <Route path="purchase-status" element={<AdminPurchaseStatus />} />
+                  {/* Academy pages moved to Academy Admin — old addresses keep working */}
+                  <Route path="reconcile-purchases" element={<LegacyAdminRedirect />} />
+                  <Route path="purchase-status" element={<LegacyAdminRedirect />} />
+                  <Route path="academy-users" element={<LegacyAdminRedirect />} />
+                  <Route path="academy-funnel" element={<LegacyAdminRedirect />} />
+                  <Route path="recognition" element={<LegacyAdminRedirect />} />
                   <Route path="partners" element={<AdminPartners />} />
                   <Route path="partner-assets" element={<AdminPartnerAssets />} />
                   <Route path="business" element={<AdminBusiness />} />
                   <Route path="identities" element={<AdminIdentities />} />
                   <Route path="internal-access" element={<AdminInternalAccess />} />
                   <Route path="domains" element={<AdminDomains />} />
-                  <Route path="academy-users" element={<AdminAcademyUsers />} />
-                  <Route path="academy-funnel" element={<AdminAcademyFunnel />} />
                   <Route path="outreach-queue" element={<AdminOutreachQueue />} />
+                  <Route path="notifications" element={<AdminNotificationCentre />} />
+                  <Route path="notification-settings" element={<AdminNotificationSettings />} />
+                </Route>
+
+                {/* Academy Admin — separate area, shares no pages or alerts with /admin */}
+                <Route path="/academy-admin" element={<PortalGuard portal="admin"><AdminLayout area="academy" /></PortalGuard>}>
+                  <Route index element={<Navigate to="/academy-admin/dashboard" replace />} />
+                  <Route path="dashboard" element={<AcademyAdminDashboard />} />
+                  <Route path="signups" element={<AdminAcademyUsers />} />
+                  <Route path="funnel" element={<AdminAcademyFunnel />} />
                   <Route path="recognition" element={<AdminRecognition />} />
+                  <Route path="purchase-status" element={<AdminPurchaseStatus />} />
+                  <Route path="reconcile-purchases" element={<AdminReconcilePurchases />} />
+                  <Route path="courses" element={<AdminPricing area="academy" />} />
+                  <Route path="data-checks" element={<AdminDataQuality area="academy" />} />
+                  <Route path="reports" element={<AdminReports area="academy" />} />
                   <Route path="notifications" element={<AdminNotificationCentre />} />
                   <Route path="notification-settings" element={<AdminNotificationSettings />} />
                 </Route>

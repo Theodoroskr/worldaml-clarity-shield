@@ -8,12 +8,15 @@ import {
   EVENT_MAP,
   defaultsForRole,
 } from "@/lib/adminNotifications";
+import { AdminArea, notificationArea, resolveAdminPath } from "@/lib/adminAreas";
 
 interface Prefs {
   [eventType: string]: { in_app: boolean; email: boolean };
 }
 
 interface Ctx {
+  /** The admin area these alerts belong to; alerts of the other area are never included. */
+  area: AdminArea;
   notifications: DecoratedNotification[];
   loading: boolean;
   /** Unresolved, non-ignored, non-snoozed, in-app enabled */
@@ -36,7 +39,7 @@ interface Ctx {
 
 const AdminNotificationContext = createContext<Ctx | null>(null);
 
-export function AdminNotificationProvider({ children }: { children: React.ReactNode }) {
+export function AdminNotificationProvider({ children, area = "business" }: { children: React.ReactNode; area?: AdminArea }) {
   const { user, isAdmin } = useAuth();
   const [notifications, setNotifications] = useState<AdminNotification[]>([]);
   const [states, setStates] = useState<Record<string, AdminNotificationState>>({});
@@ -101,7 +104,7 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
 
   const decorated: DecoratedNotification[] = useMemo(() => {
     const now = Date.now();
-    return notifications.map((n) => {
+    return notifications.filter((n) => notificationArea(n) === area).map((n) => {
       const s = states[n.id];
       const meta = EVENT_MAP[n.event_type];
       const pref = prefs[n.event_type] ?? {
@@ -117,13 +120,15 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
         !meta?.informational;
       return {
         ...n,
+        nav_path: resolveAdminPath(n.nav_path),
+        action_url: resolveAdminPath(n.action_url),
         read: !!s?.read_at,
         ignored: !!s?.ignored_at,
         snoozedUntil: s?.snoozed_until ?? null,
         active,
       };
     });
-  }, [notifications, states, prefs, department]);
+  }, [notifications, states, prefs, department, area]);
 
   const active = useMemo(() => decorated.filter((n) => n.active), [decorated]);
 
@@ -168,6 +173,7 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
   };
 
   const value: Ctx = {
+    area,
     notifications: decorated,
     loading,
     active,
@@ -194,7 +200,19 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
         });
         return next;
       });
-      await supabase.rpc("admin_notifications_mark_all_read" as any);
+      // Only this area's alerts: the other admin area keeps its own unread state.
+      await Promise.all(
+        decorated
+          .filter((n) => !n.read)
+          .map((n) =>
+            supabase.rpc("admin_notification_set_state" as any, {
+              _notification_id: n.id,
+              _read: true,
+              _ignore: null,
+              _snooze_until: null,
+            }),
+          ),
+      );
     },
     ignore: (id) => setState(id, { ignore: true, read: true }),
     unignore: (id) => setState(id, { ignore: false }),
@@ -221,6 +239,7 @@ export function useAdminNotifications() {
   if (!ctx) {
     // Safe no-op fallback so pages can render outside the admin shell.
     return {
+      area: "business",
       notifications: [],
       loading: false,
       active: [],

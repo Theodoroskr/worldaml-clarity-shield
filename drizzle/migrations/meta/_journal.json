@@ -197,6 +197,20 @@
       "when": 1798841999689,
       "tag": "0027_academy_annual_pass_pdf_inclusion",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1798844821709,
+      "tag": "0028_academy_admin_certificate_payment_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1798844985576,
+      "tag": "0029_fix_admin_data_quality_portal_access",
+      "breakpoints": true
     }
   ]
 }

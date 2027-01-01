@@ -52,7 +52,7 @@ export const WORKSPACES: WorkspaceDef[] = [
     label: "Admin",
     description: "Internal administration",
     icon: ShieldCheck,
-    match: (p) => p.startsWith("/admin"),
+    match: (p) => p.startsWith("/admin") || p.startsWith("/academy-admin"),
   },
 ];
 

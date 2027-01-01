@@ -282,7 +282,7 @@ export default function AdminPurchaseStatus() {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Academy Purchase Status</h1>
-          <AdminPageAttention path="/admin/purchase-status" className="ml-2" />
+          <AdminPageAttention path="/academy-admin/purchase-status" className="ml-2" />
           <p className="text-sm text-muted-foreground mt-1">
             Every Academy checkout row with its Stripe session, payment state and financial value.
           </p>
@@ -293,7 +293,7 @@ export default function AdminPurchaseStatus() {
         </Button>
       </div>
 
-      <AdminActionRequired path="/admin/purchase-status" />
+      <AdminActionRequired path="/academy-admin/purchase-status" />
 
       {/* Financial KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

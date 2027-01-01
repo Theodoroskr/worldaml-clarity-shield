@@ -56,7 +56,8 @@ interface Profile {
   full_name: string | null;
 }
 
-export default function AdminPricing() {
+export default function AdminPricing({ area = "business" }: { area?: "business" | "academy" }) {
+  const academyOnly = area === "academy";
   const { user } = useAuth();
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [subs, setSubs] = useState<UserSub[]>([]);
@@ -216,20 +217,24 @@ export default function AdminPricing() {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <div><h1 className="text-xl font-bold text-foreground">Pricing & Limits</h1><p className="text-xs text-muted-foreground">Manage subscription tiers, academy courses, and Stripe mappings</p></div>
+        <div><h1 className="text-xl font-bold text-foreground">{academyOnly ? "Courses & Pricing" : "Pricing & Limits"}</h1><p className="text-xs text-muted-foreground">{academyOnly ? "Manage Academy courses, prices and Stripe mappings" : "Manage subscription tiers and user subscriptions"}</p></div>
       </div>
 
-      <Tabs defaultValue="tiers">
+      <Tabs defaultValue={academyOnly ? "courses" : "tiers"}>
+        {!academyOnly && (
         <TabsList>
           <TabsTrigger value="tiers"><CreditCard className="w-3.5 h-3.5 mr-1" />Tiers</TabsTrigger>
           <TabsTrigger value="users"><Users className="w-3.5 h-3.5 mr-1" />User Subscriptions</TabsTrigger>
-          <TabsTrigger value="courses"><GraduationCap className="w-3.5 h-3.5 mr-1" />Academy Courses</TabsTrigger>
         </TabsList>
+        )}
 
+        {!academyOnly && (
         <div className="flex justify-end mt-3">
           <Button size="sm" variant="outline" onClick={createNew}><Plus className="w-3.5 h-3.5 mr-1" /> New Tier</Button>
         </div>
+        )}
 
+        {!academyOnly && (
         <TabsContent value="tiers" className="mt-4">
           {loading ? <div className="flex justify-center py-12"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -260,6 +265,9 @@ export default function AdminPricing() {
           )}
         </TabsContent>
 
+        )}
+
+        {!academyOnly && (
         <TabsContent value="users" className="mt-4">
           <div className="bg-card rounded-xl border border-border overflow-hidden">
             <table className="w-full text-sm">
@@ -289,7 +297,10 @@ export default function AdminPricing() {
           </div>
         </TabsContent>
 
-        {/* Academy courses */}
+        )}
+
+        {/* Academy courses — Academy Admin only */}
+        {academyOnly && (
         <TabsContent value="courses" className="mt-4 space-y-3">
           <div className="flex justify-end">
             <Button size="sm" onClick={newCourse}><Plus className="w-3.5 h-3.5 mr-1" /> New Course</Button>
@@ -350,6 +361,7 @@ export default function AdminPricing() {
             </div>
           )}
         </TabsContent>
+        )}
       </Tabs>
 
       {/* Tier Editor */}
