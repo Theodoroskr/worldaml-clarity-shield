@@ -32,24 +32,24 @@ import { RANGE_LABELS, RangeKey } from "@/lib/adminAnalytics";
 
 const REPORT_TYPES: Record<string, string> = {
   executive: "Executive summary",
-  finance: "Finance & revenue",
+  finance: "Business finance",
   sales: "Sales pipeline",
   academy: "Academy performance",
   business: "Business portal",
   partners: "Partner programme",
   marketing: "Marketing & leads",
-  full: "Full ecosystem",
+  full: "Full Business summary",
 };
 
 const REPORT_TYPE_HINTS: Record<string, string> = {
-  executive: "Headline growth, revenue and lifetime totals for leadership.",
-  finance: "Revenue, paid orders, average order value and partner commission.",
+  executive: "Business Admin growth, Suite activity and lifetime business totals for leadership.",
+  finance: "Business subscriptions, partner commission and pipeline — Academy sales excluded.",
   sales: "Leads, business accounts, registered deals and conversion.",
   academy: "Enrolments, completions, certificates and top courses.",
   business: "Business accounts, entitlements and checkout funnel.",
   partners: "Active partners, pipeline, won value and top performers.",
   marketing: "Lead volume by form type and traffic source.",
-  full: "Every section in one email.",
+  full: "Every Business Admin section in one email — no Academy figures.",
 };
 
 const FREQUENCIES: Record<string, string> = {
@@ -356,8 +356,8 @@ export default function AdminReports({ area = "business" }: { area?: "business" 
           ) : !list.length ? (
             <div className="p-8 text-center space-y-3">
               <p className="text-sm text-muted-foreground">
-                No reports yet. Create one to email the team a recurring summary of growth, revenue, Academy,
-                partners and marketing performance.
+                No reports yet. Create one to email the team a recurring summary of Business Admin growth,
+                Suite, partners and marketing performance.
               </p>
               <Button size="sm" variant="outline" onClick={openNew}><Plus className="w-4 h-4 mr-2" /> Create your first report</Button>
             </div>

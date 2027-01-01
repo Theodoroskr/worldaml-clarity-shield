@@ -211,6 +211,13 @@
       "when": 1798844985576,
       "tag": "0029_fix_admin_data_quality_portal_access",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1798845351995,
+      "tag": "0030_allow_service_role_admin_analytics",
+      "breakpoints": true
     }
   ]
 }
