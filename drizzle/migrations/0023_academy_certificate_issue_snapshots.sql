@@ -1,0 +1,10 @@
+ALTER TABLE public.academy_certificates ADD COLUMN course_title_at_issue text, ADD COLUMN course_slug_at_issue text, ADD COLUMN duration_minutes_at_issue integer, ADD COLUMN cpd_hours_at_issue numeric;
+UPDATE public.academy_certificates cert SET course_title_at_issue=c.title, course_slug_at_issue=c.slug, duration_minutes_at_issue=c.duration_minutes, cpd_hours_at_issue=c.cpd_hours FROM public.academy_courses c WHERE cert.course_id=c.id;
+CREATE OR REPLACE FUNCTION public.pin_certificate_course_details() RETURNS trigger LANGUAGE plpgsql SET search_path TO public AS $$ BEGIN
+IF TG_OP='INSERT' THEN SELECT title,slug,duration_minutes,cpd_hours INTO NEW.course_title_at_issue,NEW.course_slug_at_issue,NEW.duration_minutes_at_issue,NEW.cpd_hours_at_issue FROM public.academy_courses WHERE id=NEW.course_id;
+ELSE NEW.course_title_at_issue:=OLD.course_title_at_issue; NEW.course_slug_at_issue:=OLD.course_slug_at_issue; NEW.duration_minutes_at_issue:=OLD.duration_minutes_at_issue; NEW.cpd_hours_at_issue:=OLD.cpd_hours_at_issue; END IF;
+RETURN NEW; END; $$;
+CREATE TRIGGER pin_certificate_course_details BEFORE INSERT OR UPDATE ON public.academy_certificates FOR EACH ROW EXECUTE FUNCTION public.pin_certificate_course_details();
+CREATE OR REPLACE FUNCTION public.get_certificate_by_token(_token text) RETURNS json LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO public AS $$
+SELECT json_build_object('id',cert.id,'course_id',cert.course_id,'holder_name',cert.holder_name,'score',cert.score,'issued_at',cert.issued_at,'share_token',cert.share_token,'academy_courses',json_build_object('id',c.id,'title',COALESCE(cert.course_title_at_issue,c.title),'slug',COALESCE(cert.course_slug_at_issue,c.slug),'description',c.description,'category',c.category,'difficulty',c.difficulty,'duration_minutes',COALESCE(cert.duration_minutes_at_issue,c.duration_minutes),'cpd_hours',COALESCE(cert.cpd_hours_at_issue,c.cpd_hours),'image_url',c.image_url,'is_published',c.is_published,'sort_order',c.sort_order,'created_at',c.created_at)) FROM public.academy_certificates cert JOIN public.academy_courses c ON c.id=cert.course_id WHERE cert.share_token=_token LIMIT 1;
+$$;

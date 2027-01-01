@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, Link, useNavigate, useSearchParams, Navigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -14,6 +14,9 @@ import { useToast } from "@/hooks/use-toast";
 import ModuleContent, { computeReadingMinutes } from "@/components/academy/ModuleContent";
 import ModuleTOC from "@/components/academy/ModuleTOC";
 import ContentProtection from "@/components/academy/ContentProtection";
+import AcademyNextWorkshop from "@/components/academy/AcademyNextWorkshop";
+import { RETIRED_ACADEMY_COURSES } from "@/data/academyCourseSeo";
+import { academyHref } from "@/lib/academyHost";
 import CourseOverview, { buildCourseSeo } from "@/components/academy/CourseOverview";
 import { getCourseDiagram } from "@/assets/academy";
 import { useCourseGate } from "@/hooks/useCourseGate";
@@ -22,12 +25,11 @@ import { useRegion } from "@/contexts/RegionContext";
 import { AcademyCurrency, convertEurCents, formatPrice, REGION_TO_CURRENCY } from "@/lib/academyFx";
 import CurrencyIndicator from "@/components/academy/CurrencyIndicator";
 import { useCart } from "@/contexts/CartContext";
-import { AcademyCartDrawerMount } from "@/components/academy/AcademyCartDrawer";
 import { openExternalCheckout } from "@/lib/openExternalCheckout";
 
 const PASS_THRESHOLD = 70;
 
-const AcademyCourse = ({ embedded = false }: { embedded?: boolean } = {}) => {
+const AcademyCourseContent = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const { slug } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -537,7 +539,6 @@ const AcademyCourse = ({ embedded = false }: { embedded?: boolean } = {}) => {
         moduleTitles={moduleTitles}
         priceLabel={purchasable && displayCents > 0 ? formatPrice(displayCents, currency) : undefined}
         embedded={embedded}
-        after={<AcademyCartDrawerMount />}
       >
             <div className="rounded-xl border border-border bg-card p-8 text-center">
               <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -1209,6 +1210,7 @@ const AcademyCourse = ({ embedded = false }: { embedded?: boolean } = {}) => {
                     </div>
                   </div>
                 )}
+                {quizSubmitted && quizScore !== null && quizScore >= PASS_THRESHOLD && <AcademyNextWorkshop courseSlug={course.slug} />}
                 {false ? (
                   <div className="text-center py-8">
                     <Award className="h-16 w-16 text-accent mx-auto mb-4" />
@@ -1345,6 +1347,13 @@ const AcademyCourse = ({ embedded = false }: { embedded?: boolean } = {}) => {
       {!embedded && <Footer />}
     </div>
   );
+};
+
+const AcademyCourse = ({ embedded = false }: { embedded?: boolean } = {}) => {
+  const { slug } = useParams();
+  const target = slug ? RETIRED_ACADEMY_COURSES[slug] : undefined;
+  if (target) return <Navigate to={embedded ? `/dashboard/courses/${target}` : academyHref(target)} replace />;
+  return <AcademyCourseContent embedded={embedded} />;
 };
 
 export default AcademyCourse;

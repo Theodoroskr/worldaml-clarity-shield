@@ -386,6 +386,31 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://worldaml.com/blog/worldid-identity-verification-kyc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/kyb-enterprise-screening-business-verification</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/mrz-document-check-icao-9303</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/name-matching-sanctions-screening-explained</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://worldaml.com/blog/ongoing-sanctions-monitoring-daily-alerts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://worldaml.com/blog/worldaml-suite-compliance-lifecycle-platform</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -852,11 +877,6 @@
   </url>
   <url>
     <loc>https://worldaml.com/academy/aml-uk</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://worldaml.com/academy/beneficial-ownership</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -1,3 +1,4 @@
+import { AcademyCartDrawerMount } from "@/components/academy/AcademyCartDrawer";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -283,6 +284,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <AcademyCartDrawerMount />
             <ScrollToTop />
             <PartnerOnlyRouteGuard />
             <Layout>
@@ -520,6 +522,7 @@ const App = () => (
                 <Route path="/academy/annual-pass-active" element={<AcademyAnnualSuccess />} />
                 <Route path="/academy/certificate/:token" element={<AcademyCertificate />} />
                 <Route path="/academy/:slug" element={<AcademyCourse />} />
+                <Route path="/beneficial-ownership" element={<Navigate to="/academy/beneficial-ownership-ubo-transparency" replace />} />
                 {/* Old academy.worldaml.com paths arrive here with the path kept */}
                 <Route path="/templates" element={<Navigate to="/academy/templates" replace />} />
                 <Route path="/certificate/:token" element={<LegacyCertificateRedirect />} />

@@ -1,11 +1,11 @@
 {
-  "anchor": "2026-12-13T18:44:24.671Z",
+  "anchor": "2027-01-01T21:48:49.475Z",
   "totalArticles": 42,
-  "releasedCount": 27,
-  "upcomingCount": 15,
+  "releasedCount": 32,
+  "upcomingCount": 10,
   "nextRelease": {
-    "date": "2026-12-15T00:00:00.000Z",
-    "title": "Why One-Off Screening Isn't Enough: The Case for Ongoing Monitoring",
-    "slug": "ongoing-sanctions-monitoring-daily-alerts"
+    "date": "2027-01-05T00:00:00.000Z",
+    "title": "Screening as an API: Embedding Compliance Checks in Your Own Product",
+    "slug": "screening-api-integration-guide"
   }
 }

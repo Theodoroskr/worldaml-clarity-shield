@@ -1,3 +1,4 @@
+import { canonicalAcademyCourseSlug } from "@/lib/academyCourseOwnership";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -31,7 +32,7 @@ export const useAcademyPurchases = () => {
         if (row.course_slug === ANNUAL_PASS_SLUG) {
           hasAnnualPass = true;
         } else {
-          slugs.add(row.course_slug as string);
+          slugs.add(canonicalAcademyCourseSlug(row.course_slug as string));
         }
       });
       return { slugs, hasAnnualPass };

@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/contexts/CartContext";
 import { useRegion } from "@/contexts/RegionContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -66,11 +66,10 @@ const CartItemRow = ({ slug, title, currency, onRemove }: CartItemRowProps) => {
 };
 
 export function AcademyCartButton({ iconOnly = false }: { iconOnly?: boolean } = {}) {
-  const { count, isOpen, open, close } = useCart();
+  const { count, open } = useCart();
   return (
-    <Sheet open={isOpen} onOpenChange={(v) => (v ? open() : close())}>
-      <SheetTrigger asChild>
         <Button
+          onClick={open}
           variant="outline"
           size="sm"
           className={iconOnly ? "relative px-2" : "relative gap-2"}
@@ -84,17 +83,13 @@ export function AcademyCartButton({ iconOnly = false }: { iconOnly?: boolean } =
             </Badge>
           )}
         </Button>
-      </SheetTrigger>
-      <AcademyCartDrawerContent />
-    </Sheet>
   );
 }
 
 
 /**
- * Headless mount for the basket drawer. Use on pages that don't render the
- * visible basket button (e.g. course purchase wall) but still need the drawer
- * to open when something calls cart.open().
+ * Single application-wide basket panel. Buttons and course packs only open it;
+ * multiple mounted panels cause overlapping dialogs and duplicate checkout forms.
  */
 export function AcademyCartDrawerMount() {
   const { isOpen, open, close } = useCart();

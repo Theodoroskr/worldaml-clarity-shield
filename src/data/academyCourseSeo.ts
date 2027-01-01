@@ -1,3 +1,5 @@
+import { RETIRED_ACADEMY_COURSES } from "../lib/academyCourseOwnership";
+export { RETIRED_ACADEMY_COURSES };
 /**
  * Search snippets for each public Academy course page (/academy/<slug>).
  *
@@ -37,7 +39,7 @@ export const ACADEMY_COURSE_SEO: Record<string, AcademyCourseSeo> = {
   "kyc-customer-due-diligence": {
     title: "KYC & Customer Due Diligence Training Course",
     description:
-      "KYC and CDD training: risk-based due diligence, KYB and UBO checks, simplified vs enhanced due diligence and periodic reviews. CPD-accredited certificate.",
+      "75-minute KYC/CDD workshop: onboarding evidence, source of funds and customer reviews. Three practical exercises, assessment and certificate. €29.",
   },
   "aml-europe": {
     title: "EU AML Training Course — AMLR, AMLD6 & AMLA",
@@ -94,12 +96,12 @@ export const ACADEMY_COURSE_SEO: Record<string, AcademyCourseSeo> = {
   "beneficial-ownership-ubo-transparency": {
     title: "UBO Transparency & Verification Course",
     description:
-      "Advanced UBO course: global transparency registers, ownership verification techniques and the regulation driving corporate disclosure. CPD-accredited.",
+      "Consolidated UBO training: layered ownership, trusts, foundations, verification and opacity red flags. Practical cases and a verifiable certificate.",
   },
   "transaction-monitoring-sar": {
     title: "Transaction Monitoring & SAR Training Course",
     description:
-      "Transaction monitoring training: rule design, threshold tuning and SAR/STR filing across wires, trade-based laundering and crypto. CPD-accredited certificate.",
+      "75-minute transaction monitoring workshop: alert triage, SAR/STR narratives and rule validation. Practical exercises and certificate included. €29.",
   },
   "risk-based-approach": {
     title: "Risk-Based Approach to AML Training Course",
@@ -109,7 +111,7 @@ export const ACADEMY_COURSE_SEO: Record<string, AcademyCourseSeo> = {
   "international-sanctions-compliance": {
     title: "International Sanctions Compliance Course",
     description:
-      "Advanced sanctions course: global regimes, screening obligations, evasion typologies and building an effective sanctions programme. CPD certificate.",
+      "75-minute sanctions workshop: resolve hits, assess blocked ownership and challenge evasion. Practical case studies, assessment and certificate. €29.",
   },
   "crypto-aml": {
     title: "Crypto AML & VASP Compliance Training Course",
@@ -171,4 +173,4 @@ export const ACADEMY_COURSE_SEO: Record<string, AcademyCourseSeo> = {
 };
 
 /** Course slugs with a public page — drives the Academy sitemap entries. */
-export const PUBLIC_ACADEMY_COURSE_SLUGS = Object.keys(ACADEMY_COURSE_SEO).sort();
+export const PUBLIC_ACADEMY_COURSE_SLUGS = Object.keys(ACADEMY_COURSE_SEO).filter(slug => !RETIRED_ACADEMY_COURSES[slug]).sort();

@@ -1,3 +1,4 @@
+import { certificateCourseDetails } from "@/lib/academyCertificateDetails";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -82,7 +83,7 @@ export function useAcademyOverview() {
           .order("sort_order", { ascending: true }),
         supabase
           .from("academy_certificates")
-          .select("id, score, issued_at, share_token, holder_name, course_id, academy_courses(title, slug, cpd_hours)")
+          .select("id, score, issued_at, share_token, holder_name, course_id, course_title_at_issue, course_slug_at_issue, cpd_hours_at_issue, academy_courses(title, slug, cpd_hours)")
           .eq("user_id", user!.id)
           .order("issued_at", { ascending: false }),
         supabase.rpc("get_academy_module_counts"),
@@ -102,9 +103,7 @@ export function useAcademyOverview() {
         issued_at: c.issued_at,
         share_token: c.share_token,
         holder_name: c.holder_name,
-        course: c.academy_courses
-          ? { title: c.academy_courses.title, slug: c.academy_courses.slug, cpd_hours: c.academy_courses.cpd_hours }
-          : null,
+        course: certificateCourseDetails(c),
       }));
       const certByCourseSlug = new Map(
         certificates.filter((c) => c.course?.slug).map((c) => [c.course!.slug, c.share_token]),

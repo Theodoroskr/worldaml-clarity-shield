@@ -15,7 +15,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { blogPosts, isPostPublished } from "../src/data/blogPosts";
 import { sectionsToHtml } from "./generate-rss";
-import { ACADEMY_COURSE_SEO } from "../src/data/academyCourseSeo";
+import { ACADEMY_COURSE_SEO, RETIRED_ACADEMY_COURSES } from "../src/data/academyCourseSeo";
 import { ACADEMY_SEO } from "../src/data/academySeo";
 import { SANCTIONS_CHECK_SEO, SANCTIONS_LISTS_SEO, HOME_SEO } from "../src/data/searchSnippets";
 import { allEUSanctionsRegimes } from "../src/data/euSanctionsRegimes";
@@ -611,6 +611,8 @@ for (const market of extractMarketSeo()) {
 /*  old URL drops out of the index instead of showing a copy.          */
 /* ------------------------------------------------------------------ */
 const REDIRECT_ROUTES: Record<string, string> = {
+  "/academy/beneficial-ownership": "/academy/beneficial-ownership-ubo-transparency",
+  "/beneficial-ownership": "/academy/beneficial-ownership-ubo-transparency",
   "/about-us": "/about",
   "/get-started": "/contact-sales",
   "/free-aml-check": "/",
@@ -632,7 +634,7 @@ for (const country of Object.keys(coverageData)) {
 // worldaml.com keeping the path, so /<course> and /templates arrive here.
 // Point them at the real Academy pages instead of showing the homepage.
 for (const slug of Object.keys(ACADEMY_COURSE_SEO)) {
-  if (!routes[`/${slug}`]) REDIRECT_ROUTES[`/${slug}`] = `/academy/${slug}`;
+  if (!routes[`/${slug}`]) REDIRECT_ROUTES[`/${slug}`] = `/academy/${RETIRED_ACADEMY_COURSES[slug] ?? slug}`;
 }
 if (!routes["/templates"]) REDIRECT_ROUTES["/templates"] = "/academy/templates";
 

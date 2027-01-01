@@ -1,3 +1,4 @@
+import AcademyNextWorkshop from "@/components/academy/AcademyNextWorkshop";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -412,6 +413,7 @@ const AcademyCertificate = () => {
             </div>
           </div>
         </section>
+        <div className="container-enterprise pb-8"><AcademyNextWorkshop courseSlug={course.slug} /></div>
       </main>
       <Footer />
     </div>

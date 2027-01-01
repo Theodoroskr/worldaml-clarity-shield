@@ -1,3 +1,4 @@
+import { purchaseSlugsForCourse } from "@/lib/academyCourseOwnership";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -70,7 +71,7 @@ export const useCourseGate = (slug: string | undefined): GateResult => {
         .select("course_slug, status, expires_at")
         .eq("user_id", user!.id)
         .eq("status", "paid")
-        .in("course_slug", [slug!, "__annual_pass__"]);
+        .in("course_slug", [...purchaseSlugsForCourse(slug!), "__annual_pass__"]);
       if (error) throw error;
       return (data || []) as PurchaseRow[];
     },

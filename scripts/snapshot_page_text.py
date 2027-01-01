@@ -11,7 +11,7 @@ Passing routes after the paths file refreshes only those routes.
 """
 import asyncio, json, sys
 from pathlib import Path
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 BASE = "http://localhost:8080"
 OUT = Path(__file__).resolve().parent.parent / "src/data/prerenderedPageText.json"
@@ -71,22 +71,18 @@ async def grab(context, route, results, sem):
         page = await context.new_page()
         try:
             await page.goto(BASE + route, wait_until="domcontentloaded", timeout=45000)
-            try:
-                await page.wait_for_selector("main h1, #root h1:not([style])", timeout=20000)
-            except Exception:
-                pass
-            try:
-                await page.wait_for_load_state("networkidle", timeout=8000)
-            except Exception:
-                pass
-            await page.wait_for_timeout(800)
+            await expect(page.get_by_role("heading", level=1).filter(visible=True)).to_be_visible()
+            if route.rstrip("/") == "/academy":
+                await expect(page.get_by_role("heading", name="Training paths for your role", exact=True)).to_be_visible()
             # Accordion answers (FAQs) only exist while open: open each one and
             # keep a copy so closed answers still make it into the snapshot.
             triggers = await page.query_selector_all('main h3[data-orientation] > button[aria-expanded="false"]')
             for t in triggers:
                 try:
                     await t.click(timeout=2000)
-                    await page.wait_for_timeout(350)
+                    region_id = await t.get_attribute("aria-controls")
+                    if region_id:
+                        await expect(page.locator(f'[id="{region_id}"]')).to_be_visible()
                     await page.evaluate("""(btn) => {
                       const id = btn.getAttribute('aria-controls');
                       const region = id && document.getElementById(id);

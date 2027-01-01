@@ -1,3 +1,4 @@
+import { canonicalAcademyCourseSlug, purchaseSlugsForCourse } from "../_shared/academyCourseAliases.ts";
 // deno-lint-ignore-file no-explicit-any
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
@@ -182,13 +183,13 @@ serve(async (req) => {
       .select("course_slug, expires_at")
       .eq("user_id", userId)
       .eq("status", "paid")
-      .in("course_slug", unique);
+      .in("course_slug", [...new Set(unique.flatMap(purchaseSlugsForCourse))]);
 
     const now = Date.now();
     const activeSlugs = new Set(
       (existing ?? [])
         .filter((r: any) => !r.expires_at || new Date(r.expires_at).getTime() > now)
-        .map((r: any) => r.course_slug as string),
+        .map((r: any) => canonicalAcademyCourseSlug(r.course_slug as string)),
     );
     const slugsToBuy = unique.filter((s) => !activeSlugs.has(s));
     if (slugsToBuy.length === 0) {

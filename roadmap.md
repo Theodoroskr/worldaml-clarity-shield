@@ -1,5 +1,11 @@
 # Roadmap
 
+## Academy workshop upgrade
+- [x] Expand three €29 courses to 75-minute practical workshops and extend their quizzes
+- [x] Consolidate Beneficial Ownership while preserving historical awards and learner records
+- [x] Add role-based bundles and free-course upgrade recommendations with existing discounts
+- [x] Verify content, unchanged prices, certificate history, cart and redirects (37 focused tests; desktop/mobile and signed-in workshop checks passed)
+
 ## Go-live preparation (1 Jan 2027)
 - [x] Require email confirmation for new sign-ups; existing accounts unchanged
 - [x] Keep RCM out of launch recommendations and partner product lists

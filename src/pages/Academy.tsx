@@ -56,6 +56,7 @@ import { computeDiscount, applyDiscount } from "@/lib/academyDiscount";
 import { useRegion } from "@/contexts/RegionContext";
 import { AcademyCurrency, convertEurCents, formatPrice, REGION_TO_CURRENCY, currencyCode } from "@/lib/academyFx";
 import CurrencyIndicator from "@/components/academy/CurrencyIndicator";
+import AcademyLearningPaths from "@/components/academy/AcademyLearningPaths";
 import TeamQuoteBanner from "@/components/academy/TeamQuoteBanner";
 import { toast } from "sonner";
 import { openExternalCheckout } from "@/lib/openExternalCheckout";
@@ -1188,6 +1189,8 @@ const Academy = () => {
                 Choose a course, work through the material, then take the quiz to earn your certificate.
               </p>
             </div>
+
+            {courses && <AcademyLearningPaths courses={courses} currency={currency} />}
 
             {/* Bundle savings banner */}
             {(() => {

@@ -24,13 +24,20 @@ export const ACADEMY_PRICING: Record<string, AcademyCoursePrice> = {
   // ── Global specialisations — €29 standard, €49 advanced ────────────
   "pep-screening-edd": { eurCents: 2900, stripeProductId: "prod_URCcOUYeCwnyjF" },
   "adverse-media-intelligence": { eurCents: 2900, stripeProductId: "prod_URCcuWwRKR6w2T" },
-  "beneficial-ownership": { eurCents: 2900, stripeProductId: "prod_URCcNXPR9xIxu5" },
   "beneficial-ownership-ubo-transparency": { eurCents: 2900, stripeProductId: "prod_URCcLmKpBK20zV" },
   "transaction-monitoring-sar": { eurCents: 2900, stripeProductId: "prod_URCdenMZN0nNw8" },
   "risk-based-approach": { eurCents: 2900, stripeProductId: "prod_URCdnPTBqo5gbh" },
   "international-sanctions-compliance": { eurCents: 2900, stripeProductId: "prod_URCdkCCDtRRWyC" },
   "crypto-aml": { eurCents: 4900, stripeProductId: "prod_URCdSqTbYEbrFg" },
   "crypto-aml-essentials": { eurCents: 4900, stripeProductId: "prod_URCdNRdfGf9gXK" },
+
+  // Existing database-managed sector prices, unchanged.
+  "aml-uk": { eurCents: 2900, stripeProductId: "prod_UljEApla68Jont" },
+  "aml-law-firms": { eurCents: 2900, stripeProductId: "prod_UljEkGGINvsCUX" },
+  "aml-accountancy": { eurCents: 2900, stripeProductId: "prod_UljF1AkYBnwWwt" },
+  "aml-real-estate": { eurCents: 2900, stripeProductId: "prod_UljF6EdPKmtB9h" },
+  "aml-gaming-gambling": { eurCents: 2900, stripeProductId: "prod_UljFnNfXFZfboz" },
+  "terrorist-financing-essentials": { eurCents: 2900, stripeProductId: "prod_UljFt7t2lMsxLv" },
 
   // ── New specialisations & sector track ─────────────────────────────
   "tbml-export-controls": { eurCents: 4900, stripeProductId: "prod_VLoEdXgfdF6RTL" },

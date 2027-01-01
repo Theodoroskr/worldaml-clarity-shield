@@ -6,9 +6,141 @@
   <atom:link href="https://worldaml.com/rss.xml" rel="self" type="application/rss+xml" />
   <description>Practical AML, KYC/KYB, sanctions and regulatory compliance analysis from the WorldAML team.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 18:44:24 GMT</lastBuildDate>
-  <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+  <lastBuildDate>Fri, 01 Jan 2027 21:48:49 GMT</lastBuildDate>
+  <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
   <generator>WorldAML RSS Generator</generator>
+  <item>
+    <title>WorldID: Identity Verification That Fits Into Your Onboarding Flow</title>
+    <link>https://worldaml.com/blog/worldid-identity-verification-kyc</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/worldid-identity-verification-kyc</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+    <description><![CDATA[WorldID brings document verification, liveness and identity checks into WorldAML's KYC flow, with a manual-review fallback so no applicant is ever stuck in a dead end.]]></description>
+    <content:encoded><![CDATA[<p><img src="https://worldaml.com/images/blog/product-06.jpg" alt="Digital identity verification illustration" /></p>
+<p>Identity verification is where onboarding either flows or fails. Ask for too little and you onboard fraud; ask for too much and legitimate customers abandon. WorldID, WorldAML's identity verification capability, is designed around a simple principle: automate the clear cases, route the doubtful ones to a human, and never leave an applicant in limbo.</p>
+<h2>What WorldID verifies</h2>
+<ul><li>Government-issued identity documents, captured and validated in-session</li><li>Liveness and face-match checks to bind the document to the presenter</li><li>Data consistency between the document, the application and screening results</li></ul>
+<h2>The manual-check fallback</h2>
+<p>Automated verification sometimes can't reach a verdict — a worn document, poor lighting, an uncommon issuing country. Instead of a hard rejection, WorldID falls back to a MANUAL_CHECK state that routes the application to your review queue with all captured evidence attached. The applicant gets a decision; your team keeps control.</p>
+<h2>One flow, one file</h2>
+<p>Because WorldID sits inside the same platform as screening and risk scoring, the identity evidence, the screening results and the final decision all land in one customer file with one audit trail. No re-keying between vendors, no screenshots in shared drives.</p>
+<blockquote><p>See a WorldID verification end to end — book a demo at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/worldid-identity-verification-kyc">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <enclosure url="https://worldaml.com/images/blog/product-06.jpg" type="image/jpeg" />
+    <media:content url="https://worldaml.com/images/blog/product-06.jpg" medium="image" />
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>KYC &amp; KYB</category>
+    <category>WorldID</category>
+    <category>identity verification</category>
+    <category>KYC</category>
+    <category>liveness</category>
+    <category>onboarding</category>
+  </item>
+  <item>
+    <title>KYB and Enterprise Screening: Verifying Businesses, Not Just People</title>
+    <link>https://worldaml.com/blog/kyb-enterprise-screening-business-verification</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/kyb-enterprise-screening-business-verification</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Corporate customers hide risk in ownership structures, directors and shell layers. Enterprise screening checks the company, its officers and its beneficial owners against sanctions, PEP and adverse-media data.]]></description>
+    <content:encoded><![CDATA[<p><img src="https://worldaml.com/images/blog/product-05.jpg" alt="Enterprise network screening illustration" /></p>
+<p>Onboarding a company is not one check — it is a network of checks. The entity itself can be sanctioned, but so can its directors, its shareholders and the ultimate beneficial owners hiding two layers up. Enterprise screening (KYB) exists because criminals learned long ago that a clean company name is easy to rent.</p>
+<h2>What a proper KYB check covers</h2>
+<ul><li>The legal entity: name variants, registration details, status and jurisdiction</li><li>Directors and officers: sanctions, PEP status and adverse media</li><li>Beneficial owners at the 25% threshold (or lower where your regulator requires)</li><li>Linked entities where ownership chains cross borders</li></ul>
+<h2>Screening the whole structure at once</h2>
+<p>WorldAML's enterprise screening lets you run the company and its related parties through the same screening engine used for individuals — the same 1,900+ lists, the same similarity scoring, the same ongoing monitoring. Each party gets its own case and audit trail, so a hit on a director doesn't get lost inside the company's file.</p>
+<h2>Monitoring the structure over time</h2>
+<p>Ownership changes. Directors resign. A clean UBO can be designated next year. With monitoring enabled on each party, daily difference checks catch changes at any node of the structure and raise alerts on the ones that matter — without re-running the whole KYB file by hand.</p>
+<blockquote><p>Screening companies at volume? Talk to us about enterprise screening plans at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/kyb-enterprise-screening-business-verification">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <enclosure url="https://worldaml.com/images/blog/product-05.jpg" type="image/jpeg" />
+    <media:content url="https://worldaml.com/images/blog/product-05.jpg" medium="image" />
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>KYC &amp; KYB</category>
+    <category>KYB</category>
+    <category>business verification</category>
+    <category>UBO</category>
+    <category>enterprise screening</category>
+    <category>corporate due diligence</category>
+  </item>
+  <item>
+    <title>MRZ Document Checks: Verifying Passports the Deterministic Way</title>
+    <link>https://worldaml.com/blog/mrz-document-check-icao-9303</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/mrz-document-check-icao-9303</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[The machine-readable zone on a passport encodes identity data with built-in check digits. WorldAML's MRZ Document Check validates it against the ICAO 9303 standard — no AI guesswork involved.]]></description>
+    <content:encoded><![CDATA[<p><img src="https://worldaml.com/images/blog/product-04.jpg" alt="Passport MRZ scan verification illustration" /></p>
+<p>The two or three lines of characters at the bottom of a passport page — the machine-readable zone, or MRZ — are not just for airport gates. They encode the holder's name, document number, nationality, date of birth and expiry, each protected by check digits defined in the ICAO 9303 standard. That structure makes the MRZ one of the most reliably verifiable parts of an identity document.</p>
+<h2>Deterministic validation, not AI opinion</h2>
+<p>WorldAML's MRZ Document Check is decided entirely by a deterministic ICAO 9303 parser. The OCR step only transcribes the lines; validity is computed from the standard itself — format, field lengths, date logic and check-digit arithmetic. A document passes or fails because the numbers add up, not because a model thinks it looks right. That distinction matters when you have to explain a decision to an auditor.</p>
+<ul><li>Check-digit verification for document number, birth date and expiry</li><li>Expiry and date-consistency validation built into the parse</li><li>Raw MRZ lines are encrypted at rest; only masked copies are shown</li><li>Every check is recorded with an audit-trail entry</li></ul>
+<h2>Where it fits in onboarding</h2>
+<p>MRZ verification works best as one layer among several: combine it with liveness-backed identity verification, sanctions screening and risk scoring for a defensible onboarding file. It is fast, cheap and catches a class of document fraud that visual inspection routinely misses.</p>
+<blockquote><p>MRZ Document Check is available inside WorldAML Suite. Ask for a demonstration at /contact-sales.</p></blockquote>
+<p><a href="https://worldaml.com/blog/mrz-document-check-icao-9303">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <enclosure url="https://worldaml.com/images/blog/product-04.jpg" type="image/jpeg" />
+    <media:content url="https://worldaml.com/images/blog/product-04.jpg" medium="image" />
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>KYC &amp; KYB</category>
+    <category>MRZ</category>
+    <category>ICAO 9303</category>
+    <category>document verification</category>
+    <category>passport check</category>
+    <category>KYC</category>
+  </item>
+  <item>
+    <title>How Name Matching Actually Works in Sanctions Screening</title>
+    <link>https://worldaml.com/blog/name-matching-sanctions-screening-explained</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/name-matching-sanctions-screening-explained</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Exact matching misses 'Mohammed' spelled five ways; loose matching floods you with false positives. Here's how WorldAML scores name similarity and why the threshold matters.]]></description>
+    <content:encoded><![CDATA[<p><img src="https://worldaml.com/images/blog/product-03.jpg" alt="Name matching score comparison illustration" /></p>
+<p>Sanctions screening lives or dies on name matching. Match too strictly and you miss 'Mohamed', 'Muhammad' and 'Mohammed' as the same person. Match too loosely and every 'John Smith' in your book becomes a review task. The craft is in the scoring — and in knowing what your threshold actually does.</p>
+<h2>Similarity scoring, not guesswork</h2>
+<p>WorldAML computes its own name-similarity score using the Jaro-Winkler algorithm, which weights matches toward the start of a name — where transliteration variants tend to agree — and penalises differences proportionally. Every potential hit carries a numeric score, so analysts can see why a record matched instead of trusting a black box.</p>
+<ul><li>Each match shows its similarity score and the basis for the match</li><li>Provider match types are mapped to consistent categories across lists</li><li>Colour-coded match basis helps analysts triage at a glance</li><li>A debug mode exposes the scoring detail when you need to defend a decision</li></ul>
+<h2>Why the threshold is a policy decision</h2>
+<p>A 0.70 threshold catches common spelling variants while excluding most unrelated names; raising it reduces noise but increases the chance of missing a true match. Your threshold should be set in your screening policy, justified by your risk assessment, and applied consistently — examiners ask about exactly this.</p>
+<blockquote><p>Try the matching engine yourself: the free sanctions quick check at /sanctions-check shows live similarity scores on sample data.</p></blockquote>
+<p><a href="https://worldaml.com/blog/name-matching-sanctions-screening-explained">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <enclosure url="https://worldaml.com/images/blog/product-03.jpg" type="image/jpeg" />
+    <media:content url="https://worldaml.com/images/blog/product-03.jpg" medium="image" />
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Sanctions</category>
+    <category>name matching</category>
+    <category>fuzzy matching</category>
+    <category>Jaro-Winkler</category>
+    <category>false positives</category>
+    <category>sanctions screening</category>
+  </item>
+  <item>
+    <title>Why One-Off Screening Isn&#39;t Enough: The Case for Ongoing Monitoring</title>
+    <link>https://worldaml.com/blog/ongoing-sanctions-monitoring-daily-alerts</link>
+    <guid isPermaLink="true">https://worldaml.com/blog/ongoing-sanctions-monitoring-daily-alerts</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[A customer who is clean today can appear on a sanctions list tomorrow. Ongoing monitoring re-checks your screened customers daily and alerts you the moment something changes.]]></description>
+    <content:encoded><![CDATA[<p><img src="https://worldaml.com/images/blog/product-02.jpg" alt="Global ongoing sanctions monitoring illustration" /></p>
+<p>Sanctions lists change constantly. OFAC, the EU, the UN and the UK update their designations throughout the year, and a customer who passed screening at onboarding can become a sanctioned party overnight. Screening once at account opening satisfies the moment — but not the obligation. Regulators expect ongoing vigilance across the whole customer relationship.</p>
+<h2>How ongoing monitoring works in WorldAML</h2>
+<p>When you enable monitoring on a screened person or company, WorldAML keeps that search active with the screening data provider. Every day, the platform checks each monitored search for differences — new sanctions hits, new PEP designations, new adverse media — rather than re-screening from scratch. Only genuine changes surface.</p>
+<ul><li>Daily difference checks per monitored customer, not bulk re-screening</li><li>New matches create monitoring alerts and mark the case for review</li><li>Match counts refresh automatically so dashboards stay current</li><li>If a daily check ever fails, operators are notified — failures never pass silently</li></ul>
+<h2>Alerts that reach a human</h2>
+<p>A monitoring alert is only useful if someone acts on it. Each alert links straight into the case, showing what changed and when. Risk-based alert rules let you set thresholds so high-risk changes stand out from routine list updates, and the audit log records every acknowledgement and decision.</p>
+<blockquote><p>Turn on monitoring for your existing screening cases from the Screening console — it takes one click per customer and runs daily from then on.</p></blockquote>
+<p><a href="https://worldaml.com/blog/ongoing-sanctions-monitoring-daily-alerts">Read the full article on WorldAML</a></p>]]></content:encoded>
+    <enclosure url="https://worldaml.com/images/blog/product-02.jpg" type="image/jpeg" />
+    <media:content url="https://worldaml.com/images/blog/product-02.jpg" medium="image" />
+    <author>info@worldaml.com (WorldAML Compliance Team)</author>
+    <dc:creator><![CDATA[WorldAML Compliance Team]]></dc:creator>
+    <category>Sanctions</category>
+    <category>ongoing monitoring</category>
+    <category>sanctions</category>
+    <category>PEP screening</category>
+    <category>adverse media</category>
+    <category>alerts</category>
+  </item>
   <item>
     <title>One Platform for the Whole Compliance Lifecycle: Inside WorldAML Suite</title>
     <link>https://worldaml.com/blog/worldaml-suite-compliance-lifecycle-platform</link>
@@ -621,12 +753,15 @@
     <category>AML</category>
   </item>
   <item>
-    <title>Transaction Monitoring Red Flags: 25 Indicators of Suspicious Activity</title>
+    <title>Transaction Monitoring: 25+ AML Red Flags &amp; Examples</title>
     <link>https://worldaml.com/blog/transaction-monitoring-red-flags</link>
     <guid isPermaLink="true">https://worldaml.com/blog/transaction-monitoring-red-flags</guid>
     <pubDate>Wed, 05 Feb 2025 00:00:00 GMT</pubDate>
-    <description><![CDATA[A reference guide to the most important transaction monitoring red flags for AML compliance — covering structuring, layering, high-risk geography indicators, and sector-specific patterns.]]></description>
-    <content:encoded><![CDATA[<p>Transaction monitoring is the engine of any AML programme — but it is only as good as the red flags it is configured to detect. Knowing which indicators are most likely to reflect genuine money laundering activity, and distinguishing them from legitimate unusual transactions, is both an art and a science. This reference guide collects 25 of the most operationally significant red flags, organised by money laundering stage.</p>
+    <description><![CDATA[Spot suspicious activity with 25+ transaction monitoring red flags and examples, from structuring to layering. Use risk-based guidance to calibrate AML rules.]]></description>
+    <content:encoded><![CDATA[<p>Which transaction patterns should your AML team investigate? This guide gives you 25+ practical transaction monitoring red flags, with examples of cash deposits below reporting thresholds, rapid transfers with no business purpose, and unexplained high-value purchases. Find indicators by placement, layering, and integration stage, alongside high-risk geography and customer behaviour, then use the calibration guidance to tune monitoring rules to customer risk. A red flag is a reason to investigate in context, not proof of money laundering.</p>
+<h2>Transaction Monitoring Red Flags at a Glance</h2>
+<p>Common AML transaction monitoring red flags include repeated deposits below reporting thresholds, rapid transfers without an economic purpose, unexplained asset purchases, and transactions inconsistent with a customer's profile. Use this quick reference to find the relevant section, then assess the full pattern in context.</p>
+<table><thead><tr><th>Pattern</th><th>Example red flag</th><th>Guide section</th></tr></thead><tbody><tr><td>Cash structuring</td><td>Multiple cash deposits just below reporting thresholds on successive days</td><td>Placement Stage Red Flags</td></tr><tr><td>Rapid movement of funds</td><td>Funds moving in and out within hours with no apparent economic rationale</td><td>Layering Stage Red Flags</td></tr><tr><td>Unexplained asset purchases</td><td>High-value purchases inconsistent with customer income</td><td>Integration Stage Red Flags</td></tr><tr><td>High-risk geography</td><td>Transactions routed through jurisdictions with no apparent business connection</td><td>High-Risk Geography Indicators</td></tr><tr><td>Reluctance to explain funds</td><td>Customer reluctant to provide source of funds or source of wealth documentation</td><td>Behavioural Red Flags</td></tr></tbody></table>
 <h2>Placement Stage Red Flags</h2>
 <p>Placement is the first stage of money laundering — introducing illicit cash into the financial system.</p>
 <ul><li>Multiple cash deposits just below reporting thresholds on successive days (structuring/smurfing)</li><li>Cash deposits inconsistent with the customer's known business activity or income profile</li><li>Third-party cash deposits — unrelated individuals depositing cash on behalf of the account holder</li><li>Sudden large cash deposits with no prior transaction history</li><li>Use of multiple branches or ATMs in the same day for deposits</li><li>Commingling: mixing legitimate business revenue with suspected illicit funds</li></ul>

@@ -97,6 +97,10 @@ export type Database = {
       academy_certificates: {
         Row: {
           course_id: string
+          course_slug_at_issue: string | null
+          course_title_at_issue: string | null
+          cpd_hours_at_issue: number | null
+          duration_minutes_at_issue: number | null
           holder_name: string
           id: string
           issued_at: string
@@ -107,6 +111,10 @@ export type Database = {
         ComputedFields: never
         Insert: {
           course_id: string
+          course_slug_at_issue?: string | null
+          course_title_at_issue?: string | null
+          cpd_hours_at_issue?: number | null
+          duration_minutes_at_issue?: number | null
           holder_name: string
           id?: string
           issued_at?: string
@@ -116,6 +124,10 @@ export type Database = {
         }
         Update: {
           course_id?: string
+          course_slug_at_issue?: string | null
+          course_title_at_issue?: string | null
+          cpd_hours_at_issue?: number | null
+          duration_minutes_at_issue?: number | null
           holder_name?: string
           id?: string
           issued_at?: string

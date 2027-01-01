@@ -162,6 +162,20 @@
       "when": 1798839230908,
       "tag": "0022_academy_abandoned_checkouts",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798839624618,
+      "tag": "0023_academy_certificate_issue_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798840110987,
+      "tag": "0024_academy_consolidated_ownership_access",
+      "breakpoints": true
     }
   ]
 }

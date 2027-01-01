@@ -1,0 +1,311 @@
+[
+  {
+    "slug": "kyc-customer-due-diligence",
+    "durationMinutes": 75,
+    "cpdHours": 1.25,
+    "eurCents": 2900,
+    "readingMinutes": 30,
+    "practiceMinutes": 30,
+    "assessmentMinutes": 15,
+    "lessons": [
+      {
+        "id": "09dde494-9d72-5a32-8927-c7e64768ac63",
+        "title": "Workshop \u2014 Build a defensible corporate onboarding file",
+        "content": "### The file, not the form\n\n**Fictional training scenario.** Harbour Components Ltd requests an account to collect \u20ac180,000 a month from European distributors. The incorporation record shows two corporate shareholders. A signed declaration names one ultimate owner; the supplied chart stops at an overseas holding company. The sales manager wants approval before Friday. All names and figures in this workshop are invented, not actual customer records.\n\nYour task is to separate what you know from what the applicant says. A registration record establishes that an entity exists; it does not establish the identity of every ultimate controller. A customer's declaration is evidence of its representation, not independent corroboration. A clean name-screening result does not repair a missing ownership chain.\n\n### Build an evidence matrix\n\nCreate five columns: fact to establish, evidence received, independent corroboration, unresolved discrepancy, accountable owner. Start with legal existence, ownership and control, purpose of the account, expected activity and authorised signatories. Record document dates and sources. Distinguish an unavailable document from a document that contradicts another source.\n\n| File item | What you have | What remains open |\n|---|---|---|\n| Trading purpose | Application says components distribution | Contracts and operating footprint |\n| Ownership | Applicant's chart and declaration | Upstream chain and natural-person control |\n| Expected activity | Monthly revenue estimate | Buyer locations, payment sizes, seasonality |\n| Authority | Director's passport copy | Authority to open and operate the account |\n\nScreen identified relevant parties, but do not infer that unidentified parties are safe. Apply the firm's local CDD rules and escalation policy. There is no universal onboarding deadline or globally identical ownership threshold. FATF Recommendation 10 supplies the international CDD baseline; local law determines the obligations applicable to the firm.\n\n### Practice \u2014 10 minutes\n\nSpend three minutes listing at least four missing facts. Spend four minutes choosing evidence for each fact: a full ownership chart supported by registries and corporate records, relevant control documents, operating contracts and documented signatory authority. Spend three minutes drafting a decision of no more than 120 words. Choose approve, request further evidence or escalate, and state what would change your decision.\n\n### Compare your answer\n\nA defensible decision here is **request further evidence and escalate if the gaps cannot be resolved**, not unconditional approval. Identify which facts are missing, who obtains them, who reviews them and when the file is revisited. Do not assign a final low-risk rating before resolving material ownership uncertainty. Commercial urgency is not evidence.\n\n**Model decision:** We cannot establish the ultimate ownership/control chain from the supplied declaration. The onboarding analyst will obtain upstream records and relevant control documentation, and corroborate the business purpose and expected payment profile. No approval is recorded until required CDD is complete under our policy. Unresolved discrepancies go to the designated reviewer with a clear evidence trail.\n\n**Reference:** FATF Recommendations, Recommendation 10. Training guidance, not legal advice; check applicable law and internal policy.",
+        "practiceMinutes": 10
+      },
+      {
+        "id": "6b7453fd-4a15-511f-b050-fb385a7c29ec",
+        "title": "Workshop \u2014 Source of funds, wealth and enhanced due diligence",
+        "content": "### Follow the money without substituting assumptions\n\n**Fictional scenario.** A customer proposes a \u20ac420,000 investment. Their profile says employed income, while the transfer will come from a company owned by a relative. The customer supplies a property-sale contract and says the relative is temporarily holding the proceeds. The contract is signed but there is no settlement statement or evidence of the money moving from the sale to the proposed payer.\n\nSource of wealth explains how the customer accumulated their overall economic resources. Source of funds explains the origin of the particular money used in this transaction. A statement that someone is wealthy answers neither question on its own. Equally, a third-party payment is not proof of crime; it is a fact that requires an explanation proportionate to the risk.\n\n### Trace a coherent evidence chain\n\nMap sale agreement \u2192 completed settlement \u2192 receipt of proceeds \u2192 any intervening transfer \u2192 current proposed payer. At each step, ask whether the account holder, amount and timing support the explanation. Request proportionate documents and record why each is needed. Do not request every possible document indiscriminately or collect unnecessary personal information.\n\nSeparate three conclusions: the transaction has a plausible commercial explanation; the explanation is corroborated; and residual risk is acceptable under the firm's policy. These are different decisions. An unrelated screening hit is also a separate investigation, not an automatic substitute for funds verification.\n\n### Practice \u2014 10 minutes\n\nFor three minutes draw the money trail and mark two breaks in it. For four minutes prepare five neutral questions for the customer, including why the relative's company is paying, how it received the money and whether a documented loan or agency arrangement exists. Use the final three minutes to write an EDD plan with named review responsibility and a review trigger.\n\n### Model evidence request\n\nAsk for proof that the property sale completed and evidence of receipt into the seller's account. Obtain a documented explanation of subsequent transfers and the relationship to the company making payment. Assess authenticity and consistency rather than accepting a screenshot as conclusive. Where evidence is redacted, check that the remaining information still supports the facts being established.\n\nA high-risk rating should drive additional verification and appropriate approval, not a guarantee that every transaction must be rejected. If contradictions remain material, document the limitation, escalate and follow the firm's applicable refusal, reporting and communication rules. Do not tell the customer that a suspicious activity report is being considered.\n\n### Reviewer checklist\n\nCan another analyst reproduce the chain? Are dates and amounts reconciled? Have unexplained third parties been addressed? Is the risk judgement distinct from the facts? Are the next steps and review trigger clear? Record why evidence is sufficient or insufficient, not merely that documents were uploaded.\n\n**Reference:** FATF Recommendations, Recommendation 10 and risk-based CDD principles. Local requirements and evidence standards vary; this exercise does not create a universal transaction threshold.",
+        "practiceMinutes": 10
+      },
+      {
+        "id": "c66e25be-e0ba-5915-ab38-4d2dd7e8044a",
+        "title": "Workshop \u2014 Review a customer after the risk changes",
+        "content": "### Onboarding is a starting point\n\n**Fictional scenario.** A wholesaler was approved for \u20ac180,000 monthly distributor receipts. Three months later it receives \u20ac510,000 from nine newly seen counterparties and sends most funds onward within two days. The customer explains that it has won a large new contract. The analyst finds no comparable prior activity and an ownership change recorded last month.\n\nDo not treat the difference from the onboarding profile as proof of laundering. Nor should a customer explanation automatically close the review. Your objective is to test whether the new activity fits a corroborated business development, update the CDD file and make a reasoned decision about residual risk.\n\n### Review both activity and identity\n\nCompare expected and actual volumes, payer types, geography, payment purpose and timing. Obtain proportionate evidence of the new contract and identify the new owners/controllers. Record the date the change became known and the reviewer responsible. Decide whether the change triggers further screening, EDD, changed monitoring or an approval review under policy.\n\nA periodic-review date does not justify ignoring a material change until that date. Conversely, repeating all onboarding checks without considering the actual trigger can waste resources and obscure the concern. A trigger-based review should explain what changed and why the chosen checks address it.\n\n### Practice \u2014 10 minutes\n\nUse three minutes to list the changes that matter and distinguish facts from possible explanations. Use four minutes to create a five-step review plan. Use three minutes to write an audit-ready closure or escalation note: evidence considered, contradiction tested, decision, accountable reviewer and next trigger.\n\n### Compare your decision\n\nA good response checks the contract, payment trail and ownership change before concluding that the profile is simply outdated. If corroboration supports genuine growth, amend the expected activity profile and explain why the residual risk remains acceptable. If it does not, escalate with the precise discrepancies and follow local reporting rules. A monitoring threshold change should not erase the history or be used solely to stop alerts.\n\n**Model note:** Actual receipts and payer diversity materially exceed the approved profile. We requested the new contract and counterparties' commercial roles, reviewed linked transfers and refreshed ownership information. Pending review, the current profile remains the comparison baseline. The responsible compliance reviewer will assess the explanation and determine any EDD or escalation required. Changes to monitoring must be justified and approved separately.\n\n### Prepare for the assessment\n\nYou should now be able to identify evidence gaps, distinguish funds from wealth, handle third-party payments proportionately and explain a trigger-based review. Read the three model answers only after completing your own notes. The final quiz tests these decisions, not memorisation of the fictional amounts.\n\n**Workload:** approximately 75 minutes for the whole course: 30 minutes of reading and reflection, 30 minutes of practical exercises and 15 minutes for assessment. Work at your own pace; this is self-study, not a live seminar.\n\n**Reference:** FATF Recommendation 10, ongoing due diligence. Check applicable law and internal policy.",
+        "practiceMinutes": 10
+      }
+    ],
+    "questions": [
+      {
+        "id": "099bbcdf-b0fa-5f9f-b58a-1ccbbbe24d2b",
+        "question": "The ownership chart stops at a holding company. What is the best onboarding response?",
+        "options": [
+          "Approve because the name screening is clean",
+          "Obtain and corroborate the upstream ownership/control chain before required approval",
+          "Replace ownership checks with the sales manager's assurance",
+          "Ignore corporate shareholders"
+        ],
+        "correct_index": 1,
+        "explanation": "A clean screening result does not identify unknown owners or resolve a material CDD gap."
+      },
+      {
+        "id": "3e730c98-1f70-5cdd-8d09-9b0272cc375b",
+        "question": "Which evidence best addresses the source of funds for the proposed property-sale investment?",
+        "options": [
+          "A statement that the customer has a high salary",
+          "A general wealth estimate",
+          "A completed sale and a corroborated trail from proceeds to the proposed payer",
+          "A clean sanctions result"
+        ],
+        "correct_index": 2,
+        "explanation": "Source of funds concerns the specific money and its route, not only general wealth."
+      },
+      {
+        "id": "c77e81f7-082f-51f0-b2e9-8793689fc8fc",
+        "question": "A relative's company will pay for the customer. What should the analyst do?",
+        "options": [
+          "Reject every third-party payment automatically",
+          "Accept it because the parties are related",
+          "Delete the payer name from the record",
+          "Investigate the relationship and payment trail proportionately"
+        ],
+        "correct_index": 3,
+        "explanation": "Third-party payments require a supported explanation; they are not automatically proof of wrongdoing."
+      },
+      {
+        "id": "a67131c1-34a1-5554-acda-8c0c7c06137e",
+        "question": "The customer changes ownership and substantially exceeds its expected activity. When should CDD be reviewed?",
+        "options": [
+          "On the material change, following the trigger-based review policy",
+          "Only on the original annual review date",
+          "Never if already onboarded",
+          "Only if the customer volunteers a concern"
+        ],
+        "correct_index": 0,
+        "explanation": "A material change should prompt timely review; the routine calendar is not the only trigger."
+      },
+      {
+        "id": "866d12e6-0a26-508b-a019-0e698af8c4ed",
+        "question": "Which closure note is strongest?",
+        "options": [
+          "Documents received; no concern",
+          "Customer says the activity is normal",
+          "Evidence tested, remaining gaps, reasoned decision, reviewer and next trigger",
+          "Revenue increased; approve"
+        ],
+        "correct_index": 2,
+        "explanation": "A defensible record links evidence and unresolved facts to a responsible decision and follow-up."
+      },
+      {
+        "id": "2cc44c42-9699-5aa2-892e-de63bf83223c",
+        "question": "What is the purpose of enhanced due diligence?",
+        "options": [
+          "Guarantee that every higher-risk customer is rejected",
+          "Apply proportionate additional verification and review to higher risk",
+          "Replace evidence with a risk score",
+          "Guarantee there will be no future alerts"
+        ],
+        "correct_index": 1,
+        "explanation": "EDD strengthens verification and review; it is neither automatic rejection nor a guarantee."
+      }
+    ]
+  },
+  {
+    "slug": "transaction-monitoring-sar",
+    "durationMinutes": 75,
+    "cpdHours": 1.25,
+    "eurCents": 2900,
+    "readingMinutes": 30,
+    "practiceMinutes": 30,
+    "assessmentMinutes": 15,
+    "lessons": [
+      {
+        "id": "a03a360a-03e8-561c-bd76-b8cbaf05924c",
+        "title": "Workshop \u2014 Triage an alert without confusing suspicion and proof",
+        "content": "### Work the alert, not the headline\n\n**Fictional training scenario.** A small electronics retailer historically receives \u20ac35,000 a month. In seven days, it receives 24 transfers totalling \u20ac96,000 from new individual payers and sends \u20ac88,000 to two overseas companies. Payment references alternate between order numbers and vague descriptions. No example in this workshop refers to an actual customer or enforcement case.\n\nThe alert gives you a reason to review the activity. It does not prove an offence. Start by checking data quality: payment direction, currency, duplicates, linked accounts, timestamps and whether the rule counted reversed transactions. A flawed aggregation can create a false concern or conceal a real one.\n\n### Reconstruct expected versus actual activity\n\nReview the customer profile, historical activity and commercial counterparties. Calculate outgoing funds as a share of incoming funds: \u20ac88,000 / \u20ac96,000 is approximately 91.7%. Rapid onward movement is relevant in context; the ratio is not a legal reporting threshold. Ask whether the customer normally pays overseas suppliers and whether invoices corroborate the trade.\n\nCreate an event chronology and distinguish confirmed facts, customer explanations and analyst hypotheses. A hypothesis might be trade growth, a marketplace settlement process or account misuse. Test each against evidence rather than choosing the most alarming description first.\n\n### Practice \u2014 10 minutes\n\nSpend three minutes producing a four-entry chronology. Spend four minutes writing three plausible explanations and evidence that could support or contradict each. Spend three minutes assigning priority under your firm's policy and drafting the next investigative step. Do not invent a universal deadline or a mandatory report based on the fictional amounts.\n\n### Model analysis\n\nThe receipts, payer pattern and onward movement differ from the established profile. Review transaction-level data, counterparties, available invoices and any related alerts. An explanation of seasonal sales could be genuine but needs support for the unusually high number of individual payers and the recipient companies. A screening match, if any, requires its own identity-resolution work.\n\n**Model next step:** Verify the aggregation and relevant payment trail, compare with the account's commercial profile, obtain proportionate supporting evidence and refer material unexplained discrepancies to the responsible reviewer. Document how the case was prioritised and what facts remain open.\n\n### Avoid two shortcuts\n\nDo not close merely because each payment is below an internal amount threshold. Related activity should be reviewed together where appropriate. Equally, do not report solely because a rule fired. A report decision depends on the applicable suspicion standard and the facts assessed by the responsible person.\n\n**Reference:** FATF Recommendation 20 concerns suspicious transaction reporting; applicable local law and internal escalation procedures govern the firm. These examples are training material, not legal advice.",
+        "practiceMinutes": 10
+      },
+      {
+        "id": "0e22db50-939c-5391-a120-c2c601ca74ef",
+        "title": "Workshop \u2014 Draft a clear suspicious activity narrative",
+        "content": "### Make the narrative reproducible\n\n**Fictional scenario continued.** The retailer supplies three invoices that do not reconcile to the 24 incoming transfers. Two invoices identify buyers absent from the payer list. The explanation changes from seasonal sales to holding money for a trading partner. The analyst refers the matter to the authorised reporting decision-maker.\n\nA useful narrative tells the reader who, what, when, where, how and why the activity causes concern. It distinguishes what records show from what the customer said. Avoid labels such as criminal, laundering or terrorist unless the evidence supports the statement; explain the observed pattern and inconsistencies instead.\n\n### A practical structure\n\n1. Identify the relevant customer and accounts through the authorised reporting process.\n2. Set out the dated chronology and the amounts, currencies and counterparties involved.\n3. Compare the activity with the known business and historical profile.\n4. Describe the evidence sought, explanations received and discrepancies remaining.\n5. Explain the basis for suspicion or the reason the case is referred for a decision.\n6. State actions taken and the status of relevant transactions under applicable procedures.\n\nDo not paste an entire alert log into the narrative without interpretation. Keep supporting evidence indexed so the reviewer can find it. Protect confidential reporting information and use the firm's authorised case and reporting systems; these classroom exercises should not contain real personal data.\n\n### Practice \u2014 10 minutes\n\nUse six minutes to write a 150\u2013200 word internal escalation narrative. Use two minutes to underline facts and label interpretations. Use two minutes to check for unsupported allegations, missing dates, unclear currencies and contradictions. Do not send a real report from this exercise.\n\n### Model opening\n\nDuring the seven-day review period, the customer received 24 transfers totalling \u20ac96,000 from newly observed individual payers and transferred \u20ac88,000 to two overseas companies. Its established monthly receipts were approximately \u20ac35,000. The three invoices supplied do not reconcile to the incoming transactions, and the customer's explanations changed between seasonal sales and holding money for a trading partner. The discrepancy between payment parties and the stated trade remains unresolved.\n\nThe conclusion should request a reporting decision from the authorised reviewer and state the remaining facts needed. Whether to submit a SAR/STR, seek any consent or defence, restrict a transaction or notify another authority depends on applicable law and circumstances. Do not invent a standard global filing deadline.\n\n### Quality check\n\nCould a reviewer follow the money without asking you to translate abbreviations? Are amounts and periods consistent? Have you explained why an innocent hypothesis did not resolve the concern? Are confidential reporting details kept away from routine customer correspondence? A neutral, specific narrative is stronger than dramatic language.\n\n**Reference:** FATF Recommendations 20 and 21 cover reporting and confidentiality at the international-standard level. Local law determines the reporting process and tipping-off restrictions.",
+        "practiceMinutes": 10
+      },
+      {
+        "id": "ce0fab8d-c389-5a2d-b2f1-f8488a9ea000",
+        "title": "Workshop \u2014 Tune a rule without hiding missed risk",
+        "content": "### Measure both workload and detection\n\n**Fictional scenario.** A rapid-movement rule generated 200 alerts last month. Analysts escalated 12. A manager suggests doubling its threshold to reduce the queue. The proposed rule, when tested against that month, would generate 70 alerts and retain 8 of the 12 previously escalated cases.\n\nA lower queue is not automatically a better control. Ask which four escalated cases disappear and whether another control detects them. Escalation is not proof that every case was suspicious, so review their outcomes and evidence. Do not call the original 188 un-escalated alerts false positives without checking closure quality.\n\n### Design the validation\n\nDefine the rule's purpose, data dependencies, relevant customer segments and current threshold. Compare the existing and proposed outputs using the same historical data. Review samples of both alerts and non-alerts, and check whether changed customer behaviour or incomplete data would alter performance.\n\nMeasure alert volume, review time, escalation outcomes and potential missed cases. A metric such as escalation rate can be useful but does not show detection sensitivity on its own. There may be suspicious cases outside both versions of the rule. Keep a separate control for quality review and sample-based testing.\n\n### Practice \u2014 10 minutes\n\nSpend three minutes calculating the alert-volume reduction: 130 fewer out of 200, or 65%. Spend four minutes drafting a validation plan that addresses the four lost escalations, customer segmentation and a sample of non-alerted transactions. Spend three minutes writing a go/no-go recommendation and rollback trigger.\n\n### Model recommendation\n\nDo not implement solely on the 65% reduction. Investigate the lost cases, review historical outcomes and test proportionate segmentation rather than increasing every threshold uniformly. Obtain approval from the accountable control owner and independent review where required by policy. Keep the prior configuration, test dataset and decision rationale.\n\nIf a change is approved, monitor its initial outcomes and define when to roll it back: material misses, data failures or unexpected segment behaviour. Queue reduction and customer-risk coverage should both be reported. Changing the rule is a controlled operational decision, not a way to rewrite the historical case record.\n\n### Prepare for assessment\n\nYou should be able to reconstruct an alert, separate hypotheses from facts, write a neutral narrative and challenge a threshold change. Complete your own working notes before consulting the model answer.\n\n**Workload:** approximately 75 minutes for the whole course: 30 minutes of reading and reflection, 30 minutes of practice and 15 minutes for assessment. This is a self-paced workshop; figures are illustrative, not legal thresholds.\n\n**Reference:** FATF risk-based approach and Recommendations 20\u201321. Use applicable local reporting and confidentiality procedures.",
+        "practiceMinutes": 10
+      }
+    ],
+    "questions": [
+      {
+        "id": "d81830a2-a2ff-54c1-bdc2-cc539fe698ab",
+        "question": "What does a transaction-monitoring alert establish?",
+        "options": [
+          "Proof of laundering",
+          "A reason for contextual investigation",
+          "A mandatory global reporting deadline",
+          "A reason to close the account automatically"
+        ],
+        "correct_index": 1,
+        "explanation": "An alert identifies a pattern for investigation, not proof of crime."
+      },
+      {
+        "id": "ca4f45b2-abe3-5173-8e0f-5227572c9461",
+        "question": "\u20ac88,000 is sent onward from \u20ac96,000 received. What is the approximate ratio?",
+        "options": [
+          "8.3%",
+          "65%",
+          "91.7%",
+          "100%"
+        ],
+        "correct_index": 2,
+        "explanation": "88,000 / 96,000 is approximately 91.7%; context determines its significance."
+      },
+      {
+        "id": "87063ef1-55c1-5b9c-9557-932d16664e99",
+        "question": "Which narrative wording is most defensible?",
+        "options": [
+          "The customer is a criminal",
+          "The rule fired so laundering is proven",
+          "The bank must report every transfer",
+          "Invoices do not reconcile and the explanation changed; specified facts remain unresolved"
+        ],
+        "correct_index": 3,
+        "explanation": "Specific observed discrepancies are stronger than unsupported accusations."
+      },
+      {
+        "id": "85f4c4d7-6c58-58c0-aac5-a521311f9f8c",
+        "question": "A proposed rule retains 8 of 12 escalations. What should be done before approval?",
+        "options": [
+          "Review the four lost cases and whether other controls detect the risk",
+          "Approve because there are fewer alerts",
+          "Delete the previous cases",
+          "Assume all un-escalated alerts were false positives"
+        ],
+        "correct_index": 0,
+        "explanation": "Validation must examine potential losses, not just queue reduction."
+      },
+      {
+        "id": "d070063c-5f88-5242-9f1b-dc3b28928a46",
+        "question": "A rule changes from 200 to 70 alerts. What is the volume reduction?",
+        "options": [
+          "35%",
+          "65%",
+          "130%",
+          "12%"
+        ],
+        "correct_index": 1,
+        "explanation": "The reduction is (200\u221270)/200 = 65%."
+      },
+      {
+        "id": "73e86f31-2878-5be6-9bd5-0dd68a2aef7c",
+        "question": "Who should decide whether an internal escalation becomes a SAR/STR?",
+        "options": [
+          "The sales manager alone",
+          "Any customer-facing agent",
+          "The authorised decision-maker under applicable law and policy",
+          "The customer"
+        ],
+        "correct_index": 2,
+        "explanation": "Reporting decisions and communications must follow the firm's authorised legal and operational process."
+      }
+    ]
+  },
+  {
+    "slug": "international-sanctions-compliance",
+    "durationMinutes": 75,
+    "cpdHours": 1.25,
+    "eurCents": 2900,
+    "readingMinutes": 30,
+    "practiceMinutes": 30,
+    "assessmentMinutes": 15,
+    "lessons": [
+      {
+        "id": "e8c574cb-c138-5210-b3a2-800fe223dc9d",
+        "title": "Workshop \u2014 Resolve a name hit with evidence",
+        "content": "### A match score is not a legal conclusion\n\n**Fictional training scenario.** A \u20ac62,000 payment produces a name alert on a beneficiary called Karim Nassar. The list record uses a similar transliteration, a different birth year and two known aliases. The customer supplies an identity document with a matching birth year to the application, but the payment message has no date of birth. All names and figures here are invented.\n\nFirst preserve the alert, payment message and relevant list record/version. Follow the firm's review and transaction-handling procedure. Distinguish an operational review hold from a legally required asset freeze or blocking action; the relevant regime and facts determine the obligation. Do not release, return or reroute merely to remove the alert without resolving the applicable restriction.\n\n### Build an identity comparison\n\nCompare name variants, reliable identifiers, date and place of birth, nationality, address, aliases and any available identifying features. Record whether each item matches, conflicts or is unknown. A transliteration can explain a spelling difference; an unknown identifier cannot be treated as a mismatch.\n\nCheck the reliability of sources and whether the document concerns the actual beneficiary. A customer-supplied document alone may not resolve a high-risk identity question. Material conflicts can support a false-positive decision when assessed together, but name similarity by itself neither confirms nor excludes the match.\n\n### Practice \u2014 10 minutes\n\nSpend three minutes constructing the comparison matrix. Spend four minutes identifying the most useful missing information and its source. Spend three minutes writing a decision rationale: confirmed match, resolved false positive or unresolved pending escalation. State what evidence would justify changing the outcome.\n\n### Compare your answer\n\nThe available facts do not establish a confirmed match. They also do not justify a reflexive clearance. Resolve the identity using reliable corroboration, document material differences and escalate unresolved concerns to the accountable sanctions reviewer. The list record may be incomplete or contain uncertainty, so explain how that affects confidence.\n\n**Model note:** Name similarity and an alias require review. The application and supplied document show a conflicting birth year, but the payment lacks an independent beneficiary identifier. We preserved the list and message evidence and requested corroboration through the authorised channel. Until the identity assessment and applicable restriction are resolved, transaction handling follows the firm's sanctions procedure.\n\n### Record an auditable decision\n\nInclude the case reference, list/version, comparison facts, source dates, reviewer, decision and any review trigger. Do not record only 'low score' or 'different passport'. The rationale should allow another reviewer to reproduce the decision without guessing what you saw.\n\n**Reference:** OFAC guidance and applicable UN, EU, UK or other sanctions instruments. Always check the actual regime, current list and local obligations. This workshop is training guidance, not legal advice.",
+        "practiceMinutes": 10
+      },
+      {
+        "id": "7f90baae-722d-52c3-9dbd-e88e809921a2",
+        "title": "Workshop \u2014 Ownership exposure beyond a clean company name",
+        "content": "### Unlisted does not necessarily mean unblocked\n\n**Fictional scenario.** Meridian Parts Ltd has a clean name-screening result. Its direct shareholders are blocked Person X at 30%, blocked Person Y at 25% and unrelated investors at 45%. The proposed transaction involves a US person. For this exercise assume the ownership information is established and no applicable authorisation exists.\n\nOFAC's published guidance aggregates the ownership stakes of blocked persons. An entity owned 50% or more in aggregate by one or more blocked persons is itself considered blocked, even if not separately named on a list. Here 30% + 25% = 55%. The two smaller stakes cannot be assessed in isolation.\n\n### Apply the right rule to the right jurisdiction\n\nThis is a direct-ownership OFAC example, not a universal rule for every sanctions system. Different regimes also consider control, and their definitions, tests and consequences can differ. Do not apply an AML beneficial-ownership reporting threshold to a sanctions ownership assessment. An AML UBO threshold and a sanctions blocking rule answer different questions.\n\nFor multi-layer structures, document every relevant relationship and analyse indirect ownership using the applicable official guidance. Do not rely on multiplying percentages alone for all structures: the status of intermediate entities and regime-specific rules can matter. Seek qualified review where the structure or control rights are ambiguous.\n\n### Practice \u2014 10 minutes\n\nUse three minutes to calculate the blocked ownership in the scenario and identify the legal assumption behind your answer. Use four minutes to draw the structure and list evidence needed to establish the shareholders and stakes. Use three minutes to write a recommendation for the authorised reviewer, including transaction status and whether authorisation needs investigation.\n\n### Model recommendation\n\nThe established direct blocked ownership is 55%. Under the OFAC 50 Percent Rule, the company is considered blocked despite not being separately listed. The authorised sanctions reviewer should assess the applicable prohibition, required blocking/reporting steps and any possible authorisation. Do not conclude that ordinary commercial documents permit the transaction, and do not send it through another bank to avoid the restriction.\n\n### Counterfactual\n\nIf the stakes were 20% and 25%, the 45% aggregate would not automatically block the company solely under OFAC's ownership rule. That would not prove the transaction lawful: a blocked person's involvement, another prohibition or another regime could still matter. Record the difference between 'this particular test is not met' and 'all relevant restrictions are cleared'.\n\n**Sources:** [OFAC FAQ 399](https://ofac.treasury.gov/faqs/399) and [OFAC revised ownership guidance](https://ofac.treasury.gov/system/files/126/licensing_guidance.pdf). Check current guidance and applicable sanctions instruments before a real decision.",
+        "practiceMinutes": 10
+      },
+      {
+        "id": "e722d247-d9f7-53c7-9b0d-3bbf4a7971fb",
+        "title": "Workshop \u2014 Challenge evasion and govern exceptions",
+        "content": "### Look beyond the name\n\n**Fictional scenario.** An established exporter asks to send machinery through a new intermediary. The invoice omits the final end user; the shipping route changed twice, and the customer asks to remove a country name from the payment reference to avoid delays. No party is confirmed designated from the information supplied.\n\nThese are potential evasion indicators, not proof of an offence. Clarify the goods, end user, route, counterparties and actual contractual roles. A clean party-name screen does not determine whether goods restrictions, end-use rules or other sanctions prohibitions apply. Use the relevant specialist export-control process where needed rather than pretending that name screening covers every obligation.\n\n### Make the exception process accountable\n\nAn exception should have a specific purpose, evidence, decision-maker, scope and expiry/review trigger. Distinguish a documented false-positive disposition from a licence or other legal authorisation. A whitelist entry cannot turn a prohibited transaction into a lawful one.\n\nIf an authorisation is claimed, verify that it is genuine, current and covers the parties, goods, amounts, dates and conditions relevant to the transaction. Do not rely only on the customer's summary. Record which authority issued it and what monitoring or reporting conditions apply. Where no authorisation is relevant, document why the transaction is permitted under the applicable rules instead.\n\n### Practice \u2014 10 minutes\n\nSpend three minutes listing four concerns and the evidence needed to resolve them. Spend four minutes designing a controlled exception record with reviewer, scope and review trigger. Spend three minutes drafting a short response for internal operations explaining the current status without making unsupported allegations or disclosing confidential reporting deliberations.\n\n### Model decision\n\nEscalate the changed route, omitted end user and request to remove reference information. Obtain end-user and shipping documentation, assess the applicable regimes and involve the sanctions/export-control specialists. Do not alter the message to hide relevant information. A legitimate corrected description should reflect the real transaction and remain traceable.\n\n**Model exception record:** Case and transaction reference; reason for exception; evidence assessed; applicable rules; approving reviewer; precise parties and transaction scope; effective period; conditions; and a trigger to revisit the decision after a list, ownership, route or authorisation change. Keep previous decisions in the audit trail.\n\n### Prepare for assessment\n\nYou should now distinguish identity matching from legal applicability, aggregate direct blocked ownership under OFAC's stated rule and recognise the limitations of screening and whitelisting. Review your working notes before taking the quiz.\n\n**Workload:** approximately 75 minutes for the whole course: 30 minutes of reading and reflection, 30 minutes of practice and 15 minutes for assessment. This is self-study, not a live event. Check current official sources and obtain qualified advice for real cases.",
+        "practiceMinutes": 10
+      }
+    ],
+    "questions": [
+      {
+        "id": "61b7168d-79ff-5034-ba78-ef6077b77130",
+        "question": "A similar name with incomplete identifiers should be treated as what?",
+        "options": [
+          "Automatic proof of designation",
+          "Automatic clearance",
+          "An identity-resolution review using reliable evidence",
+          "A reason to reroute the payment"
+        ],
+        "correct_index": 2,
+        "explanation": "Name similarity requires evidence-based identity review, not automatic clearance or confirmation."
+      },
+      {
+        "id": "7e01d8cc-e780-5f6b-8841-5332135a4e25",
+        "question": "Blocked Person X owns 30% and blocked Person Y owns 25% directly. Under OFAC's 50 Percent Rule, what is the aggregate?",
+        "options": [
+          "30%; use only the largest stake",
+          "55%; the company is considered blocked",
+          "25%; use only the smallest stake",
+          "0%; it is not separately listed"
+        ],
+        "correct_index": 1,
+        "explanation": "OFAC aggregates blocked persons' ownership; 55% meets its 50% threshold."
+      },
+      {
+        "id": "215d0250-0da8-54da-a9b7-7a7f1b1ff113",
+        "question": "Does the OFAC direct-ownership example establish a universal rule for all regimes?",
+        "options": [
+          "Yes, all regimes use identical rules",
+          "Yes, AML thresholds are identical too",
+          "Only when the company has a clean name",
+          "No; applicable ownership/control rules must be checked by regime"
+        ],
+        "correct_index": 3,
+        "explanation": "Different regimes may use different ownership and control tests."
+      },
+      {
+        "id": "d0d54df3-c50d-57d0-a310-0e0a41d0d557",
+        "question": "What does a clean party-name screen establish about restricted goods?",
+        "options": [
+          "Nothing conclusive; goods and end-use restrictions require separate assessment",
+          "All goods are permitted",
+          "No export-control review is needed",
+          "A licence is automatically granted"
+        ],
+        "correct_index": 0,
+        "explanation": "Party screening does not replace assessment of goods, end users or other restrictions."
+      },
+      {
+        "id": "db685795-4955-5de2-97f7-d04f7546dfd1",
+        "question": "Can an internal whitelist make a prohibited transaction lawful?",
+        "options": [
+          "Yes if a manager approves",
+          "Yes if the customer has traded before",
+          "No; a disposition is not legal authorisation",
+          "Yes if the payment amount is small"
+        ],
+        "correct_index": 2,
+        "explanation": "An internal exception cannot override a legal prohibition."
+      },
+      {
+        "id": "a7021ae8-a0c1-5449-8d3b-0a0e22320de3",
+        "question": "A customer asks to remove a country reference to avoid screening delays. What is appropriate?",
+        "options": [
+          "Remove it without retaining the original",
+          "Escalate the concern and preserve accurate, traceable transaction information",
+          "Use another bank immediately",
+          "Assume every such request proves a crime"
+        ],
+        "correct_index": 1,
+        "explanation": "Investigate potential evasion and preserve the true transaction details without unsupported allegations."
+      }
+    ]
+  }
+]
