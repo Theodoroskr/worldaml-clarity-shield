@@ -36,6 +36,17 @@ export function isTestOrBlockedEmail(email: unknown): boolean {
   return BLOCKED_DOMAIN_SUFFIXES.some((suffix) => domain.endsWith(suffix));
 }
 
+/** Only the owner-reported full test identities; never guess from a real name. */
+export function isKnownSpamIdentity(firstName: unknown, lastName: unknown, company: unknown): boolean {
+  const normalise = (value: unknown) => typeof value === "string"
+    ? value.trim().replace(/\s+/g, " ").toLowerCase() : "";
+  const first = normalise(firstName);
+  const last = normalise(lastName);
+  const organisation = normalise(company);
+  return (first === "aylnlfdx" && last === "aylnlfdx" && organisation === "testing") ||
+    (first === "e" && last === "e" && organisation === "e");
+}
+
 function toBase64Url(bytes: Uint8Array): string {
   let bin = "";
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);

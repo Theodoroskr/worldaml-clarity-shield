@@ -1,15 +1,10 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.110.2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.110.2/cors";
 import { Resend } from "npm:resend";
 import { normaliseCode, recordReferral, resolvePartnerByCode } from "../_shared/referral.ts";
 import { buildIcgLeadPayload, checkIcgKey, forwardLeadToIcg } from "../_shared/icgLeadForward.ts";
-import { createMathChallenge, isTestOrBlockedEmail, verifyMathChallenge } from "../_shared/botProtection.ts";
-
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { createMathChallenge, isKnownSpamIdentity, isTestOrBlockedEmail, verifyMathChallenge } from "../_shared/botProtection.ts";
+import { consumeRateLimit } from "./rateLimit.ts";
 
 const FREE_EMAIL_DOMAINS = new Set<string>([
   "gmail.com",
@@ -152,26 +147,11 @@ const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_SECONDS = 60 * 60; // 1 hour
 const CHALLENGE_LIMIT_MAX = 30;
 
-async function consumeRateLimit(
-  supabase: any,
-  key: string,
-  max: number,
-  windowSeconds: number,
-): Promise<{ allowed: boolean; remaining: number }> {
-  const { data, error } = await supabase.rpc("consume_form_rate_limit", {
-    p_key: key,
-    p_max: max,
-    p_window_seconds: windowSeconds,
+function protectionUnavailable(): Response {
+  return new Response(JSON.stringify({ error: "Security check is temporarily unavailable. Please try again shortly." }), {
+    status: 503,
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "60" },
   });
-  if (error) {
-    console.error("Rate limit RPC error:", error.message);
-    return { allowed: true, remaining: max };
-  }
-  const row = Array.isArray(data) ? data[0] : data;
-  return {
-    allowed: Boolean(row?.allowed ?? true),
-    remaining: Number(row?.remaining ?? 0),
-  };
 }
 
 Deno.serve(async (req) => {
@@ -193,6 +173,7 @@ Deno.serve(async (req) => {
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.get("action") === "challenge") {
     const rl = await consumeRateLimit(supabase, `challenge:${ip}`, CHALLENGE_LIMIT_MAX, RATE_LIMIT_WINDOW_SECONDS);
+    if (!rl.available) return protectionUnavailable();
     if (!rl.allowed) {
       return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), {
         status: 429,
@@ -234,11 +215,16 @@ Deno.serve(async (req) => {
     const isDryRunRequest = req.headers.get("x-dry-run") === "true";
     const dryRun = body?.dry_run === true;
 
+    if (isKnownSpamIdentity(first_name, last_name, company) || isTestOrBlockedEmail(email)) {
+      return new Response(JSON.stringify({ error: "Test or spam submissions are not accepted. Please enter genuine enquiry details." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Bot trap: the hidden "website" field stays empty for real visitors.
-    // Test/scanner domains (example.com, .tst, etc.) are also silently dropped.
     if (
-      (typeof body?.website === "string" ? body.website.trim() : body?.website) ||
-      (!dryRun && isTestOrBlockedEmail(email))
+      (typeof body?.website === "string" ? body.website.trim() : body?.website)
     ) {
       console.warn("Bot or test-domain submission silently dropped");
       return new Response(JSON.stringify({ success: true, message: "Form submitted successfully" }), {
@@ -248,9 +234,10 @@ Deno.serve(async (req) => {
     }
 
     // Persistent database-backed rate limit per IP (exempt only for dry-run checks)
-    const { allowed, remaining } = dryRun && isDryRunRequest
-      ? { allowed: true, remaining: RATE_LIMIT_MAX }
+    const { available, allowed, remaining } = dryRun && isDryRunRequest
+      ? { available: true, allowed: true, remaining: RATE_LIMIT_MAX }
       : await consumeRateLimit(supabase, `ip:${ip}`, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_SECONDS);
+    if (!available) return protectionUnavailable();
     if (!allowed) {
       return new Response(
         JSON.stringify({ error: "Too many requests. Please try again later." }),
@@ -270,7 +257,7 @@ Deno.serve(async (req) => {
     // Server-verified math challenge + minimum fill-time + single-use nonce
     if (!(dryRun && isDryRunRequest)) {
       const check = await verifyMathChallenge(challenge_token, challenge_answer, supabaseServiceKey);
-      if (!check.ok) {
+      if (check.ok === false) {
         const messages: Record<typeof check.reason, string> = {
           missing: "Please complete the security check before submitting.",
           malformed: "Invalid security check. Please refresh the question and try again.",
@@ -284,6 +271,7 @@ Deno.serve(async (req) => {
         });
       }
       const nonceCheck = await consumeRateLimit(supabase, `nonce:${check.nonce}`, 1, 1800);
+      if (!nonceCheck.available) return protectionUnavailable();
       if (!nonceCheck.allowed) {
         return new Response(
           JSON.stringify({ error: "Security check already used. Please refresh the question and try again." }),

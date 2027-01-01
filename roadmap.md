@@ -1,5 +1,11 @@
 # Roadmap
 
+## Spam enquiry cleanup
+- [x] Delete the 299 confirmed orphaned spam alerts, leaving genuine leads and other notifications alone
+- [x] Reject the reported spam identities and prevent test-mode filtering bypasses
+- [x] Fail safely when form rate-limit checks are unavailable
+- [x] Verify 30 focused tests, live rejections, admin notification refresh, and public-form retry; protections deployed
+
 ## Academy workshop upgrade
 - [x] Expand three €29 courses to 75-minute practical workshops and extend their quizzes
 - [x] Consolidate Beneficial Ownership while preserving historical awards and learner records

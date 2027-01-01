@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   createMathChallenge,
   isTestOrBlockedEmail,
+  isKnownSpamIdentity,
   MIN_FILL_MS,
   CHALLENGE_TTL_MS,
   verifyMathChallenge,
@@ -18,6 +19,25 @@ function solveQuestion(q: string): string {
 }
 
 describe("Public form bot protection", () => {
+  it.each([
+    ["aYlNlfdX", "aYlNlfdX", "Testing"],
+    ["  AYLNLFDX ", " aylnlfdx  ", " TESTING "],
+    ["e", "e", "e"],
+    [" E ", "E", " e "],
+  ])("blocks the reported full test identity %s %s at %s", (first, last, company) => {
+    expect(isKnownSpamIdentity(first, last, company)).toBe(true);
+  });
+
+  it.each([
+    ["Maria", "Maria", "Testing Solutions"],
+    ["E", "Li", "E"],
+    ["aYlNlfdX", "aYlNlfdX", "Real Company"],
+    ["John", "Smith", "Testing"],
+    [null, null, null],
+  ])("does not reject unrelated identity %s %s at %s", (first, last, company) => {
+    expect(isKnownSpamIdentity(first, last, company)).toBe(false);
+  });
+
   it("flags scanner and RFC 2606 test email domains while allowing real company domains", () => {
     expect(isTestOrBlockedEmail("testing@example.com")).toBe(true);
     expect(isTestOrBlockedEmail("sample@email.tst")).toBe(true);
