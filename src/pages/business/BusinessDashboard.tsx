@@ -1,3 +1,4 @@
+import { useSuiteModules } from "@/hooks/useSuiteModules";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import {
@@ -24,6 +25,7 @@ export default function BusinessDashboard() {
   const { account, activeEntitlements, ownedKeys, hasProducts, members, track } = useBusinessWorkspace();
   const { academyAccess, suiteAccess } = usePortalAccess();
   const { hasAccess: hasScreeningAccess } = useScreeningAccess();
+  const { canOpen: canOpenSuite } = useSuiteModules();
 
   useEffect(() => { track("dashboard_viewed"); }, [track]);
 
@@ -116,11 +118,11 @@ export default function BusinessDashboard() {
               </span>
               <div>
                 <p className="font-semibold text-foreground">WorldAML Suite</p>
-                <p className="text-sm text-muted-foreground">Open your compliance console — screening, cases and alerts.</p>
+                <p className="text-sm text-muted-foreground">Open your compliance console.</p>
                 <div className="flex flex-wrap gap-3 mt-1.5 text-xs">
-                  <Link to="/suite/screening" className="text-teal hover:underline">Screening</Link>
-                  <Link to="/suite/cases" className="text-teal hover:underline">Cases</Link>
-                  <Link to="/suite/alerts" className="text-teal hover:underline">Alerts</Link>
+                  {canOpenSuite("/suite/screening") && <Link to="/suite/screening" className="text-teal hover:underline">Screening</Link>}
+                  {canOpenSuite("/suite/cases") && <Link to="/suite/cases" className="text-teal hover:underline">Cases</Link>}
+                  {canOpenSuite("/suite/alerts") && <Link to="/suite/alerts" className="text-teal hover:underline">Alerts</Link>}
                 </div>
               </div>
             </div>

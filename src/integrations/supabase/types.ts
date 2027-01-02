@@ -10539,6 +10539,7 @@ export type Database = {
         }
         Returns: string
       }
+      suite_kyc_gate: { Args: { _org: string }; Returns: boolean }
       suite_provision_baseline_rules: {
         Args: { _org: string }
         Returns: number

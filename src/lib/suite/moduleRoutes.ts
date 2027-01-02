@@ -15,7 +15,6 @@ const MAP: Record<string, RouteRequirement> = {
   "/suite/audit": "core",
 
   "/suite/screening": SCREENING,
-  "/suite/monitoring": SCREENING,
 
   "/suite/case-queue": SHARED,
   "/suite/cases": SHARED,
@@ -34,6 +33,7 @@ const MAP: Record<string, RouteRequirement> = {
   "/suite/edd": KYC,
   "/suite/aml-ar": KYC,
   "/suite/transactions": KYC,
+  "/suite/monitoring": KYC, // transaction alert rules
   "/suite/alerts": KYC,
   "/suite/regulatory": KYC,
   "/suite/regulator-submissions": KYC,
@@ -46,7 +46,9 @@ export function requirementFor(pathname: string): RouteRequirement {
   const path = pathname.replace(/\/+$/, "") || "/suite";
   let best: string | null = null;
   for (const key of Object.keys(MAP)) {
-    if ((path === key || path.startsWith(key + "/")) && (!best || key.length > best.length)) best = key;
+    // The dashboard rule ("/suite") matches only the dashboard, never the pages under it.
+    const hit = path === key || (key !== "/suite" && path.startsWith(key + "/"));
+    if (hit && (!best || key.length > best.length)) best = key;
   }
   return best ? MAP[best] : KYC;
 }

@@ -95,3 +95,9 @@
 ## Module-based Suite dashboard (2 Jan 2027)
 - [x] Filter every dashboard section and read by usable modules
 - [x] Seven focused tests and browser checks passed for Screening-only, KYC-only, both, neither and mobile, with simulated module/data responses; no live client module settings changed
+
+## Suite module access review (2 Jan 2027)
+- [x] KYC / KYB records gated in the database by the member's usable module; shared records left open to Screening members
+- [x] Transaction alert rules moved to KYC / KYB; unlisted Suite pages default to KYC / KYB; cross-module shortcuts hidden
+- [x] Live rolled-back access test, 4 route tests and browser checks (simulated member access) passed
+- [ ] Not changed: team roles (viewer, analyst) still see the same pages inside a permitted module; the Audit Trail lists events from every module

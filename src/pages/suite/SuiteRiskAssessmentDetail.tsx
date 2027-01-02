@@ -268,7 +268,7 @@ export default function SuiteRiskAssessmentDetail() {
                   ))}
                 </ul>
               )}
-              {!decided && customer && (
+              {!decided && customer && modules.canOpen("/suite/ubo") && (
                 <Button asChild size="sm" variant="outline"><Link to={`/suite/ubo/${customer.id}`}>Manage ownership</Link></Button>
               )}
             </Card>
@@ -293,7 +293,7 @@ export default function SuiteRiskAssessmentDetail() {
                       : <AlertTriangle className="w-4 h-4 text-orange-600 mt-0.5 shrink-0" />}
                     <span className="text-foreground">
                       Source of Funds evidence {sofVerified ? "verified" : "required"} ({a.sof_reasons.join(", ")}).{" "}
-                      {!sofVerified && !decided && <Link to="/suite/source-of-funds" className="text-primary hover:underline">Open Source of Funds</Link>}
+                      {!sofVerified && !decided && modules.canOpen("/suite/source-of-funds") && <Link to="/suite/source-of-funds" className="text-primary hover:underline">Open Source of Funds</Link>}
                     </span>
                   </li>
                 )}

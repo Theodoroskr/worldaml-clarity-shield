@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { useSuiteModules } from "@/hooks/useSuiteModules";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrganisation } from "@/hooks/useOrganisation";
 import { toast } from "sonner";
@@ -89,6 +90,7 @@ function slaState(c: CaseRow): { label: string; tone: string } {
 
 export default function SuiteCaseQueue() {
   const { orgId, userId, isLoading: orgLoading } = useOrganisation();
+  const { canOpen } = useSuiteModules();
   const [cases, setCases] = useState<CaseRow[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [customersById, setCustomersById] = useState<Record<string, Customer>>({});
@@ -712,8 +714,9 @@ export default function SuiteCaseQueue() {
                             <Badge variant="outline">Risk: {customersById[selected.customer_id].risk_level || "—"}</Badge>
                             <Badge variant="outline">KYC: {customersById[selected.customer_id].kyc_status || "—"}</Badge>
                           </div>
-                          <a className="text-xs text-primary underline mt-3 inline-block"
-                            href={`/suite/customers?id=${selected.customer_id}`}>Open customer →</a>
+                          {canOpen("/suite/onboarding") && (
+                            <Link className="text-xs text-primary underline mt-3 inline-block" to="/suite/onboarding">Open Customers →</Link>
+                          )}
                         </>
                       ) : (
                         <div className="text-muted-foreground">No customer linked.</div>
