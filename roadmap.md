@@ -84,6 +84,7 @@
 - [ ] A real paid pack purchase end to end (needs a real card payment by a paying client)
 
 ## Customer Risk Assessments (2 Jan 2027)
+- [x] Protect approved ratings from older recalculation; live rolled-back regression covers profile/Mastercard flags, preserved score details and unapproved scoring; 24 focused tests pass; recalculation card feedback checked in browser with simulated response
 - [x] Assess individuals and companies: questionnaire, live screening result, country risk, owners' screening roll-up, score and recommended rating
 - [x] Submit, review (approve / override with reason / reject / send back), locked decision record, customer rating and next review date set on approval
 - [x] Automatic "needs reassessment" flag after monitoring changes or new/confirmed matches

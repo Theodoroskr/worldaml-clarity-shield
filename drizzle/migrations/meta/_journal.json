@@ -267,6 +267,13 @@
       "when": 1798893552767,
       "tag": "0037_cra_guard_allow_link_removal",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798894767706,
+      "tag": "0038_preserve_approved_customer_risk_rating",
+      "breakpoints": true
     }
   ]
 }

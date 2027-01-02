@@ -82,11 +82,14 @@ export function CustomerRiskScore({ customerId, riskLevel, riskScore, riskFactor
 
   const rescore = async () => {
     setRescoring(true);
-    const { error } = await supabase.rpc("calculate_customer_risk_score", {
+    const { data, error } = await supabase.rpc("calculate_customer_risk_score", {
       p_customer_id: customerId,
     });
     if (error) {
       toast.error("Re-score failed: " + error.message);
+    } else if (data && typeof data === "object" && !Array.isArray(data) && data.approved_assessment_preserved === true) {
+      toast.info("Approved assessment rating kept. Create a new risk assessment to change it.");
+      onRefresh?.();
     } else {
       toast.success("Risk score updated");
       onRefresh?.();
