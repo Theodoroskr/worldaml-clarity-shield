@@ -1,5 +1,12 @@
 # Roadmap
 
+## Screening write lockdown
+- [x] Make matches, sources, match details and policy versions server-written only
+- [x] Restrict monitoring alerts to active Screening access and immutable, database-stamped review acknowledgements
+- [x] Restrict policy changes to organisation admins and record version history automatically
+- [x] Retained live regression checks pass; ordinary-member restrictions and loss-of-access checks pass; all temporary rows rolled back
+- [~] Signed-in browser reached the existing “No Suite access” gate for the owner; in-console alert review cannot be exercised with this account (no real monitoring alerts exist)
+
 ## Certificate pricing
 - [x] Add secure €4.99 free-course PDF checkout, preserving all 1,803 existing awards and included certificates
 - [x] Verify 55 focused tests, active Stripe prices, real PDF downloads for old/new token formats and simulated paid/unpaid/mobile controls; no real payment was charged
