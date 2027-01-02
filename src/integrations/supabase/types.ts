@@ -10213,6 +10213,7 @@ export type Database = {
         Args: { _org: string; _value: string }
         Returns: string[]
       }
+      suite_has_compliance_role: { Args: { _org: string }; Returns: boolean }
       suite_invite_member: {
         Args: {
           _email: string

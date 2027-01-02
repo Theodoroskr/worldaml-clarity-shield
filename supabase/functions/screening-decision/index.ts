@@ -1,6 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getProvider } from "../_shared/screening/index.ts";
+import { canDecideOnMatch } from "./seniorReview.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -303,7 +304,6 @@ Deno.serve(async (req) => {
     .eq("organization_id", visible.organisation_id)
     .eq("user_id", user.id)
     .maybeSingle();
-  const isSenior = ["mlro", "compliance_officer", "admin"].includes(String(membership?.role ?? ""));
 
   let escalationAssignee: string | null = null;
 
@@ -330,10 +330,10 @@ Deno.serve(async (req) => {
       : (sorted[0]?.user_id ?? null);
   }
 
-  // With the add-on active, only senior reviewers may close an escalated match.
-  if (
-    fourEyes && visible.status === "escalated" && decision !== "escalate" && !isSenior
-  ) {
+  // Only senior reviewers may close an escalated match. This holds even when
+  // the add-on is no longer active, so a lapsed module never lets a junior
+  // member clear a match that was escalated for senior sign-off.
+  if (!canDecideOnMatch(String(visible.status), decision, membership?.role)) {
     return json({
       error: "Only an MLRO, compliance officer or organisation admin can resolve an escalated match.",
       code: "senior_review_required",
