@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   LayoutDashboard, Users, Shield, CreditCard, AlertTriangle,
@@ -138,6 +138,9 @@ export default function SuiteAppSidebar() {
         <div className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center mt-1">
           <Shield className="w-3.5 h-3.5 text-accent-foreground" />
         </div>
+        <Link to="/business/billing" aria-label="Billing & Account" title="Billing & Account" className="mt-auto w-8 h-8 flex items-center justify-center rounded-md hover:bg-sidebar-accent text-sidebar-foreground/60">
+          <Wallet className="w-4 h-4" />
+        </Link>
       </aside>
     );
   }
@@ -232,6 +235,10 @@ export default function SuiteAppSidebar() {
 
       {/* Footer */}
       <div className="px-3 py-3 border-t border-sidebar-border space-y-1.5">
+        <Link to="/business/billing" className="flex items-center gap-2 w-full text-left px-2.5 py-2 rounded-lg text-sm font-medium transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground">
+          <Wallet className="w-4 h-4 shrink-0 opacity-70" />
+          <span>Billing & Account</span>
+        </Link>
         <button
           onClick={() => navigate("/dashboard")}
           className="flex items-center gap-2 w-full text-left px-2.5 py-2 rounded-lg text-sm font-medium transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"

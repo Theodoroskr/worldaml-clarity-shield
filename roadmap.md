@@ -1,5 +1,10 @@
 # Roadmap
 
+## Business sign-in destination
+- [x] Route active Suite clients to Suite after sign-in, preserving safe specific-page destinations
+- [x] Keep businesses without Suite access on the Business dashboard and add Billing & Account in Suite
+- [x] Verify 17 sign-in/session tests and browser navigation for simulated active Suite, Business-only and specific-page sessions; Billing & Account works expanded and collapsed
+
 ## Screening write lockdown
 - [x] Make matches, sources, match details and policy versions server-written only
 - [x] Restrict monitoring alerts to active Screening access and immutable, database-stamped review acknowledgements

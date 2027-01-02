@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import SEO from "@/components/SEO";
@@ -10,28 +10,38 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Building2 } from "lucide-react";
+import { usePortalAccess } from "@/hooks/usePortalAccess";
+import { businessSignInDestination } from "@/lib/businessSignInDestination";
 
 export default function BusinessLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { signIn } = useAuth();
+  const portal = usePortalAccess();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
 
-  const next = searchParams.get("next") || "/business/dashboard";
+  const next = searchParams.get("next") || searchParams.get("redirect");
+
+  // Wait for the new session's entitlements, rather than routing with signed-out
+  // or stale access immediately after signIn resolves.
+  useEffect(() => {
+    if (portal.signedIn && !portal.isLoading) {
+      navigate(businessSignInDestination(next, portal.suiteAccess), { replace: true });
+    }
+  }, [portal.signedIn, portal.isLoading, portal.suiteAccess, next, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     const { error } = await signIn(email, password);
-    setIsLoading(false);
     if (error) {
+      setIsLoading(false);
       toast({ title: "Sign-in failed", description: error.message, variant: "destructive" });
       return;
     }
-    navigate(next);
   };
 
   return (
@@ -46,7 +56,7 @@ export default function BusinessLogin() {
             </div>
             <CardTitle className="text-2xl text-center">Business sign in</CardTitle>
             <CardDescription className="text-center">
-              Manage your WorldAML product subscriptions, invoices and quotes.
+              Open your WorldAML workspace, or manage your products, invoices and quotes.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -59,9 +69,9 @@ export default function BusinessLogin() {
                 <Label htmlFor="password">Password</Label>
                 <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
               </div>
-              <Button type="submit" className="w-full" variant="accent" disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Sign in
+              <Button type="submit" className="w-full" variant="accent" disabled={isLoading || portal.signedIn}>
+                {(isLoading || portal.signedIn) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {portal.signedIn ? "Opening your workspace…" : "Sign in"}
               </Button>
               <div className="text-center text-sm text-muted-foreground space-y-1">
                 <p>No business account? <Link to="/business/signup" className="text-teal hover:underline">Create one</Link></p>
