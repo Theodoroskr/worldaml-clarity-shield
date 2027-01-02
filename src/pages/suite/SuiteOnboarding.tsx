@@ -779,6 +779,9 @@ function CustomerDetailPanel({ customer, onClose, onUpdated }: {
             >
               Screen Customer
             </Button>
+            <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => navigate(`/suite/risk-assessments/new?customer=${customer.id}`)}>
+              Assess Risk
+            </Button>
             <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => {
               window.location.href = "/suite/cases";
             }}>Open Case</Button>

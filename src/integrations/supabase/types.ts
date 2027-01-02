@@ -2018,6 +2018,183 @@ export type Database = {
           },
         ]
       }
+      cra_assessments: {
+        Row: {
+          blockers: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          customer_name: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          factors: NonNullable<Json>
+          final_rating: string | null
+          id: string
+          inputs: NonNullable<Json>
+          needs_reassessment: boolean
+          next_review_date: string | null
+          organisation_id: string
+          override_reason: string | null
+          policy_id: string | null
+          policy_version: number
+          reassessment_reason: string | null
+          recommended_rating: string | null
+          reference: string
+          score: number
+          screening_case_id: string | null
+          screening_checked_at: string | null
+          screening_state: string
+          snapshot: Json | null
+          sof_reasons: NonNullable<Json>
+          sof_required: boolean
+          status: string
+          subject_type: string
+          submitted_at: string | null
+          submitted_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blockers?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          customer_name: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          factors?: NonNullable<Json>
+          final_rating?: string | null
+          id?: string
+          inputs?: NonNullable<Json>
+          needs_reassessment?: boolean
+          next_review_date?: string | null
+          organisation_id: string
+          override_reason?: string | null
+          policy_id?: string | null
+          policy_version?: number
+          reassessment_reason?: string | null
+          recommended_rating?: string | null
+          reference?: string
+          score?: number
+          screening_case_id?: string | null
+          screening_checked_at?: string | null
+          screening_state?: string
+          snapshot?: Json | null
+          sof_reasons?: NonNullable<Json>
+          sof_required?: boolean
+          status?: string
+          subject_type: string
+          submitted_at?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          blockers?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          customer_name?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          factors?: NonNullable<Json>
+          final_rating?: string | null
+          id?: string
+          inputs?: NonNullable<Json>
+          needs_reassessment?: boolean
+          next_review_date?: string | null
+          organisation_id?: string
+          override_reason?: string | null
+          policy_id?: string | null
+          policy_version?: number
+          reassessment_reason?: string | null
+          recommended_rating?: string | null
+          reference?: string
+          score?: number
+          screening_case_id?: string | null
+          screening_checked_at?: string | null
+          screening_state?: string
+          snapshot?: Json | null
+          sof_reasons?: NonNullable<Json>
+          sof_required?: boolean
+          status?: string
+          subject_type?: string
+          submitted_at?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cra_assessments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "suite_customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cra_assessments_organisation_id_fkey"
+            columns: ["organisation_id"]
+            isOneToOne: false
+            referencedRelation: "suite_organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cra_assessments_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "cra_policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cra_assessments_screening_case_id_fkey"
+            columns: ["screening_case_id"]
+            isOneToOne: false
+            referencedRelation: "screening_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cra_policies: {
+        Row: {
+          config: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          organisation_id: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          config: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          organisation_id?: string | null
+          version?: number
+        }
+        Update: {
+          config?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          organisation_id?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cra_policies_organisation_id_fkey"
+            columns: ["organisation_id"]
+            isOneToOne: false
+            referencedRelation: "suite_organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       deal_registrations: {
         Row: {
           actual_arr_eur: number | null
@@ -6152,7 +6329,15 @@ export type Database = {
           updated_at?: string
           year_of_birth?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "screening_subjects_suite_customer_id_fkey"
+            columns: ["suite_customer_id"]
+            isOneToOne: false
+            referencedRelation: "suite_customers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       screening_subscriptions: {
         Row: {
@@ -9969,6 +10154,11 @@ export type Database = {
           remaining: number
         }[]
       }
+      cra_flag_reassessment: {
+        Args: { _reason: string; _subject: string }
+        Returns: undefined
+      }
+      cra_org_entitled: { Args: { _org: string }; Returns: boolean }
       current_partner_cert_level: {
         Args: Record<PropertyKey, never>
         Returns: string

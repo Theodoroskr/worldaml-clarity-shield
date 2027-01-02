@@ -246,6 +246,27 @@
       "when": 1798891420688,
       "tag": "0034_screening_limits_and_extra_packs",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1798893094542,
+      "tag": "0035_customer_risk_assessments",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798893340671,
+      "tag": "0036_cra_policies_org_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1798893552767,
+      "tag": "0037_cra_guard_allow_link_removal",
+      "breakpoints": true
     }
   ]
 }

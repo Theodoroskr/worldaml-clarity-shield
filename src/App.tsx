@@ -256,6 +256,9 @@ const SuitePeriodicReviews = lazyWithRetry(() => import("./pages/suite/SuitePeri
 const SuiteCustomerDocuments = lazyWithRetry(() => import("./pages/suite/SuiteCustomerDocuments"));
 const SuiteEDD = lazyWithRetry(() => import("./pages/suite/SuiteEDD"));
 const SuiteSetup = lazyWithRetry(() => import("./pages/suite/SuiteSetup"));
+const SuiteRiskAssessments = lazyWithRetry(() => import("./pages/suite/SuiteRiskAssessments"));
+const SuiteRiskAssessmentNew = lazyWithRetry(() => import("./pages/suite/SuiteRiskAssessmentNew"));
+const SuiteRiskAssessmentDetail = lazyWithRetry(() => import("./pages/suite/SuiteRiskAssessmentDetail"));
 
 const CustomerPortalGuard = lazyWithRetry(() => import("./components/portal/CustomerPortalGuard"));
 const CustomerPortalLayout = lazyWithRetry(() => import("./pages/portal/CustomerPortalLayout"));
@@ -643,6 +646,9 @@ const App = () => (
                   <Route path="alerts" element={<SuiteAlerts />} />
                   <Route path="alerts/rules" element={<SuiteAlertRules />} />
                   <Route path="risk" element={<SuiteRisk />} />
+                  <Route path="risk-assessments" element={<SuiteRiskAssessments />} />
+                  <Route path="risk-assessments/new" element={<SuiteRiskAssessmentNew />} />
+                  <Route path="risk-assessments/:id" element={<SuiteRiskAssessmentDetail />} />
                   <Route path="ubo" element={<SuiteUBO />} />
                   <Route path="ubo/:customerId" element={<SuiteUBO />} />
                   <Route path="periodic-reviews" element={<SuitePeriodicReviews />} />

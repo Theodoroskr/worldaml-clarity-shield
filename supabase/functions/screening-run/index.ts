@@ -224,6 +224,18 @@ Deno.serve(async (req) => {
     .filter((c) => !categories.includes(c));
 
   // ── persist subject + search shell ──────────────────────────────────────
+  // A reference that is one of this company's customer records links the subject to it.
+  let linkedCustomerId: string | null = null;
+  const customerRef = String(subject.customer_reference ?? "").trim();
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(customerRef)) {
+    const { data: linked } = await admin
+      .from("suite_customers")
+      .select("id")
+      .eq("id", customerRef)
+      .eq("organisation_id", orgId)
+      .maybeSingle();
+    linkedCustomerId = (linked as { id: string } | null)?.id ?? null;
+  }
   const { data: subjectRow, error: subjectErr } = await admin
     .from("screening_subjects")
     .insert({
@@ -244,6 +256,7 @@ Deno.serve(async (req) => {
       registration_number: subject.registration_number ?? null,
       registered_address: subject.registered_address ?? null,
       customer_reference: subject.customer_reference ?? null,
+      suite_customer_id: linkedCustomerId,
       created_by: user.id,
     })
     .select("id")

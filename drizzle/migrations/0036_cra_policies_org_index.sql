@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS cra_policies_organisation_idx ON public.cra_policies (organisation_id);

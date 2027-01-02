@@ -55,6 +55,7 @@ const navGroups: { title?: string; items: NavItem[] }[] = [
       {
         icon: BarChart3, label: "Risk & Reviews",
         children: [
+          { label: "Risk Assessments", path: "/suite/risk-assessments" },
           { label: "Risk Scoring", path: "/suite/risk" },
           { label: "Risk Heat-Map", path: "/suite/risk-heatmap" },
           { label: "Account Risk (AML-AR)", path: "/suite/aml-ar" },

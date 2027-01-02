@@ -19,6 +19,7 @@ const MAP: Record<string, RouteRequirement> = {
 
   "/suite/case-queue": SHARED,
   "/suite/cases": SHARED,
+  "/suite/risk-assessments": SHARED,
 
   "/suite/onboarding": KYC,
   "/suite/onboarding-forms": KYC,
