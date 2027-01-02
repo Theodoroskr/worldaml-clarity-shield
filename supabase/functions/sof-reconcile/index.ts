@@ -15,6 +15,8 @@ const DEFAULT_THRESHOLDS = {
   min_confidence_for_auto_clear: 80,
 };
 
+const SOF_REVIEW_ROLES = ["admin", "mlro", "compliance_officer", "analyst"];
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -71,11 +73,13 @@ Deno.serve(async (req) => {
     {
       const { data: membership } = await supabase
         .from("suite_org_members")
-        .select("id")
+        .select("id, role")
         .eq("user_id", userData.user.id)
         .eq("organization_id", decl.organisation_id)
         .maybeSingle();
-      if (!membership) {
+      // Same people who may edit a declaration: reviewers with the KYC / KYB module.
+      const { data: kycAllowed } = await userClient.rpc("suite_kyc_gate", { _org: decl.organisation_id });
+      if (!membership || !SOF_REVIEW_ROLES.includes(String(membership.role)) || kycAllowed !== true) {
         return new Response(JSON.stringify({ error: "Forbidden" }), {
           status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });

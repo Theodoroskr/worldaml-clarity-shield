@@ -43,11 +43,14 @@ export function ProvisionClientDialog({ orgs, onDone }: { orgs: Org[]; onDone?: 
   const [searchQuota, setSearchQuota] = useState("10");
   const [monitorQuota, setMonitorQuota] = useState("5");
   const [unlimited, setUnlimited] = useState(false);
+  const [externalPrompt, setExternalPrompt] = useState<string | null>(null);
+  const [confirmExternal, setConfirmExternal] = useState(false);
 
   const reset = () => {
     setEmail(""); setFullName(""); setOrgChoice("new"); setCompany(""); setCountry("");
     setRole("admin"); setModules(["screening"]); setAccess("trial"); setTrialDays("14");
     setSearchQuota("10"); setMonitorQuota("5"); setUnlimited(false);
+    setExternalPrompt(null); setConfirmExternal(false);
   };
   const toggle = (k: ModuleKey) =>
     setModules((m) => (m.includes(k) ? m.filter((x) => x !== k) : [...m, k]));
@@ -68,9 +71,14 @@ export function ProvisionClientDialog({ orgs, onDone }: { orgs: Org[]; onDone?: 
         trial_days: Math.max(1, parseInt(trialDays) || 14),
         search_quota: unlimited ? null : num(searchQuota),
         monitor_quota: unlimited ? null : num(monitorQuota),
+        confirm_external_email: confirmExternal || undefined,
       },
     });
     setSaving(false);
+    if ((data as any)?.code === "external_email_confirmation_required") {
+      setExternalPrompt(String((data as any).error));
+      return;
+    }
     const err = (data as any)?.error ?? (error ? await readError(error) : null);
     if (err) return toast.error(typeof err === "string" ? err : "Could not set up the client");
     toast.success((data as any)?.invited ? `Invite email sent to ${email}` : `${email} added — they can sign in now`);
@@ -161,6 +169,13 @@ export function ProvisionClientDialog({ orgs, onDone }: { orgs: Org[]; onDone?: 
             </section>
           )}
         </div>
+
+        {externalPrompt && (
+          <label className="flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+            <Checkbox checked={confirmExternal} onCheckedChange={(v) => setConfirmExternal(v === true)} className="mt-0.5" />
+            <span>{externalPrompt} Your confirmation is recorded in the audit trail.</span>
+          </label>
+        )}
 
         <DialogFooter>
           <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>

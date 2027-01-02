@@ -281,6 +281,13 @@
       "when": 1798895321158,
       "tag": "0039_suite_kyc_module_data_gate",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1798896665816,
+      "tag": "0040_security_hardening_round_five",
+      "breakpoints": true
     }
   ]
 }

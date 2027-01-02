@@ -1,7 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getProvider } from "../_shared/screening/index.ts";
-import { canDecideOnMatch } from "./seniorReview.ts";
+import { canDecideOnMatch, needsReopenFirst } from "./seniorReview.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -338,6 +338,13 @@ Deno.serve(async (req) => {
       error: "Only an MLRO, compliance officer or organisation admin can resolve an escalated match.",
       code: "senior_review_required",
     }, 403);
+  }
+
+  if (needsReopenFirst(String(visible.status), decision)) {
+    return json({
+      error: "This match already has a final decision. Reopen it first, then record the new decision.",
+      code: "reopen_required",
+    }, 409);
   }
 
   // ── "Add to ongoing monitoring": perform the real activation ─────────────

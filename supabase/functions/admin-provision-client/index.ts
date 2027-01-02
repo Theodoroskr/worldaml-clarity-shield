@@ -5,6 +5,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { isFreeEmail } from "../_shared/orgCreationPolicy.ts";
 import { safeOrigin } from "../_shared/security.ts";
+import { isInviteWithinCompany } from "../_shared/inviteBounds.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -22,6 +23,7 @@ const Body = z.object({
   trial_days: z.number().int().min(1).max(365).default(14),
   search_quota: z.number().int().min(0).max(10_000_000).nullable(),
   monitor_quota: z.number().int().min(0).max(10_000_000).nullable(),
+  confirm_external_email: z.boolean().optional(),
 }).refine((b) => b.organisation_id || b.company_name, { message: "Choose a company or enter a new company name" });
 
 Deno.serve(async (req) => {
@@ -50,8 +52,30 @@ Deno.serve(async (req) => {
     let orgId = b.organisation_id ?? null;
     let createdOrg = false;
     if (orgId) {
-      const { data: org } = await admin.from("suite_organizations").select("id").eq("id", orgId).maybeSingle();
+      const { data: org } = await admin.from("suite_organizations")
+        .select("id, name, primary_contact_email").eq("id", orgId).maybeSingle();
       if (!org) return json({ error: "Company not found" }, 404);
+      // A new login is only emailed to the company's own domain, unless confirmed.
+      const { data: known } = await admin.from("profiles").select("user_id").ilike("email", b.email).maybeSingle();
+      if (!known?.user_id && !b.confirm_external_email) {
+        const { data: members } = await admin.from("suite_org_members")
+          .select("user_id, invited_email").eq("organization_id", orgId);
+        const ids = (members ?? []).map((m: any) => m.user_id).filter(Boolean);
+        const { data: memberProfiles } = ids.length
+          ? await admin.from("profiles").select("email").in("user_id", ids)
+          : { data: [] as any[] };
+        const companyEmails = [
+          org.primary_contact_email,
+          ...(members ?? []).map((m: any) => m.invited_email),
+          ...(memberProfiles ?? []).map((p: any) => p.email),
+        ];
+        if (!isInviteWithinCompany(b.email, companyEmails)) {
+          return json({
+            error: `This address is not on ${org.name}'s email domain. Confirm to invite it anyway.`,
+            code: "external_email_confirmation_required",
+          }, 200);
+        }
+      }
     } else {
       if (isFreeEmail(b.email)) return json({ error: "New client companies need a work email, not a personal one." }, 400);
       const { data: org, error } = await admin.from("suite_organizations").insert({
@@ -148,7 +172,8 @@ Deno.serve(async (req) => {
     await admin.from("suite_audit_log").insert({
       user_id: caller.id, organisation_id: orgId, action: "WorldAML provisioned client user", entity_type: "module",
       details: { email: b.email, role: b.role, modules: b.modules, access: b.access, ends_at: endsAt,
-        search_quota: b.search_quota, monitor_quota: b.monitor_quota, by: "worldaml" },
+        search_quota: b.search_quota, monitor_quota: b.monitor_quota, by: "worldaml",
+        invited, external_email_confirmed: !!b.confirm_external_email },
     });
 
     return json({ ok: true, organisation_id: orgId, user_id: userId, invited, created_org: createdOrg });

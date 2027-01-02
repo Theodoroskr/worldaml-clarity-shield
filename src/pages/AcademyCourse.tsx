@@ -78,6 +78,7 @@ const AcademyCourseContent = ({ embedded = false }: { embedded?: boolean } = {})
         },
       });
       if (error) throw error;
+      if (data?.error) throw new Error(String(data.error));
       if (!data?.url) throw new Error("No checkout URL returned");
       openExternalCheckout(data.url);
       setExpressLoading(false);

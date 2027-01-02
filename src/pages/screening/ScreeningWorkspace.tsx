@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Loader2, Lock, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import ScreeningLayout from "@/components/screening/ScreeningLayout";
@@ -11,6 +11,7 @@ import { useScreeningAccess } from "@/hooks/useScreeningAccess";
 import { useScreeningQuota } from "@/hooks/useScreeningQuota";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { takeScreeningDemoQuery } from "@/lib/screeningDemoQuery";
 
 /**
  * Standalone WorldAML Screening & Monitoring workspace.
@@ -23,7 +24,7 @@ export default function ScreeningWorkspace() {
   const { user } = useAuth();
   // Only people who signed up through the screening demo form get the demo automatically.
   const demoIntent = user?.user_metadata?.demo_intent === "screening";
-  const [searchParams] = useSearchParams();
+  const [demoQuery] = useState(takeScreeningDemoQuery);
   const [claiming, setClaiming] = useState(false);
   const [justActivated, setJustActivated] = useState(false);
   const claimedRef = useRef(false);
@@ -114,7 +115,7 @@ export default function ScreeningWorkspace() {
                   provisioned.
                 </div>
               ) : (
-                <SuiteScreeningV2 initialQuery={searchParams.get("q") ?? undefined} />
+                <SuiteScreeningV2 initialQuery={demoQuery} />
               )}
             </>
           ) : (

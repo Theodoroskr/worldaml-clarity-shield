@@ -1,12 +1,10 @@
 // Standardized subscription help email.
 // POST {
 //   to: string,                    // required
-//   name?: string,                   // first name preferred
-//   productName?: string,            // e.g. "WorldAML Academy Annual Pass"
-//   helpContext?: string,            // one sentence describing the situation
-//   ctaUrl?: string,                 // e.g. checkout retry URL or account page
-//   ctaLabel?: string,               // defaults to "Retry Checkout →"
-//   reference?: string               // e.g. session id + timestamp
+//   productName: string,             // one of HELP_PRODUCTS
+//   helpContextKey?: string,         // one of HELP_CONTEXTS
+//   ctaUrl?: string,                 // worldaml.com link only
+//   ctaLabelKey?: string             // one of CTA_LABELS
 // }
 // Always CCs info@worldaml.com.
 
@@ -93,6 +91,22 @@ function buildHtml(params: {
   `;
 }
 
+const HELP_PRODUCTS = [
+  "WorldAML Academy",
+  "WorldAML Academy Annual Pass",
+  "WorldAML Screening & Monitoring",
+  "WorldAML Suite",
+];
+const HELP_CONTEXTS: Record<string, string> = {
+  checkout_incomplete: "It looks like your checkout was not completed. If something went wrong along the way, we're here to help.",
+  payment_failed: "Your last payment attempt did not go through. You can try again whenever you are ready.",
+  renewal_due: "Your subscription is due for renewal soon. Let us know if you need anything before then.",
+};
+const CTA_LABELS: Record<string, string> = {
+  retry: "Retry Checkout \u2192",
+  account: "Open my account \u2192",
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -143,11 +157,11 @@ serve(async (req) => {
       typeof v === "string"
         ? v.replace(/https?:\/\/\S+|www\.\S+/gi, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max)
         : "";
-    const name = plain(body.name, 60);
-    const productName = plain(body.productName, 80);
-    const helpContext = plain(body.helpContext, 400) || undefined;
-    const ctaLabel = plain(body.ctaLabel, 40) || undefined;
-    const reference = plain(body.reference, 120) || undefined;
+    // Wording is fixed here; the caller only picks a product and a situation.
+    const productName = HELP_PRODUCTS.find((p) => p.toLowerCase() === plain(body.productName, 80).toLowerCase()) ?? "";
+    const helpContext = HELP_CONTEXTS[String(body.helpContextKey ?? "")] ?? undefined;
+    const ctaLabel = CTA_LABELS[String(body.ctaLabelKey ?? "")] ?? undefined;
+    const reference = undefined;
 
     if (!to || typeof to !== "string") {
       return new Response(JSON.stringify({ error: "'to' email address is required" }), {
@@ -156,7 +170,7 @@ serve(async (req) => {
       });
     }
     if (!productName) {
-      return new Response(JSON.stringify({ error: "'productName' is required" }), {
+      return new Response(JSON.stringify({ error: "'productName' must be a WorldAML product" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -175,7 +189,11 @@ serve(async (req) => {
     }
 
     const resend = new Resend(resendApiKey);
-    const greeting = name?.trim() ? `Hi ${name.trim().split(" ")[0]},` : "Hi there,";
+    // The greeting uses the name on the recipient's own account.
+    const { data: recipientProfile } = await recipientCheck
+      .from("profiles").select("full_name").ilike("email", to.trim()).limit(1).maybeSingle();
+    const name = plain(recipientProfile?.full_name, 60);
+    const greeting = name ? `Hi ${name.split(" ")[0]},` : "Hi there,";
 
     const { data, error } = await resend.emails.send({
       from: FROM_EMAIL,

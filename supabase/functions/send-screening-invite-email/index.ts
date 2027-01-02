@@ -21,7 +21,7 @@ function escapeHtml(str: string): string {
 }
 
 function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  return email.length <= 254 && /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(email);
 }
 
 function buildHtml(invitee: string, inviter: string, role: string, isNew: boolean): string {
@@ -133,12 +133,15 @@ export default {
       const { data: prof } = await admin
         .from("profiles").select("user_id").ilike("email", email).maybeSingle();
       const inviteeUserId: string | null = prof?.user_id ?? null;
-      let q = admin.from("product_members").select("id, user_id, role").eq("product", "screening");
-      if (!isPlatformAdmin) q = q.in("organisation_id", orgIds);
-      q = inviteeUserId
-        ? q.or(`invited_email.eq.${email},user_id.eq.${inviteeUserId}`)
-        : q.eq("invited_email", email);
-      const { data: inviteRows } = await q.limit(1);
+      // Two plain equality lookups: the address is never spliced into a filter expression.
+      const inviteQuery = () => {
+        const base = admin.from("product_members").select("id, user_id, role").eq("product", "screening");
+        return isPlatformAdmin ? base : base.in("organisation_id", orgIds);
+      };
+      let { data: inviteRows } = await inviteQuery().eq("invited_email", email).limit(1);
+      if (!inviteRows?.length && inviteeUserId) {
+        ({ data: inviteRows } = await inviteQuery().eq("user_id", inviteeUserId).limit(1));
+      }
       if (!inviteRows?.length) return deny("No matching invitation", 403);
       const is_new_user = !inviteRows[0].user_id;
       // The role shown in the email is the one recorded on the invitation,

@@ -1,7 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { EXTRA_SESSION_KIND, creditExtraPack } from "../_shared/screeningExtras.ts";
+import { EXTRA_SESSION_KIND, chargeReversed, creditExtraPack, withdrawReversedExtra } from "../_shared/screeningExtras.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -310,6 +310,24 @@ Deno.serve(async (req) => {
           await syncBusinessSubscription(admin, sub);
           log("Checkout confirmed", { subscription: subId, status: sub.status });
         }
+        break;
+      }
+
+      case "charge.refunded":
+      case "charge.dispute.created": {
+        // Money returned to the buyer: the extra pack it paid for is withdrawn.
+        const obj = event.data.object as any;
+        if (!chargeReversed(event.type, obj)) {
+          log("Partial refund, extras kept", { type: event.type });
+          break;
+        }
+        const piRef = obj.payment_intent;
+        const piId = typeof piRef === "string" ? piRef : piRef?.id ?? null;
+        const withdrawn = await withdrawReversedExtra(
+          admin, stripe, piId,
+          event.type === "charge.refunded" ? "Withdrawn: payment refunded" : "Withdrawn: payment disputed",
+        );
+        log("Payment reversed", { type: event.type, withdrawn });
         break;
       }
 

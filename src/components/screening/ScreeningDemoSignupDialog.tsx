@@ -9,6 +9,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { isWorkEmail, WORK_EMAIL_ERROR } from "@/lib/workEmail";
+import { saveScreeningDemoQuery } from "@/lib/screeningDemoQuery";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(120),
@@ -79,7 +80,7 @@ export function ScreeningDemoSignupDialog({ open, onOpenChange, query }: Props) 
 
     const target = new URL(`${window.location.origin}/screening`);
     target.searchParams.set("demo", "1");
-    if (query?.trim()) target.searchParams.set("q", query.trim());
+    saveScreeningDemoQuery(query);
 
     const { error } = await supabase.auth.signUp({
       email: parsed.data.email,

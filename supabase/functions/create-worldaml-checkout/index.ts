@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { ORG_ADMIN_REQUIRED, resolveBuyerOrg } from "../_shared/buyerOrg.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { hasProvenEmail, safeOrigin } from "../_shared/security.ts";
@@ -82,6 +83,18 @@ serve(async (req) => {
       if (data.user?.email) userEmail = data.user.email;
       if (data.user?.id) userId = data.user.id;
       emailProven = hasProvenEmail(data.user);
+    }
+
+    // A team member who does not administer their company cannot buy its plan.
+    if (userId) {
+      const admin = createClient(
+        Deno.env.get("SUPABASE_URL") ?? "",
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+        { auth: { persistSession: false, autoRefreshToken: false } },
+      );
+      const { data: memberships } = await admin
+        .from("suite_org_members").select("organization_id, role").eq("user_id", userId);
+      if (resolveBuyerOrg(memberships as any).refused) return errorResponse(ORG_ADMIN_REQUIRED);
     }
 
     let body: unknown;

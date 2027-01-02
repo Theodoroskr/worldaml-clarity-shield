@@ -10558,6 +10558,7 @@ export type Database = {
         }
         Returns: string
       }
+      suite_record_whitelist_hits: { Args: { _ids: string[] }; Returns: number }
       suite_remove_member: { Args: { _user_id: string }; Returns: undefined }
       suite_reveal_pii: {
         Args: { _id: string; _purpose?: string; _table: string }

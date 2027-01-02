@@ -161,6 +161,7 @@ const Academy = () => {
         { body: invokeBody },
       );
       if (error) throw error;
+      if (data?.error) throw new Error(String(data.error));
       if (!data?.url || typeof data.url !== "string" || !data.url.startsWith("https://checkout.stripe.com/")) {
         throw new Error("Invalid checkout URL returned");
       }
@@ -195,6 +196,7 @@ const Academy = () => {
         body: { courseSlugs: [slug], currency },
       });
       if (error) throw error;
+      if (data?.error) throw new Error(String(data.error));
       if (!data?.url || typeof data.url !== "string" || !data.url.startsWith("https://checkout.stripe.com/")) {
         throw new Error("Invalid checkout URL returned");
       }

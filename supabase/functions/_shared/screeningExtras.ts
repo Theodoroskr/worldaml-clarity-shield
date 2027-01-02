@@ -109,3 +109,32 @@ export async function creditExtraPack(admin: any, session: any, now: Date = new 
   } catch (_) { /* non-fatal */ }
   return "credited";
 }
+
+/** A full refund or any dispute takes the money back, so the extra goes too. */
+export function chargeReversed(eventType: string, object: any): boolean {
+  if (eventType === "charge.dispute.created") return true;
+  if (eventType !== "charge.refunded") return false;
+  const captured = Number(object?.amount_captured ?? object?.amount ?? 0);
+  return object?.refunded === true || (captured > 0 && Number(object?.amount_refunded ?? 0) >= captured);
+}
+
+/**
+ * Withdraws the extra allowance bought by a payment that was refunded or
+ * disputed. Returns how many allowances were withdrawn.
+ */
+export async function withdrawReversedExtra(admin: any, stripe: any, paymentIntentId: string | null, reason: string): Promise<number> {
+  if (!paymentIntentId) return 0;
+  const sessions = await stripe.checkout.sessions.list({ payment_intent: paymentIntentId, limit: 5 });
+  const ids = (sessions?.data ?? [])
+    .filter((s: any) => s?.metadata?.kind === EXTRA_SESSION_KIND)
+    .map((s: any) => s.id);
+  if (!ids.length) return 0;
+  const { data, error } = await admin
+    .from("screening_quota_extras")
+    .update({ revoked_at: new Date().toISOString(), note: reason })
+    .in("stripe_session_id", ids)
+    .is("revoked_at", null)
+    .select("id");
+  if (error) throw error;
+  return data?.length ?? 0;
+}

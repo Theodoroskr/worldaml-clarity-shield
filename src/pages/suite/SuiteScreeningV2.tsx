@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Loader2, Search, ShieldCheck, Activity, FileText, ChevronRight,
   ArrowLeft, Copy, Check, X, Filter, Tag, MoreHorizontal,
@@ -192,9 +192,8 @@ function categoryFromSourceType(t: string): ScreeningCategory | null {
 }
 
 export default function SuiteScreeningV2({ initialQuery }: { initialQuery?: string } = {}) {
-  const [searchParams] = useSearchParams();
   const [handoff] = useState(readScreeningHandoff);
-  const query = initialQuery ?? searchParams.get("q") ?? "";
+  const query = initialQuery ?? "";
   const queryName = query.trim();
   const handoffName = queryName ? "" : handoff?.name ?? "";
   const initialName = queryName || handoffName;

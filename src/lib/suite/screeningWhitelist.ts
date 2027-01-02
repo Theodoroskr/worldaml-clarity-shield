@@ -86,17 +86,9 @@ export async function applyWhitelist(
   }
 
   if (suppressed.length > 0) {
-    const now = new Date().toISOString();
-    const seen = new Map<string, WhitelistEntry>();
-    suppressed.forEach(s => seen.set(s.entry.id, s.entry));
-    await Promise.all(
-      [...seen.values()].map(e =>
-        supabase
-          .from("suite_screening_whitelist")
-          .update({ hit_count: (e.hit_count ?? 0) + 1, last_hit_at: now })
-          .eq("id", e.id),
-      ),
-    );
+    // Usage is counted by the database, never written from the browser.
+    const ids = [...new Set(suppressed.map(s => s.entry.id))];
+    await supabase.rpc("suite_record_whitelist_hits", { _ids: ids });
   }
 
   return { live, suppressed, entries };

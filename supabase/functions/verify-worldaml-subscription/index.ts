@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { ORG_ADMIN_REQUIRED, resolveBuyerOrg } from "../_shared/buyerOrg.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
@@ -148,15 +149,17 @@ serve(async (req) => {
     const quota = PLAN_QUOTA[plan] ?? PLAN_QUOTA.starter;
 
     // Resolve or create the buyer's organisation.
-    const { data: membership } = await admin
+    const { data: memberships } = await admin
       .from("suite_org_members")
-      .select("organization_id")
+      .select("organization_id, role")
       .eq("user_id", user.id)
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
+      .order("created_at", { ascending: true });
+    const buyerOrg = resolveBuyerOrg(memberships as any);
+    if (buyerOrg.refused) {
+      return json({ error: ORG_ADMIN_REQUIRED, code: "org_admin_required" }, 403);
+    }
 
-    let orgId = membership?.organization_id as string | undefined;
+    let orgId = buyerOrg.orgId ?? undefined;
 
     if (!orgId) {
       // Paying customers get a workspace; never name it after an email domain.
