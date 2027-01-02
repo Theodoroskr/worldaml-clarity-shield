@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { RevealPiiButton } from "@/components/suite/RevealPiiButton";
 import { MrzDocumentCheck } from "@/components/suite/MrzDocumentCheck";
+import { handoffToScreening } from "@/lib/suite/screeningHandoff";
 import { User, Building2, Plus, ChevronRight, ArrowLeft, Search, Eye, Pencil, Save, X, Settings2, Shield, FileText, AlertTriangle, Trash2, Loader2, Fingerprint, CheckCircle2, XCircle, ScanLine } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
@@ -260,6 +262,7 @@ function CustomerDetailPanel({ customer, onClose, onUpdated }: {
   onClose: () => void;
   onUpdated: (c: Customer) => void;
 }) {
+  const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [riskBreakdown, setRiskBreakdown] = useState<RiskBreakdown | null>(null);
@@ -768,11 +771,14 @@ function CustomerDetailPanel({ customer, onClose, onUpdated }: {
         {/* Actions */}
         <div className="pt-2 border-t border-border space-y-2">
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => {
-              sessionStorage.setItem("screenCustomerId", customer.id);
-              sessionStorage.setItem("screenCustomerName", customer.name);
-              window.location.href = "/suite/screening";
-            }}>Screen Customer</Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 text-xs"
+              onClick={() => handoffToScreening(customer.id, customer.name, navigate)}
+            >
+              Screen Customer
+            </Button>
             <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => {
               window.location.href = "/suite/cases";
             }}>Open Case</Button>
