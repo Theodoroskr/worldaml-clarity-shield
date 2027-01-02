@@ -10,6 +10,7 @@ import { exportMatchDecisionPdf } from "@/lib/screening/decisionPdf";
 import { exportCaseReportPdf } from "@/lib/screening/caseReportPdf";
 import { consolidateMatches } from "@/lib/screening/consolidateMatches";
 import { cn } from "@/lib/utils";
+import { clearScreeningHandoff, readScreeningHandoff } from "@/lib/suite/screeningHandoff";
 
 import { toast } from "sonner";
 import { useScreeningModules } from "@/hooks/useScreeningModules";
@@ -192,10 +193,20 @@ function categoryFromSourceType(t: string): ScreeningCategory | null {
 
 export default function SuiteScreeningV2({ initialQuery }: { initialQuery?: string } = {}) {
   const [searchParams] = useSearchParams();
+  const [handoff] = useState(readScreeningHandoff);
   const query = initialQuery ?? searchParams.get("q") ?? "";
-  const [subject, setSubject] = useState<SubjectInput>(
-    query.trim() ? { ...emptySubject, full_name: query.trim() } : emptySubject,
-  );
+  const queryName = query.trim();
+  const handoffName = queryName ? "" : handoff?.name ?? "";
+  const initialName = queryName || handoffName;
+  const [subject, setSubject] = useState<SubjectInput>(() => ({
+    ...emptySubject,
+    ...(initialName ? { full_name: initialName } : {}),
+    ...(handoffName && handoff?.customerId ? { customer_reference: handoff.customerId } : {}),
+  }));
+
+  useEffect(() => {
+    clearScreeningHandoff();
+  }, []);
   const [adverseMedia, setAdverseMedia] = useState(false);
   const [monitoring, setMonitoring] = useState(false);
   const [running, setRunning] = useState(false);
