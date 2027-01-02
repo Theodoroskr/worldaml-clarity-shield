@@ -82,3 +82,11 @@
 - [x] Business Admin > Screening Product: edit each client's package limits, add or withdraw a free extra allowance
 - [x] Suite Settings > Modules: usage, and card purchase of extra packs (100 searches €150, 500 searches €700, 100 monitored €120; valid to plan year end)
 - [ ] A real paid pack purchase end to end (needs a real card payment by a paying client)
+
+## Customer Risk Assessments (2 Jan 2027)
+- [x] Assess individuals and companies: questionnaire, live screening result, country risk, owners' screening roll-up, score and recommended rating
+- [x] Submit, review (approve / override with reason / reject / send back), locked decision record, customer rating and next review date set on approval
+- [x] Automatic "needs reassessment" flag after monitoring changes or new/confirmed matches
+- [x] Verified with 21 rule tests and a full click-through on a temporary test company (individual customer)
+- [ ] Not yet built: editing the rating rules per client in the app, file upload inside the assessment, IDV/company-registry checks, linking each owner to a full Screening case
+- [ ] Not exercised live: a company assessment with owners, a non-admin reviewer, and a real screening run started from the assessment
