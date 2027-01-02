@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useScreeningAccess } from "@/hooks/useScreeningAccess";
+import { screeningUsageWindow } from "@/lib/suite/screeningExtras";
 
 export interface ScreeningQuotaState {
   loading: boolean;
@@ -57,18 +58,7 @@ export function useScreeningQuota(): ScreeningQuotaState {
       return;
     }
 
-    let periodStart: string;
-    let periodEnd: string;
-    if (currentPeriodEnd) {
-      const end = new Date(currentPeriodEnd);
-      const start = new Date(end);
-      start.setFullYear(start.getFullYear() - 1);
-      periodStart = start.toISOString();
-      periodEnd = end.toISOString();
-    } else {
-      periodStart = new Date(new Date().getFullYear(), 0, 1).toISOString();
-      periodEnd = new Date().toISOString();
-    }
+    const { start: periodStart, end: periodEnd } = screeningUsageWindow(currentPeriodEnd);
 
     const [{ count: searchesUsed }, { count: monitorsUsed }] = await Promise.all([
       supabase

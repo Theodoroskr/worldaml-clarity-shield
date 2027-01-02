@@ -77,3 +77,8 @@
 - [x] Full article text in the RSS feed (for Make auto-posting)
 - [x] 8 new articles scheduled Tue/Fri, 13 Nov – 8 Dec 2026 (next batch needed before 8 Dec)
 - [ ] Soft 404 fix: unknown addresses return the homepage head with 200
+
+## Screening limits & extra packs (2 Jan 2027)
+- [x] Business Admin > Screening Product: edit each client's package limits, add or withdraw a free extra allowance
+- [x] Suite Settings > Modules: usage, and card purchase of extra packs (100 searches €150, 500 searches €700, 100 monitored €120; valid to plan year end)
+- [ ] A real paid pack purchase end to end (needs a real card payment by a paying client)

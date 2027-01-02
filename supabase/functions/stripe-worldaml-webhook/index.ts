@@ -1,6 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { EXTRA_SESSION_KIND, creditExtraPack } from "../_shared/screeningExtras.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -286,6 +287,13 @@ Deno.serve(async (req) => {
         // Belt-and-braces: confirm the entitlement even if the user closed the
         // success tab before the activation function ran.
         const session = event.data.object as Stripe.Checkout.Session;
+        // One-off extra pack (searches / monitored entities): credit it here
+        // too, so a buyer who closes the tab still receives what they paid for.
+        if (session.mode === "payment" && session.metadata?.kind === EXTRA_SESSION_KIND) {
+          const outcome = await creditExtraPack(admin, session);
+          log("Extra pack checkout", { outcome });
+          break;
+        }
         const subRef = session.subscription;
         const subId = typeof subRef === "string" ? subRef : subRef?.id ?? null;
         if (session.mode === "subscription" && subId) {

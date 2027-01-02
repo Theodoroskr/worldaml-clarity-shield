@@ -14,6 +14,7 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 import { SCREENING_MODULES } from "@/lib/suite/screeningModules";
+import ScreeningLimitsDialog, { type ScreeningLimitsTarget } from "@/components/admin/ScreeningLimitsDialog";
 
 type ModuleRow = {
   id: string;
@@ -43,7 +44,39 @@ type SubscriptionRow = {
   current_period_end: string | null;
   created_at: string;
   stripe_subscription_id: string | null;
+  extra_searches?: number;
+  extra_monitoring?: number;
+  searches_used?: number;
+  monitored_used?: number;
 };
+
+type ExtraRow = {
+  id: string;
+  organisation_id: string;
+  organisation_name: string | null;
+  kind: "searches" | "monitoring";
+  quantity: number;
+  source: "purchase" | "admin";
+  amount_cents: number | null;
+  currency: string | null;
+  note: string | null;
+  created_at: string;
+  expires_at: string | null;
+  revoked_at: string | null;
+};
+
+const extraStatus = (e: ExtraRow) =>
+  e.revoked_at ? "withdrawn" : e.expires_at && new Date(e.expires_at) <= new Date() ? "expired" : "active";
+
+/** "12 / 500 (+100 extra)" — used, package limit and any extras on top. */
+function Allowance({ used, base, extra }: { used?: number; base: number | null; extra?: number }) {
+  return (
+    <span>
+      {used ?? 0} / {base == null ? "Unlimited" : base.toLocaleString()}
+      {!!extra && <span className="ml-1 text-xs text-teal-700">(+{extra.toLocaleString()} extra)</span>}
+    </span>
+  );
+}
 
 type OrgRow = {
   organisation_id: string;
@@ -90,6 +123,7 @@ type UserRow = {
 type Overview = {
   totals: Record<string, number>;
   subscriptions: SubscriptionRow[];
+  extras?: ExtraRow[];
   modules: ModuleRow[];
   organisations: OrgRow[];
   recent_searches: SearchRow[];
@@ -107,6 +141,7 @@ function StatusBadge({ status }: { status: string | null }) {
     active: "bg-emerald-50 text-emerald-700 border-emerald-200",
     requested: "bg-amber-50 text-amber-700 border-amber-200",
     cancelled: "bg-slate-100 text-slate-600 border-slate-200",
+    withdrawn: "bg-slate-100 text-slate-600 border-slate-200",
     expired: "bg-slate-100 text-slate-600 border-slate-200",
     trialing: "bg-sky-50 text-sky-700 border-sky-200",
     past_due: "bg-red-50 text-red-700 border-red-200",
@@ -138,6 +173,7 @@ export default function AdminScreeningProduct() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [q, setQ] = useState("");
+  const [limitsTarget, setLimitsTarget] = useState<ScreeningLimitsTarget | null>(null);
 
   const load = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -169,6 +205,16 @@ export default function AdminScreeningProduct() {
     void load(true);
   };
 
+  const revokeExtra = async (row: ExtraRow) => {
+    if (!window.confirm(`Withdraw ${row.quantity} extra ${row.kind === "searches" ? "searches" : "monitored entities"} from ${row.organisation_name ?? "this client"}?`)) return;
+    setBusy(row.id);
+    const { error } = await supabase.rpc("admin_revoke_screening_extra" as never, { _extra_id: row.id, _note: null } as never);
+    setBusy(null);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Extra allowance withdrawn");
+    void load(true);
+  };
+
   const totals = data?.totals ?? {};
   const term = q.trim().toLowerCase();
 
@@ -180,6 +226,10 @@ export default function AdminScreeningProduct() {
   const subs = useMemo(
     () => (data?.subscriptions ?? []).filter((s) =>
       !term || (s.organisation_name ?? "").toLowerCase().includes(term) || s.plan.toLowerCase().includes(term)),
+    [data, term],
+  );
+  const extras = useMemo(
+    () => (data?.extras ?? []).filter((e) => !term || (e.organisation_name ?? "").toLowerCase().includes(term)),
     [data, term],
   );
   const modules = useMemo(
@@ -251,7 +301,8 @@ export default function AdminScreeningProduct() {
                   </span>
                 )}
               </TabsTrigger>
-              <TabsTrigger value="subscriptions">Subscriptions</TabsTrigger>
+              <TabsTrigger value="subscriptions">Subscriptions &amp; limits</TabsTrigger>
+              <TabsTrigger value="extras">Extra packs</TabsTrigger>
               <TabsTrigger value="organisations">Organisations &amp; usage</TabsTrigger>
               <TabsTrigger value="users">Users &amp; clients</TabsTrigger>
               <TabsTrigger value="activity">Recent activity</TabsTrigger>
@@ -381,16 +432,17 @@ export default function AdminScreeningProduct() {
                         <TableHead>Organisation</TableHead>
                         <TableHead>Plan</TableHead>
                         <TableHead>Status</TableHead>
-                        <TableHead>Annual searches</TableHead>
-                        <TableHead>Monitored entities</TableHead>
+                        <TableHead>Searches used / limit</TableHead>
+                        <TableHead>Monitored used / limit</TableHead>
                         <TableHead>Seats</TableHead>
                         <TableHead>Renews</TableHead>
                         <TableHead>Started</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {subs.length === 0 && (
-                        <TableRow><TableCell colSpan={8} className="text-center text-sm text-muted-foreground py-8">
+                        <TableRow><TableCell colSpan={9} className="text-center text-sm text-muted-foreground py-8">
                           No subscriptions found.
                         </TableCell></TableRow>
                       )}
@@ -399,11 +451,66 @@ export default function AdminScreeningProduct() {
                           <TableCell className="font-medium">{s.organisation_name ?? "Unknown"}</TableCell>
                           <TableCell className="capitalize">{s.plan}</TableCell>
                           <TableCell><StatusBadge status={s.status} /></TableCell>
-                          <TableCell>{s.search_quota_annual ?? "—"}</TableCell>
-                          <TableCell>{s.monitor_quota ?? "—"}</TableCell>
+                          <TableCell><Allowance used={s.searches_used} base={s.search_quota_annual} extra={s.extra_searches} /></TableCell>
+                          <TableCell><Allowance used={s.monitored_used} base={s.monitor_quota} extra={s.extra_monitoring} /></TableCell>
                           <TableCell>{s.seat_quota ?? "—"}</TableCell>
                           <TableCell className="text-sm text-muted-foreground">{fmtDate(s.current_period_end)}</TableCell>
                           <TableCell className="text-sm text-muted-foreground">{fmtDate(s.created_at)}</TableCell>
+                          <TableCell className="text-right">
+                            <Button size="sm" variant="outline" onClick={() => setLimitsTarget(s)}>Edit limits</Button>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="extras" className="mt-4">
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base">Extra packs bought by clients or added by you</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Organisation</TableHead>
+                        <TableHead>Extra</TableHead>
+                        <TableHead>Source</TableHead>
+                        <TableHead>Paid</TableHead>
+                        <TableHead>Added</TableHead>
+                        <TableHead>Valid until</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {extras.length === 0 && (
+                        <TableRow><TableCell colSpan={8} className="text-center text-sm text-muted-foreground py-8">
+                          No extra packs yet. Clients on a paid plan can buy them in their Settings, or add one from Subscriptions &amp; limits.
+                        </TableCell></TableRow>
+                      )}
+                      {extras.map((e) => (
+                        <TableRow key={e.id}>
+                          <TableCell className="font-medium">
+                            {e.organisation_name ?? "Unknown"}
+                            {e.note && <div className="text-xs text-muted-foreground">{e.note}</div>}
+                          </TableCell>
+                          <TableCell>+{e.quantity.toLocaleString()} {e.kind === "searches" ? "searches" : "monitored entities"}</TableCell>
+                          <TableCell>{e.source === "purchase" ? "Client purchase" : "Added by admin"}</TableCell>
+                          <TableCell>{e.amount_cents != null ? `${(e.amount_cents / 100).toFixed(2)} ${(e.currency ?? "eur").toUpperCase()}` : "—"}</TableCell>
+                          <TableCell className="text-sm text-muted-foreground">{fmtDate(e.created_at)}</TableCell>
+                          <TableCell className="text-sm text-muted-foreground">{fmtDate(e.expires_at)}</TableCell>
+                          <TableCell><StatusBadge status={extraStatus(e)} /></TableCell>
+                          <TableCell className="text-right">
+                            {extraStatus(e) === "active" && (
+                              <Button size="sm" variant="outline" disabled={busy === e.id} onClick={() => revokeExtra(e)}>
+                                {busy === e.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Withdraw"}
+                              </Button>
+                            )}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -504,6 +611,7 @@ export default function AdminScreeningProduct() {
           </Tabs>
         </>
       )}
+      <ScreeningLimitsDialog target={limitsTarget} onClose={() => setLimitsTarget(null)} onSaved={() => void load(true)} />
     </div>
   );
 }

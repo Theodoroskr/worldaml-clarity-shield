@@ -5486,6 +5486,43 @@ export type Database = {
           },
         ]
       }
+      screening_extra_packs: {
+        Row: {
+          active: boolean
+          currency: string
+          key: string
+          kind: string
+          label: string
+          price_cents: number
+          quantity: number
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          currency?: string
+          key: string
+          kind: string
+          label: string
+          price_cents: number
+          quantity: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          currency?: string
+          key?: string
+          kind?: string
+          label?: string
+          price_cents?: number
+          quantity?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       screening_matches: {
         Row: {
           case_id: string
@@ -5722,6 +5759,69 @@ export type Database = {
             columns: ["policy_id"]
             isOneToOne: false
             referencedRelation: "screening_policies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      screening_quota_extras: {
+        Row: {
+          amount_cents: number | null
+          created_at: string
+          created_by: string | null
+          currency: string | null
+          expires_at: string | null
+          id: string
+          kind: string
+          note: string | null
+          organisation_id: string
+          pack_key: string | null
+          quantity: number
+          revoked_at: string | null
+          revoked_by: string | null
+          source: string
+          stripe_session_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string | null
+          expires_at?: string | null
+          id?: string
+          kind: string
+          note?: string | null
+          organisation_id: string
+          pack_key?: string | null
+          quantity: number
+          revoked_at?: string | null
+          revoked_by?: string | null
+          source: string
+          stripe_session_id?: string | null
+        }
+        Update: {
+          amount_cents?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string | null
+          expires_at?: string | null
+          id?: string
+          kind?: string
+          note?: string | null
+          organisation_id?: string
+          pack_key?: string | null
+          quantity?: number
+          revoked_at?: string | null
+          revoked_by?: string | null
+          source?: string
+          stripe_session_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "screening_quota_extras_organisation_id_fkey"
+            columns: ["organisation_id"]
+            isOneToOne: false
+            referencedRelation: "suite_organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -9630,6 +9730,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_grant_screening_extra: {
+        Args: {
+          _expires_at?: string
+          _kind: string
+          _note?: string
+          _organisation_id: string
+          _quantity: number
+        }
+        Returns: string
+      }
       admin_grant_suite_access: {
         Args: {
           acknowledge_unverified?: boolean
@@ -9733,6 +9843,10 @@ export type Database = {
         Returns: undefined
       }
       admin_revoke_internal: { Args: { _email: string }; Returns: undefined }
+      admin_revoke_screening_extra: {
+        Args: { _extra_id: string; _note?: string }
+        Returns: undefined
+      }
       admin_revoke_suite_access: {
         Args: { target_email: string }
         Returns: undefined
@@ -9787,6 +9901,15 @@ export type Database = {
           _status: Database["public"]["Enums"]["product_status"]
         }
         Returns: undefined
+      }
+      admin_set_screening_limits: {
+        Args: {
+          _monitor_quota: number
+          _note?: string
+          _organisation_id: string
+          _search_quota: number
+        }
+        Returns: Json
       }
       admin_set_screening_module: {
         Args: {
@@ -10157,6 +10280,10 @@ export type Database = {
           role: string
           user_id: string
         }[]
+      }
+      screening_extra_allowance: {
+        Args: { _kind: string; _org: string }
+        Returns: number
       }
       screening_is_org_admin: { Args: { _org: string }; Returns: boolean }
       screening_is_org_member: { Args: { _org: string }; Returns: boolean }

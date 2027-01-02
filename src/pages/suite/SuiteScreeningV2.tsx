@@ -598,10 +598,13 @@ export default function SuiteScreeningV2({ initialQuery }: { initialQuery?: stri
                     <AlertDescription className="space-y-2">
                       <p>
                         {quota.searchesExceeded
-                          ? `You have used all ${quota.searchQuota} searches included in your ${quota.plan ?? "current"} plan for this year. New screenings are blocked until you upgrade.`
-                          : `You are monitoring ${quota.monitorsUsed} of ${quota.monitorQuota} entities included in your ${quota.plan ?? "current"} plan. Stop monitoring a subject or upgrade to add more.`}
+                          ? `You have used all ${quota.searchQuota} searches included in your ${quota.plan ?? "current"} plan for this year. New screenings are blocked until you add an extra pack or upgrade.`
+                          : `You are monitoring ${quota.monitorsUsed} of ${quota.monitorQuota} entities included in your ${quota.plan ?? "current"} plan. Stop monitoring a subject, add an extra pack or upgrade to add more.`}
                       </p>
                       <div className="flex flex-wrap gap-2 pt-1">
+                        <Button asChild size="sm">
+                          <Link to="/suite/settings?tab=modules">Buy an extra pack</Link>
+                        </Button>
                         <Button asChild size="sm" variant="secondary">
                           <Link to="/screening-monitoring/pricing">Upgrade plan</Link>
                         </Button>

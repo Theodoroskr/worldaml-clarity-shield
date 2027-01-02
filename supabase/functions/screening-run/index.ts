@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
       .lte("created_at", periodEnd ? periodEnd.toISOString() : new Date().toISOString());
     if (!countErr && (usedSearches ?? 0) >= quota.search_quota_annual) {
       return json({
-        error: "Annual screening search quota reached. Upgrade your plan or contact sales.",
+        error: "Annual screening search allowance reached. Buy an extra pack in Settings or upgrade your plan.",
         code: "search_quota_exceeded",
       }, 403);
     }
@@ -131,7 +131,7 @@ Deno.serve(async (req) => {
       .in("status", ["active", "paused"]);
     if (!monitorCountErr && (usedMonitors ?? 0) >= quota.monitor_quota) {
       return json({
-        error: "Monitored entity quota reached. Remove a monitored subject or upgrade your plan.",
+        error: "Monitored entity allowance reached. Stop monitoring a subject, buy an extra pack in Settings or upgrade your plan.",
         code: "monitor_quota_exceeded",
       }, 403);
     }

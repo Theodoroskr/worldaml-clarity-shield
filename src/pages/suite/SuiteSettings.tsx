@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useOrganisation, type OrgRole } from "@/hooks/useOrganisation";
 import SuiteModulesPanel from "@/components/suite/SuiteModulesPanel";
+import ScreeningAllowancePanel from "@/components/suite/ScreeningAllowancePanel";
 
 interface Member {
   id: string;
@@ -410,7 +411,12 @@ export default function SuiteSettings() {
       )}
 
       {/* ── ROLES TAB ─────────────────────────────────────────────────── */}
-      {activeTab === "modules" && <SuiteModulesPanel isAdmin={isAdmin} members={members} />}
+      {activeTab === "modules" && (
+        <>
+          <ScreeningAllowancePanel orgId={orgId} isAdmin={isAdmin} />
+          <SuiteModulesPanel isAdmin={isAdmin} members={members} />
+        </>
+      )}
 
       {activeTab === "roles" && (
         <div className="space-y-3 max-w-2xl">
