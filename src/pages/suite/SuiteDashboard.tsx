@@ -1,5 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { useSuiteModules } from "@/hooks/useSuiteModules";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useMemo } from "react";
 import {
   ChevronRight, CalendarClock, RefreshCw, Users, AlertTriangle,
   Shield, FileText, TrendingUp, Activity, BarChart3, ArrowUpRight, Clock, CalendarIcon,
@@ -18,7 +19,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   format, differenceInDays, addMonths, isPast, formatDistanceToNow,
-  startOfMonth, startOfQuarter, startOfYear, endOfDay,
+  startOfMonth, startOfQuarter, startOfYear, endOfDay, subDays, startOfDay,
 } from "date-fns";
 import { useNavigate } from "react-router-dom";
 import { useOrganisation } from "@/hooks/useOrganisation";
@@ -45,31 +46,14 @@ const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent
 };
 
 export default function SuiteDashboard() {
-  const { canOpen } = useSuiteModules();
+  const { canOpen, isLoading: modulesLoading } = useSuiteModules();
   const { orgId, org, isLoading: orgLoading } = useOrganisation();
-  const [regulator, setRegulator] = useState<string | null>(null);
-  const [riskDistribution, setRiskDistribution] = useState([
-    { name: "High Risk", value: 0, color: "hsl(0,84%,60%)" },
-    { name: "Medium Risk", value: 0, color: "hsl(36,95%,53%)" },
-    { name: "Low Risk", value: 0, color: "hsl(142,71%,45%)" },
-    { name: "Critical", value: 0, color: "hsl(280,70%,50%)" },
-  ]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [lastRefresh, setLastRefresh] = useState<Date>(new Date());
+  const showKyc = canOpen("/suite/onboarding");
+  const showScreening = canOpen("/suite/screening");
+  const showCases = canOpen("/suite/case-queue");
+  const hasModules = showKyc || showScreening;
+  const regulator = org?.regulator ?? null;
   const navigate = useNavigate();
-
-  // KPI stats
-  const [kpi, setKpi] = useState({
-    totalCustomers: 0, openAlerts: 0, totalAlerts: 0,
-    totalScreenings: 0, openCases: 0, totalCases: 0,
-    totalTransactions: 0, flaggedTransactions: 0,
-  });
-  // MLRO metrics (derived from cases in-period)
-  const [mlro, setMlro] = useState({
-    backlog: 0, avgAgeDays: 0, sarFiled: 0, alertToSarRatio: 0,
-  });
-  const [recentActivity, setRecentActivity] = useState<{ id: string; type: string; label: string; detail: string; time: string; severity?: string }[]>([]);
 
   // Time-range filter
   const [range, setRange] = useState<RangeKey>("all");
@@ -102,108 +86,117 @@ export default function SuiteDashboard() {
     return RANGE_LABELS[range];
   }, [range, customFrom, customTo]);
 
-  const fetchData = useCallback(async (silent = false) => {
-    if (!orgId) return;
-    if (!silent) setLoading(true);
-    else setRefreshing(true);
+  const dashboard = useQuery({
+    queryKey: ["suite-dashboard", orgId, showKyc, showScreening, showCases, from?.toISOString(), to?.toISOString()],
+    enabled: !!orgId && !orgLoading && !modulesLoading && hasModules,
+    refetchInterval: 30_000,
+    queryFn: async () => {
+      const load = async (allowed: boolean, query: () => any) => {
+        if (!allowed) return { data: [], count: 0 };
+        const result = await query();
+        if (result.error) throw new Error("Dashboard data could not be loaded. Please try again.");
+        return result;
+      };
 
-    const applyRange = <T extends { gte: any; lte: any }>(q: T): T => {
-      let out: any = q;
-      if (from) out = out.gte("created_at", from.toISOString());
-      if (to) out = out.lte("created_at", to.toISOString());
-      return out as T;
-    };
+      const applyRange = <T extends { gte: any; lte: any }>(q: T): T => {
+        let out: any = q;
+        if (from) out = out.gte("created_at", from.toISOString());
+        if (to) out = out.lte("created_at", to.toISOString());
+        return out as T;
+      };
 
-    const [
-      customersRes,
-      { count: totalCustomers },
-      { count: totalAlerts },
-      { count: openAlerts },
-      { count: totalScreenings },
-      { count: totalCases },
-      { count: openCases },
-      { count: totalTransactions },
-      { count: flaggedTransactions },
-      { data: recentCustomers },
-      { data: recentAlerts },
-      casesRes,
-    ] = await Promise.all([
-      applyRange(supabase.from("suite_customers").select("id, risk_level").eq("organisation_id", orgId)),
-      applyRange(supabase.from("suite_customers").select("id", { count: "exact", head: true }).eq("organisation_id", orgId)),
-      applyRange(supabase.from("suite_alerts").select("id", { count: "exact", head: true }).eq("organisation_id", orgId)),
-      applyRange(supabase.from("suite_alerts").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).in("status", ["open", "in_review"])),
-      applyRange(supabase.from("suite_screenings").select("id", { count: "exact", head: true }).eq("organisation_id", orgId)),
-      applyRange(supabase.from("suite_cases").select("id", { count: "exact", head: true }).eq("organisation_id", orgId)),
-      applyRange(supabase.from("suite_cases").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).in("status", ["open", "in_progress"])),
-      applyRange(supabase.from("suite_transactions").select("id", { count: "exact", head: true }).eq("organisation_id", orgId)),
-      applyRange(supabase.from("suite_transactions").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).eq("risk_flag", true)),
-      supabase.from("suite_customers").select("id, name, type, created_at").eq("organisation_id", orgId).order("created_at", { ascending: false }).limit(3),
-      supabase.from("suite_alerts").select("id, title, severity, status, created_at").eq("organisation_id", orgId).order("created_at", { ascending: false }).limit(5),
-      applyRange(supabase.from("suite_cases").select("id, status, closure_reason, created_at, closed_at").eq("organisation_id", orgId)),
-    ]);
+      const [
+        { count: totalCustomers },
+        { count: totalAlerts },
+        { count: openAlerts },
+        { count: totalScreenings },
+        { count: totalCases },
+        { count: openCases },
+        { count: totalTransactions },
+        { count: flaggedTransactions },
+        { data: recentCustomers },
+        { data: recentAlerts },
+        casesRes,
+        { data: recentScreenings },
+      ] = await Promise.all([
+        load(showKyc, () => applyRange(supabase.from("suite_customers").select("id", { count: "exact", head: true }).eq("organisation_id", orgId))),
+        load(showKyc, () => applyRange(supabase.from("suite_alerts").select("id", { count: "exact", head: true }).eq("organisation_id", orgId))),
+        load(showKyc, () => applyRange(supabase.from("suite_alerts").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).in("status", ["open", "in_review"]))),
+        load(showScreening, () => applyRange(supabase.from("screening_searches").select("id", { count: "exact", head: true }).eq("organisation_id", orgId))),
+        load(showCases, () => applyRange(supabase.from("suite_cases").select("id", { count: "exact", head: true }).eq("organisation_id", orgId))),
+        load(showCases, () => applyRange(supabase.from("suite_cases").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).in("status", ["open", "in_progress"]))),
+        load(showKyc, () => applyRange(supabase.from("suite_transactions").select("id", { count: "exact", head: true }).eq("organisation_id", orgId))),
+        load(showKyc, () => applyRange(supabase.from("suite_transactions").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).eq("risk_flag", true))),
+        load(showKyc, () => supabase.from("suite_customers").select("id, name, type, created_at").eq("organisation_id", orgId).order("created_at", { ascending: false }).limit(3)),
+        load(showKyc, () => supabase.from("suite_alerts").select("id, title, severity, status, created_at").eq("organisation_id", orgId).order("created_at", { ascending: false }).limit(5)),
+        load(showCases, () => applyRange(supabase.from("suite_cases").select("id, status, closure_reason, created_at, closed_at").eq("organisation_id", orgId))),
+        load(showScreening, () => supabase.from("screening_searches").select("id, reference, status, created_at").eq("organisation_id", orgId).order("created_at", { ascending: false }).limit(5)),
+      ]);
 
-    setKpi({
-      totalCustomers: totalCustomers ?? 0,
-      openAlerts: openAlerts ?? 0,
-      totalAlerts: totalAlerts ?? 0,
-      totalScreenings: totalScreenings ?? 0,
-      openCases: openCases ?? 0,
-      totalCases: totalCases ?? 0,
-      totalTransactions: totalTransactions ?? 0,
-      flaggedTransactions: flaggedTransactions ?? 0,
-    });
+      const kpi = {
+        totalCustomers: totalCustomers ?? 0,
+        openAlerts: openAlerts ?? 0,
+        totalAlerts: totalAlerts ?? 0,
+        totalScreenings: totalScreenings ?? 0,
+        openCases: openCases ?? 0,
+        totalCases: totalCases ?? 0,
+        totalTransactions: totalTransactions ?? 0,
+        flaggedTransactions: flaggedTransactions ?? 0,
+      };
 
-    // MLRO derived metrics
-    const caseRows: any[] = (casesRes as any)?.data || [];
-    const openRows = caseRows.filter(c => c.status === "open" || c.status === "in_progress");
-    const now = Date.now();
-    const avgAgeDays = openRows.length
-      ? Math.round(openRows.reduce((s, c) => s + (now - new Date(c.created_at).getTime()), 0) / openRows.length / 86_400_000)
-      : 0;
-    const sarFiled = caseRows.filter(c => c.closure_reason === "sar_filed").length;
-    const alertsCount = totalAlerts ?? 0;
-    const alertToSarRatio = alertsCount > 0 ? +(sarFiled / alertsCount * 100).toFixed(1) : 0;
-    setMlro({
-      backlog: openRows.length,
-      avgAgeDays,
-      sarFiled,
-      alertToSarRatio,
-    });
+      // MLRO derived metrics
+      const caseRows: any[] = (casesRes as any)?.data || [];
+      const openRows = caseRows.filter(c => c.status === "open" || c.status === "in_progress");
+      const now = Date.now();
+      const avgAgeDays = openRows.length
+        ? Math.round(openRows.reduce((s, c) => s + (now - new Date(c.created_at).getTime()), 0) / openRows.length / 86_400_000)
+        : 0;
+      const sarFiled = caseRows.filter(c => c.closure_reason === "sar_filed").length;
+      const alertsCount = totalAlerts ?? 0;
+      const alertToSarRatio = alertsCount > 0 ? +(sarFiled / alertsCount * 100).toFixed(1) : 0;
+      const mlro = {
+        backlog: openRows.length,
+        avgAgeDays,
+        sarFiled,
+        alertToSarRatio,
+      };
 
-    // Build recent activity
-    const activity: typeof recentActivity = [];
-    (recentCustomers ?? []).forEach(c => activity.push({ id: c.id, type: "Customer", label: c.name, detail: `${c.type} onboarded`, time: c.created_at }));
-    (recentAlerts ?? []).forEach(a => activity.push({ id: a.id, type: "Alert", label: a.title, detail: a.status, time: a.created_at, severity: a.severity }));
-    activity.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
-    setRecentActivity(activity.slice(0, 8));
+      // Build recent activity
+      const activity: { id: string; type: string; label: string; detail: string; time: string; severity?: string }[] = [];
+      (recentCustomers ?? []).forEach(c => activity.push({ id: c.id, type: "Customer", label: c.name, detail: `${c.type} onboarded`, time: c.created_at }));
+      (recentAlerts ?? []).forEach(a => activity.push({ id: a.id, type: "Alert", label: a.title, detail: a.status, time: a.created_at, severity: a.severity }));
+      activity.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
+      (recentScreenings ?? []).forEach(c => activity.push({ id: c.id, type: "Screening", label: c.reference, detail: c.status, time: c.created_at }));
+      activity.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
+      const recentActivity = activity.slice(0, 8);
 
-    setRegulator(org?.regulator ?? null);
-
-    const customers = customersRes.data || [];
-
-    const riskCounts = { low: 0, medium: 0, high: 0, critical: 0 };
-    customers.forEach(c => { if (c.risk_level in riskCounts) riskCounts[c.risk_level as keyof typeof riskCounts]++; });
-    const total = customers.length || 1;
-    setRiskDistribution([
-      { name: "High Risk", value: Math.round((riskCounts.high / total) * 100), color: "hsl(0,84%,60%)" },
-      { name: "Medium Risk", value: Math.round((riskCounts.medium / total) * 100), color: "hsl(36,95%,53%)" },
-      { name: "Low Risk", value: Math.round((riskCounts.low / total) * 100), color: "hsl(142,71%,45%)" },
-      { name: "Critical", value: Math.round((riskCounts.critical / total) * 100), color: "hsl(280,70%,50%)" },
-    ]);
-
-
-    setLoading(false);
-    setRefreshing(false);
-    setLastRefresh(new Date());
-  }, [orgId, org, from, to]);
-
-  useEffect(() => { if (orgId) fetchData(); }, [fetchData]);
-
-  // Auto-refresh every 30s
-  useEffect(() => {
-    const id = setInterval(() => fetchData(true), 30000);
-    return () => clearInterval(id);
-  }, [fetchData]);
+      const levels = ["high", "medium", "low", "critical"];
+      const counts = await Promise.all(levels.map(level => load(showKyc, () =>
+        applyRange(supabase.from("suite_customers").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).eq("risk_level", level))
+      )));
+      const total = counts.reduce((sum, r) => sum + (r.count ?? 0), 0) || 1;
+      const riskDistribution = counts.map((r, i) => ({
+        name: ["High Risk", "Medium Risk", "Low Risk", "Critical"][i],
+        value: Math.round(((r.count ?? 0) / total) * 100),
+        color: ["hsl(0,84%,60%)", "hsl(36,95%,53%)", "hsl(142,71%,45%)", "hsl(280,70%,50%)"][i],
+      }));
+      const trendData = showScreening ? await Promise.all(Array.from({ length: 6 }, async (_, i) => {
+        const end = subDays(endOfDay(new Date()), (5 - i) * 5);
+        const start = subDays(startOfDay(end), 4);
+        const r = await load(true, () => supabase.from("screening_searches").select("id", { count: "exact", head: true }).eq("organisation_id", orgId).gte("created_at", start.toISOString()).lte("created_at", end.toISOString()));
+        return { date: format(end, "dd/MM"), searches: r.count ?? 0 };
+      })) : [];
+      return { kpi, mlro, recentActivity, riskDistribution, trendData };
+    },
+  });
+  const loading = dashboard.isPending;
+  const refreshing = dashboard.isFetching;
+  const lastRefresh = new Date(dashboard.dataUpdatedAt || Date.now());
+  const kpi = dashboard.data?.kpi ?? { totalCustomers: 0, openAlerts: 0, totalAlerts: 0, totalScreenings: 0, openCases: 0, totalCases: 0, totalTransactions: 0, flaggedTransactions: 0 };
+  const mlro = dashboard.data?.mlro ?? { backlog: 0, avgAgeDays: 0, sarFiled: 0, alertToSarRatio: 0 };
+  const recentActivity = dashboard.data?.recentActivity ?? [];
+  const riskDistribution = dashboard.data?.riskDistribution ?? [];
+  const trendData = dashboard.data?.trendData ?? [];
 
   /* ─── Compliance Calendar ─── */
   const PERIODIC_BY_REGULATOR: Record<string, { title: string; deadline: string; month?: number; day?: number; frequencyMonths?: number }[]> = {
@@ -281,21 +274,23 @@ export default function SuiteDashboard() {
       });
   }, [regulator]);
 
-  const trendData = [
-    { date: "30/01", flagged: 0, clear: 29, pending: 0 },
-    { date: "01/02", flagged: 0, clear: 26, pending: 0 },
-    { date: "05/02", flagged: 1, clear: 27, pending: 2 },
-    { date: "10/02", flagged: 0, clear: 19, pending: 0 },
-    { date: "15/02", flagged: 2, clear: 30, pending: 1 },
-    { date: "20/02", flagged: 0, clear: 34, pending: 0 },
-    { date: "25/02", flagged: 3, clear: 31, pending: 2 },
-    { date: "28/02", flagged: 5, clear: 37, pending: 3 },
-  ];
+  if (orgLoading || modulesLoading) return <div className="p-6 text-muted-foreground">Loading dashboard…</div>;
+  if (!hasModules) return (
+    <div className="p-6">
+      <Card><CardContent className="p-8 text-center space-y-4">
+        <h1 className="text-2xl font-bold">No modules enabled</h1>
+        <p className="text-muted-foreground">Your dashboard will appear when a module is enabled for you. Check Settings → Modules or ask your Suite admin for access.</p>
+        <Button onClick={() => navigate("/suite/settings?tab=modules")}>Settings → Modules</Button>
+      </CardContent></Card>
+    </div>
+  );
+  if (dashboard.isError) return <div className="p-6 space-y-4"><h1 className="text-2xl font-bold">Dashboard unavailable</h1><p>Dashboard data could not be loaded. Please try again.</p><Button onClick={() => dashboard.refetch()}>Try again</Button></div>;
+  if (loading) return <div className="p-6 text-muted-foreground">Loading dashboard…</div>;
 
   return (
-    <div className="p-6 space-y-6 animate-fade-in">
+    <div className="p-4 sm:p-6 space-y-6 animate-fade-in">
       {/* Header with refresh */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Compliance Operations Center</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
@@ -376,7 +371,7 @@ export default function SuiteDashboard() {
           </Popover>
           <Button
             variant="outline" size="sm"
-            onClick={() => fetchData(true)}
+            onClick={() => dashboard.refetch()}
             disabled={refreshing}
             className="gap-1.5"
           >
@@ -391,7 +386,7 @@ export default function SuiteDashboard() {
         <h2 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
           <Activity className="h-4.5 w-4.5 text-primary" /> Live Overview
         </h2>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {canOpen("/suite/onboarding") && (
           <Card className="group hover:shadow-md transition-all cursor-pointer border-border" onClick={() => navigate("/suite/onboarding")}>
             <CardContent className="p-5">
@@ -444,7 +439,7 @@ export default function SuiteDashboard() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
-                <BarChart3 className="h-3 w-3" /> All-time total
+                <BarChart3 className="h-3 w-3" /> Selected period
               </p>
             </CardContent>
           </Card>
@@ -509,7 +504,7 @@ export default function SuiteDashboard() {
       </div>
 
       {/* ══════════ MLRO METRICS (drill-down into Case Queue) ══════════ */}
-      {(() => {
+      {showCases && (() => {
         const iso = (d: Date | null) => d ? d.toISOString().slice(0, 10) : "";
         const withPeriod = (extra: Record<string, string>) => {
           const p = new URLSearchParams(extra);
@@ -547,14 +542,14 @@ export default function SuiteDashboard() {
             tone: "bg-primary/10 text-primary",
             href: withPeriod({ status: "all", closureReason: "sar_filed" }),
           },
-        ];
+        ].filter(c => showKyc || c.label === "Case Backlog" || c.label === "Avg Case Age");
         return (
           <div>
             <h2 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
               <FileText className="h-4.5 w-4.5 text-primary" /> MLRO Metrics
               <span className="text-xs font-normal text-muted-foreground">· click any card to open the Case Queue with these filters applied</span>
             </h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {mlroCards.map(c => (
                 <Card
                   key={c.label}
@@ -583,7 +578,8 @@ export default function SuiteDashboard() {
 
 
       {/* ══════════ CHARTS ROW (widgets) ══════════ */}
-      <div className="grid grid-cols-[1fr_300px] gap-5">
+      <div className={cn("grid grid-cols-1 gap-5", showKyc && showScreening && "lg:grid-cols-[1fr_300px]")}>
+        {showScreening && (
         <div className="bg-card rounded-xl border border-border">
           <div className="flex items-center justify-between px-5 py-4 border-b border-border">
             <div>
@@ -591,9 +587,7 @@ export default function SuiteDashboard() {
               <p className="text-xs text-muted-foreground mt-0.5">Last 30 days</p>
             </div>
             <div className="flex items-center gap-4 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-destructive inline-block" />Flagged</span>
-              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-primary inline-block" />Clear</span>
-              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block" />Pending</span>
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-primary inline-block" />Searches</span>
             </div>
           </div>
           <div className="p-5">
@@ -609,15 +603,14 @@ export default function SuiteDashboard() {
                 <XAxis dataKey="date" tick={{ fontSize: 11, fill: "hsl(220,9%,46%)" }} tickLine={false} axisLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: "hsl(220,9%,46%)" }} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={{ background: "white", border: "1px solid hsl(220,13%,88%)", borderRadius: 8, fontSize: 12 }} />
-                <Area type="monotone" dataKey="clear" stroke="hsl(221,83%,35%)" strokeWidth={2} fill="url(#clearGrad)" name="Clear" />
-                <Area type="monotone" dataKey="flagged" stroke="hsl(0,84%,60%)" strokeWidth={2} fill="none" name="Flagged" />
-                <Area type="monotone" dataKey="pending" stroke="hsl(36,95%,53%)" strokeWidth={2} fill="none" name="Pending" strokeDasharray="4 2" />
+                <Area type="monotone" dataKey="searches" stroke="hsl(var(--primary))" strokeWidth={2} fill="url(#clearGrad)" name="Searches" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
+        )}
 
-        <div className="bg-card rounded-xl border border-border">
+        {showKyc && (<div className="bg-card rounded-xl border border-border">
           <div className="px-5 py-4 border-b border-border">
             <h2 className="font-semibold text-foreground">Risk Distribution</h2>
             <p className="text-xs text-muted-foreground mt-0.5">% of customers by risk level</p>
@@ -643,13 +636,13 @@ export default function SuiteDashboard() {
               ))}
             </div>
           </div>
-        </div>
+        </div>)}
       </div>
 
       {/* ══════════ COMPLIANCE CALENDAR + RECENT ACTIVITY ══════════ */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className={cn("grid grid-cols-1 gap-5", showKyc && "lg:grid-cols-2")}>
         {/* Compliance Calendar */}
-        <div className="bg-card rounded-xl border border-border">
+        {showKyc && (<div className="bg-card rounded-xl border border-border">
           <div className="flex items-center justify-between px-5 py-4 border-b border-border">
             <div className="flex items-center gap-2">
               <CalendarClock className="w-4 h-4 text-primary" />
@@ -725,7 +718,7 @@ export default function SuiteDashboard() {
               </div>
             )}
           </div>
-        </div>
+        </div>)}
 
         {/* Recent Activity */}
         <div className="bg-card rounded-xl border border-border">
@@ -733,7 +726,7 @@ export default function SuiteDashboard() {
             <h2 className="font-semibold text-foreground flex items-center gap-2">
               <Clock className="w-4 h-4 text-muted-foreground" /> Recent Activity
             </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Latest onboarding & alert events</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Latest events from your enabled modules</p>
           </div>
           <div className="max-h-[320px] overflow-y-auto divide-y divide-border">
             {recentActivity.length > 0 ? recentActivity.map((item) => (
@@ -744,6 +737,7 @@ export default function SuiteDashboard() {
                     : "bg-primary/10"
                 )}>
                   {item.type === "Alert" && <AlertTriangle className={cn("h-3.5 w-3.5", item.severity === "critical" ? "text-destructive" : item.severity === "high" ? "text-orange-600" : "text-amber-600")} />}
+                  {item.type === "Screening" && <Shield className="h-3.5 w-3.5 text-primary" />}
                   {item.type === "Customer" && <Users className="h-3.5 w-3.5 text-primary" />}
                 </div>
                 <div className="flex-1 min-w-0">

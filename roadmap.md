@@ -91,3 +91,7 @@
 - [x] Verified with 21 rule tests and a full click-through on a temporary test company (individual customer)
 - [ ] Not yet built: editing the rating rules per client in the app, file upload inside the assessment, IDV/company-registry checks, linking each owner to a full Screening case
 - [ ] Not exercised live: a company assessment with owners, a non-admin reviewer, and a real screening run started from the assessment
+
+## Module-based Suite dashboard (2 Jan 2027)
+- [x] Filter every dashboard section and read by usable modules
+- [x] Seven focused tests and browser checks passed for Screening-only, KYC-only, both, neither and mobile, with simulated module/data responses; no live client module settings changed
