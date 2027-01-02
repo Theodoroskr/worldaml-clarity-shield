@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { ORG_ADMIN_REQUIRED, resolveBuyerOrg } from "../_shared/buyerOrg.ts";
+import { resolveBuyerOrg } from "../_shared/buyerOrg.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
@@ -155,9 +155,9 @@ serve(async (req) => {
       .eq("user_id", user.id)
       .order("created_at", { ascending: true });
     const buyerOrg = resolveBuyerOrg(memberships as any);
-    if (buyerOrg.refused) {
-      return json({ error: ORG_ADMIN_REQUIRED, code: "org_admin_required" }, 403);
-    }
+    // A buyer who only belongs to a company as an ordinary member has already
+    // paid (signed-out checkout), so the plan goes to a new company of their
+    // own below; they are never made administrator of the existing one.
 
     let orgId = buyerOrg.orgId ?? undefined;
 
